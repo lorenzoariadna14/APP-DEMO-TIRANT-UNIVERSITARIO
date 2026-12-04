@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tirant Uni">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#76283d">
+<meta name="description" content="Tirant Universitario: aprende, comparte y debate con estudiantes de distintas disciplinas.">
+<title>Tirant Universitario · Aprende. Comparte. Debate.</title>
+<style>
+:root{--wine:#76283d;--wine2:#5b1d30;--rose:#f5e9ed;--rose2:#ead2da;--ink:#282329;--muted:#746c71;--paper:#fffdfc;--line:#eee6e8;--gold:#c49a62;--goldbg:#f7efe3;--goldink:#86602f;--shadow:0 12px 35px rgba(64,26,39,.08);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--tabbar:64px}
+*{box-sizing:border-box}body{margin:0;background:#faf7f6;color:var(--ink);font-family:var(--font)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--paper);border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 28px}.mark{width:42px;height:42px;border-radius:13px;background:var(--wine);color:white;display:grid;place-items:center;font-family:var(--font);font-size:27px;font-weight:bold;position:relative;flex:none}.mark:after{content:"";position:absolute;top:5px;right:4px;width:13px;height:5px;background:#f2d9a9;transform:skew(-22deg);border-radius:2px}.brand-name{font-family:var(--font);font-size:17px;color:var(--wine);font-weight:bold}.brand-sub{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-top:3px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#a69ba0;padding:8px 12px}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#655b61;display:flex;align-items:center;gap:12px;margin:2px 0;font-size:14px}.nav button.active,.nav button:hover{background:var(--rose);color:var(--wine);font-weight:700}.nav-icon{width:19px;text-align:center;font-size:17px}
+.nav .badge{margin-left:auto;background:var(--wine);color:#fff;font-size:10px;border-radius:10px;padding:2px 7px;font-weight:bold}
+.side-note{margin-top:auto;background:#f8f0f2;border-radius:14px;padding:15px;font-size:12px;line-height:1.55;color:#6d515b}.side-note strong{display:block;color:var(--wine);font-family:var(--font);font-size:15px;margin-bottom:5px}
+.main{min-width:0}
+.topbar{height:72px;background:rgba(255,253,252,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.crumb b{color:var(--ink);font-weight:normal}.top-right{display:flex;align-items:center;gap:16px}.demo-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;background:#f5e9ed;color:var(--wine);padding:7px 10px;border-radius:20px;font-weight:bold}
+.avatar{width:34px;height:34px;border-radius:50%;background:#ead2da;color:var(--wine);display:grid;place-items:center;font-weight:bold;font-size:12px;flex:none}
+.avatar.btn-av{border:0;cursor:pointer}
+.content{max-width:1240px;margin:0 auto;padding:34px 40px 70px}.page{display:none}.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--wine);font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:bold;margin-bottom:12px}
+h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.02em}h1{font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:0 0 15px;color:#34252b}h2{font-size:26px;margin:0 0 8px}h3{font-size:18px;margin:0 0 8px;font-weight:650}
+html{-webkit-text-size-adjust:100%}body{-webkit-font-smoothing:antialiased}*{-webkit-tap-highlight-color:transparent}
+.del{border:0;background:none;color:#a0606f;font-size:11px;padding:5px 2px;margin-left:auto;display:inline-flex;align-items:center;gap:4px}.del:hover{color:var(--wine);text-decoration:underline}
+.tabbar{display:none}
+.lead{color:#71666c;line-height:1.7;max-width:700px;font-size:15px}
+.hero{background:linear-gradient(115deg,#f5e9ed,#fffaf8 70%);border:1px solid #f0e2e6;border-radius:22px;padding:42px;display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center;overflow:hidden;position:relative}.hero:after{content:"T";font-family:var(--font);font-size:260px;color:rgba(118,40,61,.055);position:absolute;right:7%;bottom:-100px}.hero-copy,.hero-art{position:relative;z-index:1}.hero h1 span{color:var(--wine)}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.btn{border:1px solid var(--wine);border-radius:9px;padding:11px 17px;background:var(--wine);color:#fff;font-size:13px;font-weight:bold}.btn:hover{background:var(--wine2)}.btn.secondary{background:transparent;color:var(--wine)}.btn.secondary:hover{background:#fff}.btn.small{padding:8px 12px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:#b0864f}
+.hero-art{min-height:210px;display:grid;place-items:center}.book-stack{width:205px;height:170px;position:relative;transform:rotate(-7deg)}.book{position:absolute;width:155px;height:105px;border-radius:7px 13px 13px 7px;box-shadow:0 14px 22px #6b344022;border-left:9px solid #5b1d30;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:white}.book.one{background:#87364e;left:10px;top:10px;transform:rotate(-8deg)}.book.two{background:#b78a69;left:42px;top:54px;transform:rotate(8deg);color:#fff}.book.three{background:#d9b9c3;left:2px;top:88px;transform:rotate(-3deg);color:#5b1d30}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:35px 0 17px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 14px rgba(55,30,39,.025)}.card p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:8px}
+.clickable{cursor:pointer;transition:.15s}.clickable:hover{border-color:#dcc3cc;box-shadow:0 8px 22px rgba(55,30,39,.07);transform:translateY(-1px)}
+.pill{font-size:10px;color:var(--wine);background:var(--rose);padding:6px 9px;border-radius:20px;display:inline-block;white-space:nowrap}.pill.gold{background:var(--goldbg);color:var(--goldink)}.pill.grey{background:#f1eeef;color:#6c6267}.pill.solid{background:var(--wine);color:#fff}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.meta{font-size:11px;color:#958990}.card-link{border:0;background:none;color:var(--wine);font-size:12px;font-weight:bold;padding:7px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.stat strong{display:block;font-family:var(--font);font-size:25px;color:var(--wine)}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.field{border:1px solid #e6dce0;border-radius:9px;background:white;padding:11px 13px;color:var(--ink);font-size:13px;min-width:180px}.field:focus,textarea:focus{outline:2px solid #d9b8c3;border-color:var(--wine)}
+.seg{display:inline-flex;background:#fff;border:1px solid #e6dce0;border-radius:9px;padding:3px}.seg button{border:0;background:transparent;padding:8px 12px;border-radius:7px;font-size:12px;color:#6d6268}.seg button.on{background:var(--rose);color:var(--wine);font-weight:bold}
+/* Foro */
+.conversation{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}.conversation h3{font-size:19px}.conversation p{color:var(--muted);font-size:13px;line-height:1.55}
+.conv-foot{display:flex;align-items:center;gap:13px;color:#8d8187;font-size:11px;margin-top:13px;flex-wrap:wrap}.conv-foot .go{margin-left:auto;border:0;background:none;color:var(--wine);font-weight:bold;font-size:12px;padding:0}
+.faces{display:flex}.faces .avatar{width:24px;height:24px;font-size:9px;border:2px solid #fff;margin-left:-6px}.faces .avatar:first-child{margin-left:0}
+.back{border:0;background:none;color:var(--wine);font-size:13px;font-weight:bold;padding:0;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.layout>*{min-width:0}.aside-stack{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
+.post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+.post.op{border-color:#e7d3da;background:linear-gradient(180deg,#fff,#fffafb)}
+.author{display:flex;gap:11px;align-items:center}.author strong{font-size:14px;display:block}.author span{font-size:11px;color:var(--muted)}
+.post-body{font-size:14px;line-height:1.7;color:#3d3439;margin:14px 0 0;white-space:pre-line}
+.replies{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.reply{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 18px;margin-left:26px;position:relative}
+.reply:before{content:"";position:absolute;left:-18px;top:28px;width:12px;border-top:1px solid #e4d4da}
+#clubComments .reply:before{display:none}.reply.mine{border-color:#dcbcc7;background:#fdf7f9}
+.reply.new{animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reply-actions{display:flex;gap:14px;margin-top:10px;align-items:center}
+.like{border:1px solid #eadde2;background:#fff;border-radius:20px;font-size:11px;padding:5px 10px;color:#7d6f76}.like.on{background:var(--rose);color:var(--wine);border-color:#e3c8d1;font-weight:bold}
+.ref{display:flex;gap:11px;align-items:center;margin-top:12px;background:var(--goldbg);border:1px solid #efe1cb;border-radius:11px;padding:10px 12px;cursor:pointer}
+.ref:hover{border-color:var(--gold)}.ref .mini-book{width:30px;height:40px;font-size:11px;box-shadow:2px 2px 0 #e7d6dc}.ref b{font-size:12px;display:block;color:#5a3d22}.ref small{font-size:11px;color:var(--goldink)}
+.best{font-size:10px;font-weight:bold;color:var(--goldink);background:var(--goldbg);padding:4px 8px;border-radius:20px;margin-left:auto}
+.composer{background:#fff;border:1px solid #e3d2d8;border-radius:15px;padding:16px;margin-top:16px}
+.composer textarea{width:100%;border:1px solid #eadfe3;border-radius:10px;padding:12px;min-height:90px;resize:vertical;font-size:13px}
+.composer-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+.composer-foot .hint{font-size:11px;color:#9b8f95}
+.typing{display:flex;align-items:center;gap:10px;margin-left:26px;font-size:12px;color:var(--muted);padding:6px 0}
+.dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:#c9a8b3;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.side-card h4{font-family:var(--font);font-weight:normal;font-size:16px;margin:0 0 10px}
+.side-card .row{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:12px}
+/* Clubes */
+.club-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.club-cover{height:105px;background:linear-gradient(120deg,#7a2c43,#c99ba8);padding:18px;color:white;display:flex;align-items:end;justify-content:space-between;font-family:var(--font);font-size:23px;gap:10px}.club-cover .pill{font-family:var(--font)}
+.cover-b{background:linear-gradient(120deg,#6e6254,#c5a77c)!important}.cover-c{background:linear-gradient(120deg,#4e5963,#a9b8c2)!important}
+.club-body{padding:18px;display:flex;flex-direction:column;flex:1}.club-body .actions{display:flex;gap:8px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+.club-hero{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.club-hero .club-cover{height:auto;min-height:150px;padding:28px;font-size:34px;align-items:end}
+.club-hero-body{padding:22px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.cover-book{width:92px;height:128px;border-radius:5px 10px 10px 5px;background:#85344c;border-left:7px solid #5b1d30;color:#fff;font-family:var(--font);font-size:12px;padding:10px;display:flex;align-items:flex-end;box-shadow:5px 6px 0 #ead9df;line-height:1.25}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 18px;overflow-x:auto}.tabs button{border:0;background:none;padding:12px 14px;font-size:13px;color:#7d7177;border-bottom:2px solid transparent;white-space:nowrap}.tabs button.on{color:var(--wine);border-bottom-color:var(--wine);font-weight:bold}
+.tabpane{display:none}.tabpane.on{display:block}
+.progress{height:8px;background:#f1e6ea;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:var(--wine);border-radius:10px;transition:.3s}
+.plan{list-style:none;padding:0;margin:0}.plan li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:flex-start}.plan li:last-child{border:0}.plan .n{width:22px;height:22px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;font-size:10px;font-weight:bold;flex:none}.plan li.done .n{background:var(--wine);color:#fff}
+.q{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:10px}
+.vote{border:1px solid #e6d6dc;background:#fff;border-radius:10px;width:52px;padding:7px 0;color:var(--wine);font-weight:bold;font-size:13px;flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.1}.vote small{font-size:9px;font-weight:normal;color:#9b8f95}.vote.on{background:var(--wine);color:#fff;border-color:var(--wine)}.vote.on small{color:#f1dce3}
+.q p{margin:0;font-size:14px;line-height:1.55}.q .meta{margin-top:6px}
+.event{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center}.date-box{background:var(--wine);color:#fff;border-radius:14px;text-align:center;padding:12px 6px;font-family:var(--font)}.date-box b{display:block;font-size:32px;font-weight:normal}.date-box span{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-family:var(--font)}
+.agenda{margin:16px 0 0;padding:0;list-style:none}.agenda li{display:flex;gap:14px;font-size:13px;padding:9px 0;border-top:1px solid var(--line)}.agenda li b{width:52px;color:var(--wine);flex:none}
+.spotlight{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.spot-main{background:linear-gradient(125deg,#76283d,#a5566c);color:#fff;border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.spot-main:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.spot-main h3{font-size:26px;margin:10px 0 6px}.spot-main p{color:#f6e3e9;font-size:13px;line-height:1.6;max-width:430px}.spot-main .pill{background:rgba(255,255,255,.16);color:#fff}
+.spot-main .btn{background:#fff;color:var(--wine);border-color:#fff}.spot-main .btn.secondary{background:transparent;color:#fff;border-color:#e7c6d0}
+.countdown{display:flex;gap:8px;margin-top:16px}.countdown div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;text-align:center;font-size:10px;color:#f1d7df}.countdown b{display:block;font-size:20px;font-family:var(--font);font-weight:normal;color:#fff}
+/* Biblioteca */
+.book-row{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}.book-row:last-child{border-bottom:0}.book-row:hover h3{color:var(--wine)}
+.mini-book{width:48px;height:64px;flex:none;border-radius:4px;background:#85344c;color:white;display:grid;place-items:center;font-family:var(--font);font-size:18px;box-shadow:3px 3px 0 #e7d6dc}
+.book-row h3{font-size:17px;margin:6px 0 0}.book-row p{margin:4px 0;font-size:12px}.book-row .grow{flex:1;min-width:0}.book-row .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.price{font-family:var(--font);font-size:16px;color:var(--ink)}
+.oa-banner{display:flex;align-items:center;gap:16px;background:var(--goldbg);border:1px solid #efe1cb;border-radius:15px;padding:16px 18px;margin-bottom:16px}.oa-banner b{font-family:var(--font);font-weight:normal;font-size:18px;color:#5a3d22;display:block}.oa-banner span{font-size:12px;color:var(--goldink)}
+.oa-icon{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.shelf .card{display:flex;gap:13px;align-items:center}
+/* Comunidad / perfil */
+.profile-head{background:linear-gradient(110deg,#f4e7eb,#fff);padding:28px;border-radius:17px;display:flex;gap:20px;align-items:center}.profile-avatar{width:70px;height:70px;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;font-family:var(--font);font-size:26px;flex:none}
+.person{display:flex;gap:12px;align-items:center;padding:0 0 12px;border-bottom:1px solid var(--line)}.person .avatar{width:44px;height:44px}.person h3{font-size:16px;margin:0}.person p{font-size:11px;margin:3px 0;color:var(--muted)}
+.person-card{display:flex;flex-direction:column}.person-card .actions{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
+.common{font-size:11px;color:var(--goldink);background:var(--goldbg);border-radius:20px;padding:4px 8px;display:inline-block;margin-top:6px}
+.soon{font-size:10px;background:#f1eeef;color:#857a80;border-radius:20px;padding:3px 7px;margin-left:4px}
+.chip-x{border:0;background:none;color:var(--wine);margin-left:4px;padding:0;font-size:12px}
+.list-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.list-item:last-child{border:0}.list-item .grow{flex:1;min-width:0}
+/* Modal/toast */
+.modal-backdrop{display:none;position:fixed;inset:0;background:#24151bc2;z-index:20;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fffdfc;border-radius:17px;padding:25px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}.modal-head h2{font-size:24px;margin:0}.close{border:0;background:#f4e9ed;color:var(--wine);width:30px;height:30px;border-radius:50%;font-size:18px;flex:none}.modal label{display:block;font-size:12px;font-weight:bold;margin:13px 0 6px;color:#5b4b52}.modal input,.modal textarea,.modal select{width:100%;border:1px solid #e6dce0;border-radius:8px;padding:11px;font-size:13px;background:white}.modal textarea{min-height:105px;resize:vertical}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;right:22px;background:#35252c;color:white;padding:13px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(10px);transition:.2s;z-index:30;pointer-events:none;max-width:340px}.toast.show{opacity:1;transform:translateY(0)}
+.empty{padding:26px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #dfcbd2;border-radius:13px;font-size:13px}
+.footer-note{margin-top:28px;font-size:11px;color:#a0959a;text-align:center;line-height:1.6}.mobile-menu{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr)}.aside-stack{position:static}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.spotlight{grid-template-columns:1fr}.club-hero-body{grid-template-columns:auto 1fr}.club-hero-body .actions{grid-column:1/-1}}
+@media(max-width:900px){.app{grid-template-columns:205px 1fr}.content{padding:26px 24px}.topbar{padding:0 24px}.grid,.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:30px}.hero-art{min-height:170px}}
+@media(max-width:650px){
+body{padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom))}
+.app{display:block}.sidebar,.mobile-menu{display:none!important}
+.topbar{height:auto;min-height:54px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.crumb{font-size:15px;font-weight:600;color:var(--ink);min-width:0}.crumb span,.crumb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb>span#crumb{display:block;max-width:calc(100vw - 90px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-tag{display:none}
+.content{padding:16px 14px 28px}
+h1{font-size:26px;margin-bottom:10px}h2{font-size:20px}h3{font-size:16px}
+.eyebrow{font-size:10px;margin-bottom:8px;letter-spacing:1.3px}
+.lead{font-size:14px;line-height:1.6}
+.hero{grid-template-columns:1fr;padding:22px 20px 24px;gap:6px;border-radius:18px}
+.hero:after{display:none}
+.hero h1{font-size:27px}
+.hero-actions{margin-top:16px}.hero-actions .btn{flex:1;text-align:center}
+.btn{padding:12px 16px;font-size:14px;border-radius:11px}.btn.small{padding:9px 12px;font-size:13px}
+.section-head{margin:26px 0 12px;align-items:start;flex-direction:column;gap:4px}.section-head p{font-size:12px}
+.grid,.grid.two,.grid.four,.shelf{grid-template-columns:1fr;gap:10px}
+.grid.four{grid-template-columns:1fr 1fr}.grid.four .card{padding:14px}.grid.four .card p{font-size:12px;line-height:1.45}.grid.four .card-top .pill{font-size:9px;padding:4px 7px}
+.card{padding:16px;border-radius:14px}.card.club-card{padding:0}
+.clickable:hover{transform:none}.clickable:active{transform:scale(.985)}
+.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.stat span{font-size:10px}
+.toolbar{margin:16px 0;gap:8px}.toolbar .field{flex:1 1 100%;min-width:0}
+.toolbar #newQuestion{flex:1 1 100%}
+.field,input,textarea,select{font-size:16px!important}
+.seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{white-space:nowrap;padding:9px 12px;font-size:13px}
+.conversation{padding:15px}.conversation h3{font-size:16px;line-height:1.35}.conv-foot{gap:10px}.conv-foot .go{width:100%;text-align:left;margin:4px 0 0}
+.card-top{flex-wrap:wrap}.card-top .meta{width:100%}
+.layout{gap:14px}
+.post{padding:16px}.post h2{font-size:20px!important}.post-body{font-size:14px}
+.reply{margin-left:0;padding:14px}.reply:before{display:none}.typing{margin-left:0}
+.author .best{display:none}
+.composer{padding:13px;border-radius:14px}.composer-foot{flex-direction:column;align-items:stretch}.composer-foot .btn,.composer-foot select{width:100%;max-width:none!important}
+.spot-main{padding:20px;border-radius:16px}.spot-main h3{font-size:21px}.spot-main .hero-actions{flex-direction:column}
+.club-cover{font-size:19px;height:92px}
+.club-hero .club-cover{font-size:22px;padding:18px;min-height:110px}.club-hero-body{padding:16px;grid-template-columns:1fr;gap:12px}.cover-book{display:none}.club-hero-body .actions{flex-direction:row!important}.club-hero-body .actions .btn{flex:1}
+.club-hero-body h3{font-size:16px}
+.tabs{margin:16px -14px 14px;padding:0 14px}.tabs button{padding:12px 10px}
+.event{grid-template-columns:1fr}.date-box{width:84px}
+.q{padding:13px;gap:11px}.q p{font-size:13px}
+.oa-banner{padding:13px;gap:12px}.oa-banner b{font-size:15px}
+.book-row{align-items:flex-start;flex-wrap:wrap;gap:12px}.book-row h3{font-size:15px}.book-row .right{flex-direction:row;align-items:center;width:100%;justify-content:space-between;padding-left:60px}
+.profile-head{padding:18px;gap:14px}.profile-avatar{width:56px;height:56px;font-size:21px}.profile-head h2{font-size:20px}
+.modal-backdrop{align-items:flex-end;padding:0}
+.modal{width:100%;max-height:88vh;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:sheet .25s ease}
+.modal:before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:#e2d3d9;margin:-8px auto 14px}
+.modal-head h2{font-size:19px}.modal-foot .btn{flex:1}
+@keyframes sheet{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.toast{left:14px;right:14px;max-width:none;text-align:center;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 12px)}
+.footer-note{margin-top:20px}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;background:rgba(255,253,252,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));height:calc(var(--tabbar) + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#8b7f85;position:relative;padding:0}
+.tabbar button .ti{font-size:20px;line-height:1}
+.tabbar button.active{color:var(--wine);font-weight:700}
+.tabbar button.active .ti{transform:scale(1.08)}
+.tabbar .tb-badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--wine);color:#fff;font-size:9px;border-radius:9px;padding:1px 5px;font-weight:700}
+}
+
+/* ---- Recuadro de inicio: titular literario y variantes ---- */
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:0}
+.line-book{display:none;color:var(--wine);width:300px}
+.hero-art{pointer-events:none}
+/* A · marca de agua lateral con los libros */
+.hero.v-a{grid-template-columns:1fr}.hero.v-a:after{display:none}
+.hero.v-a .hero-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%);opacity:.2;filter:saturate(.7)}
+.hero.v-a .hero-copy{max-width:640px}
+/* B · solo tipografía, con la T de fondo */
+.hero.v-b{grid-template-columns:1fr}.hero.v-b .hero-art{display:none}.hero.v-b .hero-copy{max-width:680px}
+.hero.v-b:after{display:block!important;font-family:Georgia,serif;font-size:300px;right:5%;bottom:-120px;top:auto;color:rgba(118,40,61,.07)}
+.hero.v-b .eyebrow:after{content:"";display:block;width:42px;height:2px;background:var(--gold);margin-top:12px}
+/* C · ilustración de libro abierto en línea fina */
+.hero.v-c{grid-template-columns:1fr}.hero.v-c:after{display:none}.hero.v-c .book-stack{display:none}.hero.v-c .line-book{display:block}
+.hero.v-c .hero-art{position:absolute;right:30px;bottom:-14px;opacity:.28;min-height:0}
+.hero.v-c .hero-copy{max-width:620px}
+@media(max-width:650px){
+ .hero h1,.hero.v-a h1,.hero.v-b h1,.hero.v-c h1{font-size:30px;line-height:1.15}
+ .hero.v-a .hero-art{display:none}
+ .hero.v-b:after{font-size:190px;bottom:-80px;right:-4%}
+ .hero.v-c .hero-art{display:block;right:-34px;top:-8px;bottom:auto;opacity:.14}.hero.v-c .line-book{width:190px}
+}
+/* ---- Pantalla de bienvenida ---- */
+.welcome{position:fixed;inset:0;z-index:40;background:linear-gradient(160deg,#f5e9ed,#fffaf8 55%);overflow-y:auto;display:none}
+.welcome.open{display:block}
+.welcome-inner{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom))}
+.welcome .mark{width:54px;height:54px;font-size:33px;border-radius:16px;margin-bottom:22px}
+.welcome h1{font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:0;font-size:34px;line-height:1.15;margin-bottom:10px}
+.welcome h1 span{color:var(--wine)}
+.welcome .lead{margin:0 0 22px}
+.welcome .wcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.welcome label{display:block;font-size:12px;font-weight:bold;margin:16px 0 7px;color:#5b4b52}.welcome label:first-child{margin-top:0}
+.welcome input,.welcome select{width:100%;border:1px solid #e6dce0;border-radius:10px;padding:13px;font-size:16px;background:#fff;color:var(--ink)}
+.welcome input:focus,.welcome select:focus{outline:2px solid #d9b8c3;border-color:var(--wine)}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{border:1px solid #e6d6dc;background:#fff;color:#6d6268;border-radius:20px;padding:9px 13px;font-size:13px}
+.choice button.on{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:bold}
+.welcome .add-row{display:flex;gap:8px;margin-top:10px}.welcome .add-row input{flex:1}
+.welcome .err{color:#b0304f;font-size:12px;margin-top:8px;min-height:15px}
+.welcome .go-btn{width:100%;margin-top:18px;padding:15px;font-size:15px;border-radius:12px}
+.welcome .small-print{font-size:11px;color:#9b8f95;text-align:center;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="mark">T</div><div><div class="brand-name">Tirant Universitario</div><div class="brand-sub">APRENDE · COMPARTE · DEBATE</div></div></div>
+  <div class="nav-label">Espacio universitario</div>
+  <nav class="nav">
+    <button class="active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button>
+    <button data-page="foro"><span class="nav-icon">▤</span>Foro</button>
+    <button data-page="clubes"><span class="nav-icon">◉</span>Clubes de lectura<span class="badge">2</span></button>
+    <button data-page="biblioteca"><span class="nav-icon">▥</span>Biblioteca</button>
+    <button data-page="comunidad"><span class="nav-icon">♧</span>Comunidad</button>
+  </nav>
+  <div class="nav-label" style="margin-top:18px">Mi espacio</div>
+  <nav class="nav"><button data-page="perfil"><span class="nav-icon">○</span>Mi perfil</button></nav>
+  <div class="side-note"><strong>Una comunidad para aprender juntos.</strong>No solo encuentres libros. Encuentra personas con las que compartir lo que aprendes.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button><span id="crumb">Inicio</span></div><div class="top-right"><span class="demo-tag">Prototipo demostrativo</span><button class="avatar btn-av me-av" data-go="perfil" title="Mi perfil">AL</button></div></header>
+<div class="content">
+
+<!-- INICIO -->
+<section class="page active" id="page-inicio">
+  <div class="hero v-b" id="hero"><div class="hero-copy"><div class="eyebrow">Tu universidad, sin fronteras</div><h1>No solo estudies.<br><span>Conecta, comparte y debate.</span></h1><p class="lead">Un espacio para resolver dudas con estudiantes de otras universidades, debatir temas de actualidad y acercarte a libros que despiertan nuevas preguntas, muchos de ellos en acceso abierto.</p><div class="hero-actions"><button class="btn" data-go="foro">Entrar en el foro</button><button class="btn secondary" data-go="clubes">Explorar clubes</button></div></div><div class="hero-art"><svg class="line-book" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M160 48 C130 30 80 26 30 36 V186 C80 176 130 180 160 198 Z"/><path d="M160 48 C190 30 240 26 290 36 V186 C240 176 190 180 160 198"/><path d="M160 48 V198"/><path d="M52 66 C85 60 118 62 142 72M52 90 C85 84 118 86 142 96M52 114 C85 108 118 110 142 120M52 138 C85 132 118 134 142 144"/><path d="M178 72 C202 62 235 60 268 66M178 96 C202 86 235 84 268 90M178 120 C202 110 235 108 268 114"/><path d="M262 20 L262 74 L272 64 L282 74 L282 18" stroke-width="1.8"/></svg><div class="book-stack"><div class="book one">Ideas que<br>transforman</div><div class="book two">Leer para<br>comprender</div><div class="book three">Debatir para<br>aprender</div></div></div></div>
+
+  <div class="section-head"><div><div class="eyebrow">Empieza por aquí</div><h2>Todo lo que encontrarás</h2><p>Cuatro espacios conectados entre sí. Entra en el que más te apetezca.</p></div></div>
+  <div class="grid four">
+    <article class="card clickable" data-go="foro"><div class="card-top"><span class="pill">Dudas y debate</span><span>▤</span></div><h3>El foro</h3><p>Pregunta a estudiantes de otras universidades y descubre qué les sirvió a ellos.</p><span class="meta" id="homeForumMeta"></span></article>
+    <article class="card clickable" data-go="clubes"><div class="card-top"><span class="pill">2 clubes al mes</span><span>◉</span></div><h3>Clubes de lectura</h3><p>Un libro de Tirant, preguntas compartidas y una sesión final, a veces con su autor.</p><span class="meta">Próxima sesión: 21 de enero</span></article>
+    <article class="card clickable" data-go="biblioteca"><div class="card-top"><span class="pill gold">Acceso abierto</span><span>▥</span></div><h3>La biblioteca</h3><p>Títulos para leer gratis y obras del catálogo Tirant para ampliar.</p><span class="meta" id="homeLibMeta"></span></article>
+    <article class="card clickable" data-go="comunidad"><div class="card-top"><span class="pill">Interdisciplinar</span><span>♧</span></div><h3>Comunidad</h3><p>Sigue a estudiantes con tus intereses, de tu carrera o de otras.</p><span class="meta" id="homeComMeta"></span></article>
+  </div>
+
+  <div class="section-head"><div><div class="eyebrow">Este mes en Tirant Universitario</div><h2>Club de lectura destacado</h2></div><button class="card-link" data-go="clubes">Ver todos los clubes →</button></div>
+  <div class="spotlight">
+    <div class="spot-main"><div class="pills"><span class="pill">Club de enero</span><span class="pill">Lectura en acceso abierto</span></div><h3>¿Quién construye la ciudad?</h3><p>Leemos juntos <em>La vivienda en España: respuesta institucional y colectivos vulnerables</em> (Tirant lo Blanch), una obra que mira la vivienda desde el derecho, la sociología y las políticas públicas.</p><div class="countdown"><div><b id="cdDays">–</b>días</div><div><b>18</b>participantes</div><div><b id="cdComments">–</b>comentarios</div></div><div class="hero-actions" style="margin-top:18px"><button class="btn" data-club="vivienda">Entrar en el club</button><button class="btn secondary" data-book="b1">Ver el libro</button></div></div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:8px">Lo último en el club</div><div id="homeClubFeed"></div></div>
+  </div>
+
+  <div class="section-head"><div><div class="eyebrow">Conversaciones destacadas</div><h2>Ideas que están sobre la mesa</h2></div><button class="card-link" data-go="foro">Ver todas →</button></div>
+  <div id="homeConversations"></div>
+
+  <div class="section-head"><div><div class="eyebrow">Leer sin coste</div><h2>Para empezar, en acceso abierto</h2></div><button class="card-link" data-go="biblioteca" data-access="abierto">Ver biblioteca →</button></div>
+  <div class="shelf" id="homeShelf"></div>
+</section>
+
+<!-- FORO -->
+<section class="page" id="page-foro">
+  <div class="eyebrow">Pensar en compañía</div><h1>El foro</h1><p class="lead">Plantea dudas de tu carrera o temas de actualidad y escucha a quien ya pasó por ahí: qué leyó, qué le funcionó y cómo lo entendió. Las respuestas pueden venir de cualquier universidad y disciplina.</p>
+  <div class="toolbar"><input class="field" id="forumSearch" placeholder="Buscar conversaciones…"><select class="field" id="forumFilter"><option value="">Todas las áreas</option><option>Derecho</option><option>Ciencias Sociales</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Economía</option></select><div class="seg" id="forumType"><button class="on" data-type="">Todo</button><button data-type="Duda académica">Dudas académicas</button><button data-type="Actualidad">Actualidad</button></div><button class="btn" id="newQuestion">+ Nueva conversación</button></div>
+  <div id="conversationList"></div>
+</section>
+
+<!-- HILO -->
+<section class="page" id="page-hilo">
+  <button class="back" data-go="foro">← Volver al foro</button>
+  <div class="layout">
+    <div>
+      <div id="threadMain"></div>
+      <div id="threadReplies" class="replies"></div>
+      <div id="threadTyping"></div>
+      <div class="composer">
+        <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong>Tu respuesta</strong><span>Comparte tu experiencia, una lectura o cómo lo entendiste tú</span></div></div>
+        <textarea id="replyText" placeholder="Escribe tu aportación…"></textarea>
+        <div class="composer-foot"><label class="hint"><input type="checkbox" id="attachBook"> Recomendar un libro de la biblioteca</label><select class="field" id="attachBookSel" style="display:none;min-width:0;max-width:260px;padding:8px"></select><button class="btn" id="sendReply">Publicar respuesta</button></div>
+      </div>
+    </div>
+    <div class="aside-stack" id="threadAside"></div>
+  </div>
+</section>
+
+<!-- CLUBES -->
+<section class="page" id="page-clubes">
+  <div class="eyebrow">Leer también es conversar</div><h1>Clubes de lectura</h1><p class="lead">Cada mes abrimos dos clubes alrededor de un libro de Tirant, priorizando títulos en acceso abierto. Durante unas semanas se comenta la lectura y se proponen preguntas; el día de la sesión final se debate en directo, a veces con el autor o la autora.</p>
+  <div class="section-head"><div><h2>Clubes de enero</h2><p>Abiertos ahora: únete, lee a tu ritmo y participa cuando quieras.</p></div></div>
+  <div class="grid two" id="clubListActive"></div>
+  <div class="section-head"><div><h2>Próximamente</h2><p>Puedes apuntarte ya y recibirás el aviso cuando empiece.</p></div></div>
+  <div class="grid" id="clubListNext"></div>
+  <div class="section-head"><div><h2>¿Qué te gustaría leer?</h2><p>Las propuestas más apoyadas pueden convertirse en el club del mes siguiente.</p></div></div>
+  <div class="card"><p style="margin-top:0">¿Tienes una temática o un libro en mente? Compártelo para que otras personas puedan sumarse.</p><button class="btn" id="suggestClub">Proponer una lectura</button></div>
+</section>
+
+<!-- CLUB DETALLE -->
+<section class="page" id="page-club">
+  <button class="back" data-go="clubes">← Volver a clubes</button>
+  <div id="clubHero"></div>
+  <div class="layout" style="margin-top:6px">
+    <div>
+      <div class="tabs" id="clubTabs"><button class="on" data-tab="conv">Conversación</button><button data-tab="preg">Preguntas para la sesión</button><button data-tab="sesion">Sesión en directo</button></div>
+      <div class="tabpane on" id="tab-conv">
+        <div class="composer" style="margin-top:0;margin-bottom:14px">
+          <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong>Comparte lo que estás leyendo</strong><span>Una idea, una cita que te ha llamado la atención o una pregunta</span></div></div>
+          <textarea id="clubText" placeholder="¿Qué te ha parecido esta parte?"></textarea>
+          <div class="composer-foot"><select class="field" id="clubPart" style="min-width:0;padding:8px"></select><button class="btn" id="sendClub">Publicar comentario</button></div>
+        </div>
+        <div class="seg" id="clubPartFilter" style="margin-bottom:12px"></div>
+        <div id="clubComments" class="replies" style="margin-top:0"></div>
+        <div id="clubTyping"></div>
+      </div>
+      <div class="tabpane" id="tab-preg">
+        <p class="lead" style="font-size:13px;margin-top:0">Vota las preguntas que más te interesen: las más votadas guiarán el debate del día de la sesión.</p>
+        <div id="clubQuestions"></div>
+        <div class="composer"><textarea id="newQ" placeholder="Propón una pregunta para la sesión…" style="min-height:60px"></textarea><div class="composer-foot"><span class="hint">Las preguntas se ordenan por votos.</span><button class="btn" id="sendQ">Añadir pregunta</button></div></div>
+      </div>
+      <div class="tabpane" id="tab-sesion"><div id="clubSession"></div></div>
+    </div>
+    <div class="aside-stack" id="clubAside"></div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="page" id="page-biblioteca">
+  <div class="eyebrow">Descubrir conocimiento</div><h1>La biblioteca</h1><p class="lead">Publicaciones de Tirant lo Blanch para leer gratis en acceso abierto o para adquirir y profundizar. Cada libro muestra si tiene un club o si se ha recomendado en el foro.</p>
+  <div class="oa-banner"><div class="oa-icon">◎</div><div><b>Leer en abierto, sin coste</b><span>Los títulos marcados como «Acceso abierto» se pueden leer completos y gratis desde la app.</span></div></div>
+  <div class="toolbar"><input class="field" id="bookSearch" placeholder="Buscar por título o temática…"><select class="field" id="bookFilter"><option value="">Todas las áreas</option><option>Derecho</option><option>Ciencias Sociales</option><option>Economía</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option></select><div class="seg" id="bookAccess"><button class="on" data-acc="">Todos</button><button data-acc="abierto">Acceso abierto</button><button data-acc="compra">Comprar</button></div></div>
+  <div class="card" id="bookList" style="padding:6px 20px"></div>
+  <p class="footer-note">Los títulos sobre vivienda son publicaciones reales de Tirant lo Blanch; su modalidad de acceso y los precios de esta demo son ilustrativos. Los títulos marcados como «ejemplo» son inventados. En la versión real, cada ficha enlazaría con el catálogo o con el recurso Open Access correspondiente.</p>
+</section>
+
+<!-- COMUNIDAD -->
+<section class="page" id="page-comunidad">
+  <div class="eyebrow">Aprender con otras personas</div><h1>Comunidad</h1><p class="lead">Conoce estudiantes de diferentes universidades y disciplinas. Las conversaciones más interesantes a veces empiezan fuera de tu propio ámbito de estudio.</p>
+  <div class="toolbar"><input class="field" id="peopleSearch" placeholder="Buscar por nombre, universidad o interés…"><select class="field" id="peopleFilter"><option value="">Todas las disciplinas</option><option>Derecho</option><option>Educación</option><option>Comunicación</option><option>Humanidades</option><option>Economía</option><option>Ciencias Sociales</option></select></div>
+  <div class="grid" id="peopleList"></div>
+  <p class="footer-note">Los mensajes privados entre estudiantes llegarían en una segunda fase del proyecto.</p>
+</section>
+
+<!-- PERFIL -->
+<section class="page" id="page-perfil">
+  <div class="eyebrow">Tu espacio personal</div><h1>Mi perfil</h1>
+  <div class="profile-head"><div class="profile-avatar me-av" id="profAvatar">AL</div><div><h2 style="margin-bottom:4px" id="profName">Ariadna Lorenzo</h2><div class="meta" id="profUni">Estudiante · Universidad de ejemplo</div><p style="margin:9px 0 0;color:#746c71;font-size:13px">Así te ven el resto de estudiantes de la comunidad.</p></div></div>
+  <div class="section-head"><div><h2>Mis intereses</h2><p>Se muestran en tu perfil y sirven para recomendarte conversaciones, clubes y personas afines.</p></div></div>
+  <div class="card"><div class="pills" id="interestChips"></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><input class="field" id="newInterest" placeholder="Añadir un interés…" style="min-width:200px;padding:9px 12px"><button class="btn secondary small" id="addInterest">Añadir</button><button class="btn secondary small" id="editProfile">Editar perfil</button><button class="btn secondary small" id="resetProfile">Empezar de nuevo</button></div></div>
+  <div class="section-head"><div><h2>Mi actividad</h2><p>Un resumen de tu participación en la comunidad.</p></div></div>
+  <div class="stats"><div class="stat"><strong id="joinedCount">0</strong><span>Clubes a los que te has unido</span></div><div class="stat"><strong id="followCount">0</strong><span>Perfiles que sigues</span></div><div class="stat"><strong id="questionCount">0</strong><span>Conversaciones iniciadas</span></div></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>Mis clubes</h3><div id="myClubs"></div></div>
+    <div class="card"><h3>Personas que sigo</h3><div id="myPeople"></div></div>
+    <div class="card"><h3>Mis aportaciones</h3><div id="myPosts"></div></div>
+  </div>
+</section>
+
+<div class="footer-note">Tirant Universitario · Prototipo conceptual · Conversaciones, perfiles e interacciones simuladas</div>
+</div></main></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+  <button class="active" data-go="inicio" data-tab="inicio"><span class="ti">⌂</span>Inicio</button>
+  <button data-go="foro" data-tab="foro"><span class="ti">▤</span>Foro</button>
+  <button data-go="clubes" data-tab="clubes"><span class="ti">◉</span>Clubes<span class="tb-badge">2</span></button>
+  <button data-go="biblioteca" data-tab="biblioteca"><span class="ti">▥</span>Biblioteca</button>
+  <button data-go="comunidad" data-tab="comunidad"><span class="ti">♧</span>Comunidad</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="closeModal" aria-label="Cerrar">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-foot" id="modalFoot"><button type="button" class="btn secondary" id="cancelModal">Cancelar</button><button type="submit" class="btn" id="modalSubmit">Enviar</button></div></form></div></div>
+<div class="welcome" id="welcome"><div class="welcome-inner">
+  <div class="mark">T</div>
+  <div class="eyebrow">Bienvenida a Tirant Universitario</div>
+  <h1>Antes de empezar,<br><span>cuéntanos quién eres.</span></h1>
+  <p class="lead">Así tu perfil aparecerá con tu nombre y te recomendaremos conversaciones y clubes según lo que te interesa.</p>
+  <form class="wcard" id="welcomeForm" novalidate>
+    <label for="wName">Tu nombre</label><input id="wName" autocomplete="given-name" placeholder="Nombre y apellido">
+    <label for="wArea">¿Qué estudias?</label><select id="wArea"><option value="">Elige un área</option><option>Derecho</option><option>Ciencias Sociales</option><option>Economía</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Otra</option></select>
+    <label for="wUni">Universidad <span style="font-weight:normal;color:#9b8f95">(opcional)</span></label><input id="wUni" placeholder="Por ejemplo: Universitat de València">
+    <label>Tus intereses <span style="font-weight:normal;color:#9b8f95">(elige al menos uno)</span></label>
+    <div class="choice" id="wInterests"></div>
+    <div class="add-row"><input id="wCustom" placeholder="Añadir otro interés…"><button type="button" class="btn secondary small" id="wAdd">Añadir</button></div>
+    <div class="err" id="wErr"></div>
+    <button type="submit" class="btn go-btn">Crear mi perfil →</button>
+    <p class="small-print">Tu perfil solo se guarda en este dispositivo. Es un prototipo demostrativo.</p>
+  </form>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATOS DE EJEMPLO ============ */
+const ME={name:"Ariadna Lorenzo",short:"Ariadna",initials:"AL",uni:"Universidad de ejemplo",area:"Derecho"};
+const STORE="tirantUni.perfil.v1";
+const COLORS=["#76283d","#b08a65","#687782","#8f5a6b","#6e6254","#4e5963","#a5566c"];
+
+const books=[
+ {id:"b1",title:"La vivienda en España: respuesta institucional y colectivos vulnerables",author:"Obra colectiva · Tirant lo Blanch",area:"Ciencias Sociales",access:"abierto",real:true,color:"#85344c",club:"vivienda",desc:"Una mirada a la vivienda desde varias disciplinas: aspectos teóricos, normativos y empíricos, con especial atención a los colectivos con más dificultades de acceso y a la respuesta de las instituciones."},
+ {id:"b2",title:"Reformando las tenencias de la vivienda. Un hogar para tod@s",author:"Obra colectiva · Tirant lo Blanch",area:"Derecho",access:"compra",price:"Precio de ejemplo",real:true,color:"#b08a65",desc:"Recorrido crítico por la propiedad y el alquiler en España, con propuestas sobre políticas de vivienda, arrendamientos, hipoteca y fiscalidad. Primer volumen de la colección «Derecho de la vivienda»."},
+ {id:"b3",title:"La crisis de asequibilidad de la vivienda. Análisis y propuestas",author:"Tirant lo Blanch",area:"Economía",access:"compra",price:"Precio de ejemplo",real:true,color:"#687782",desc:"Analiza qué decisiones legislativas han influido en que la vivienda sea cada vez menos asequible y plantea propuestas para mejorar el acceso, tanto en alquiler como en compra."},
+ {id:"b4",title:"Derecho y políticas públicas de vivienda en Iberoamérica",author:"Obra colectiva · Tirant lo Blanch",area:"Derecho",access:"compra",price:"Precio de ejemplo",real:true,color:"#6e6254",desc:"Estudio comparado de cómo distintos países (España, México, Argentina, Chile…) han abordado jurídica y políticamente el derecho a la vivienda."},
+ {id:"b5",title:"Aprender a aprender en la universidad",author:"Título de ejemplo",area:"Educación",access:"abierto",real:false,color:"#4e5963",club:"educacion",desc:"Una invitación a reflexionar sobre cómo aprendemos, el papel de la tecnología en el aula y las nuevas metodologías docentes."},
+ {id:"b6",title:"Pensar nuestro tiempo",author:"Título de ejemplo",area:"Humanidades",access:"abierto",real:false,color:"#8f5a6b",club:"tiempo",desc:"Ensayos breves sobre los debates culturales y filosóficos del presente."},
+ {id:"b7",title:"Plataformas digitales y conversación pública",author:"Título de ejemplo",area:"Comunicación",access:"compra",price:"Precio de ejemplo",real:false,color:"#a5566c",desc:"Cómo los modelos de negocio de las redes sociales influyen en lo que vemos, compartimos y debatimos."}
+];
+
+const people=[
+ {id:"marina",name:"Marina G.",ini:"MG",area:"Derecho",uni:"Universitat de Barcelona",bio:"4.º de Derecho. Me interesan los derechos sociales y el urbanismo.",tags:["Derecho y sociedad","Vivienda"]},
+ {id:"pau",name:"Pau R.",ini:"PR",area:"Economía",uni:"Universitat de València",bio:"Economía aplicada. Siempre con un gráfico a mano.",tags:["Políticas públicas","Vivienda"]},
+ {id:"lucia",name:"Lucía F.",ini:"LF",area:"Humanidades",uni:"Universidad Complutense de Madrid",bio:"Historia y memoria colectiva. Archivos, museos y relatos.",tags:["Humanidades","Cultura"]},
+ {id:"clara",name:"Clara M.",ini:"CM",area:"Educación",uni:"Universidad de Granada",bio:"Me interesa la innovación educativa y cómo aprendemos en comunidad.",tags:["Innovación docente","Cultura"]},
+ {id:"marc",name:"Marc R.",ini:"MR",area:"Derecho",uni:"Universitat de València",bio:"Curioso por la relación entre el derecho, la tecnología y la sociedad.",tags:["Propiedad intelectual","Derecho y sociedad"]},
+ {id:"nuria",name:"Nuria S.",ini:"NS",area:"Comunicación",uni:"Universidad de Sevilla",bio:"Analizo cómo circulan las ideas y cómo construimos opinión.",tags:["Redes sociales","Cultura"]},
+ {id:"leo",name:"Leo G.",ini:"LG",area:"Humanidades",uni:"Universidad de Salamanca",bio:"Lectura, filosofía y debates culturales. Siempre buscando nuevas perspectivas.",tags:["Humanidades","Filosofía"]},
+ {id:"irene",name:"Irene P.",ini:"IP",area:"Economía",uni:"Universidad de Zaragoza",bio:"Economía social, sostenibilidad y políticas públicas.",tags:["Políticas públicas","Sostenibilidad"]},
+ {id:"sergio",name:"Sergio T.",ini:"ST",area:"Ciencias Sociales",uni:"Universitat Autònoma de Barcelona",bio:"Sociología urbana. Barrios, gentrificación y vida cotidiana.",tags:["Vivienda","Ciudad"]}
+];
+const P=id=>people.find(p=>p.id===id);
+
+let threads=[
+ {id:"t1",type:"Duda académica",area:"Derecho",title:"¿Por qué el derecho a la vivienda «no se puede exigir» igual que otros derechos?",author:"marina",time:"hace 3 h",views:142,
+  body:"Estoy preparando el examen de Constitucional y no acabo de entender la diferencia entre los derechos fundamentales y los «principios rectores» como el artículo 47. El profesor dice que la vivienda no es exigible directamente ante un juez, pero entonces… ¿para qué sirve que esté en la Constitución? ¿Alguien lo tiene claro o me recomienda algo para entenderlo?",
+  replies:[
+   {who:"marc",time:"hace 2 h",likes:14,best:true,text:"A mí me pasó lo mismo en segundo. Lo que me ayudó fue verlo como un esquema: el art. 47 está en el capítulo de los «principios rectores de la política social y económica». Según el art. 53.3, estos principios orientan la legislación y la actuación de los poderes públicos, pero solo se pueden alegar ante los tribunales según lo que digan las leyes que los desarrollan.\n\nO sea: no es que no sirva, es que necesita una ley que lo concrete. Por eso fue tan importante la Ley 12/2023 por el derecho a la vivienda.",ref:"b2"},
+   {who:"pau",time:"hace 2 h",likes:6,text:"Desde Economía lo vemos al revés: aunque no sea exigible ante un juez, condiciona el presupuesto (ayudas al alquiler, vivienda pública…). Si te interesa la parte de «por qué ha fallado», este me abrió los ojos:",ref:"b3"},
+   {who:"sergio",time:"hace 1 h",likes:4,text:"Truco que me funcionó: buscar sentencias reales sobre desahucios y ver cómo citan el art. 47. Ahí se entiende enseguida que es un «criterio de interpretación» y no un derecho que puedas reclamar tú solo."}
+  ],
+  pool:[{who:"marc",text:"¡Exacto, {name}! Y si quieres verlo con casos concretos, el club de lectura de este mes sobre vivienda trata justo eso. Te dejo el enlace en la ficha del libro."},{who:"marina",text:"Gracias, {name}, me lo apunto para el esquema del examen. Ya os contaré si me sirvió 🙂"}]},
+ {id:"t2",type:"Actualidad",area:"Ciencias Sociales",title:"La vivienda: ¿un derecho o un bien de mercado?",author:"sergio",time:"ayer",views:231,
+  body:"Con los precios del alquiler como están, cada vez más gente de nuestra edad no se puede independizar. Desde el derecho, la economía y la sociología se ve de forma muy distinta. ¿Qué debería prevalecer en las políticas públicas: la regulación de precios, construir más o ayudas directas?",
+  replies:[
+   {who:"irene",time:"ayer",likes:11,text:"Creo que la pregunta no es «o una cosa o la otra». Sin más oferta, cualquier tope de precios se queda corto; pero sin regulación, la nueva oferta tampoco llega a quien más la necesita."},
+   {who:"marina",time:"ayer",likes:8,text:"Para el TFG estoy leyendo esta obra colectiva y está muy bien porque junta juristas, sociólogos y trabajadores sociales. ¡Y es la lectura del club de enero!",ref:"b1"},
+   {who:"lucia",time:"hace 20 h",likes:3,text:"Añado una mirada histórica: la idea de «ser propietario» como meta vital es bastante reciente en España. Entender de dónde viene ayuda a debatir hacia dónde vamos."}
+  ],
+  pool:[{who:"irene",text:"Muy interesante lo que dices, {name}. ¿Lo planteas también para ciudades pequeñas o solo para las grandes?"},{who:"sergio",text:"Totalmente de acuerdo contigo, {name}. Lo llevo como pregunta a la sesión del club del día 21."}]},
+ {id:"t3",type:"Duda académica",area:"Educación",title:"¿Cómo citáis el uso de la IA en un trabajo universitario?",author:"clara",time:"hace 5 h",views:88,
+  body:"En mi facultad cada profesor dice una cosa distinta. ¿En vuestra universidad hay normas claras sobre si se puede usar la IA y cómo indicarlo en el trabajo?",
+  replies:[
+   {who:"nuria",time:"hace 4 h",likes:9,text:"En la mía piden un párrafo al final explicando para qué la usaste (buscar ideas, corregir, resumir…) y que nunca sustituya a las fuentes. Lo más seguro es preguntar al profesor antes de empezar."},
+   {who:"leo",time:"hace 3 h",likes:5,text:"Yo lo uso para ordenar ideas, pero los libros y artículos los cito siempre de la fuente original. Si citas algo que «dijo» la IA sin comprobarlo, te la juegas."}
+  ],
+  pool:[{who:"clara",text:"¡Gracias, {name}! Me parece buena idea; lo propondré en la reunión con mi tutora."}]},
+ {id:"t4",type:"Actualidad",area:"Comunicación",title:"Redes sociales: ¿espacio público o negocio privado?",author:"nuria",time:"hace 2 días",views:176,
+  body:"¿Cómo afecta el modelo de negocio de las plataformas a la conversación pública y a la libertad de expresión? ¿Deberían tener las mismas reglas que un periódico?",
+  replies:[
+   {who:"marc",time:"hace 2 días",likes:7,text:"Desde Derecho, la clave es si son meros intermediarios o si «editan» lo que vemos con sus algoritmos. Las normas europeas recientes van por ahí."},
+   {who:"irene",time:"hace 1 día",likes:4,text:"Y desde Economía: si el producto es tu atención, el incentivo es mostrarte lo que más engancha, no lo más fiable.",ref:"b7"}
+  ],
+  pool:[{who:"nuria",text:"Buen punto, {name}. ¿Crees que la alfabetización mediática debería estar en todos los grados, no solo en Comunicación?"}]},
+ {id:"t5",type:"Actualidad",area:"Humanidades",title:"¿Quién decide qué merece ser recordado?",author:"lucia",time:"hace 4 días",views:64,
+  body:"Museos, archivos, medios y memoria colectiva: ¿cómo se construye el relato de nuestro pasado y quién se queda fuera?",
+  replies:[{who:"leo",time:"hace 3 días",likes:3,text:"Me encanta esta pregunta. Los archivos también tienen silencios: lo que no se guardó dice tanto como lo que sí.",ref:"b6"}],
+  pool:[{who:"lucia",text:"¡Qué bien visto, {name}! Esto daría para un club de lectura entero."}]}
+];
+
+const clubs=[
+ {id:"vivienda",title:"¿Quién construye la ciudad?",cover:"Sociedad y futuro",coverClass:"",area:"Ciencias Sociales",status:"activo",month:"Club de enero",book:"b1",members:18,
+  intro:"Vivienda, desigualdad y derechos: leemos una obra colectiva de Tirant que analiza la crisis de acceso a la vivienda desde varias disciplinas.",
+  session:{day:"21",month:"Ene",full:"Jueves, 21 de enero de 2027 · 19:00 h",place:"En línea (videollamada desde la app)",guest:"Invitada: una de las coordinadoras de la obra (por confirmar)",agenda:[["19:00","Bienvenida y presentación de la obra"],["19:10","Intervención de la autora invitada"],["19:30","Debate con las preguntas más votadas"],["20:10","Conclusiones y propuesta del próximo club"]]},
+  parts:["Bloque 1 · El derecho a la vivienda","Bloque 2 · Marco normativo","Bloque 3 · Colectivos vulnerables","Bloque 4 · Propuestas"],
+  comments:[
+   {who:"sergio",part:0,time:"hace 6 días",likes:9,text:"Me ha sorprendido que el libro empiece definiendo qué es una vivienda «digna y adecuada». Parece obvio, pero no lo es: ¿una habitación compartida a los 30 cuenta?"},
+   {who:"marina",part:0,time:"hace 5 días",likes:7,text:"Respondiendo a Sergio: justo eso es lo interesante para los juristas. Si no defines bien el derecho, es muy difícil exigir que se cumpla."},
+   {who:"pau",part:1,time:"hace 3 días",likes:5,text:"La parte sobre la Ley 12/2023 me ha ayudado a entender por qué se habla tanto de «zonas tensionadas». Lo había oído en las noticias y no sabía qué implicaba."},
+   {who:"clara",part:2,time:"hace 2 días",likes:6,text:"Desde Educación, me quedo con la idea de que sin vivienda estable es muy difícil sostener la escolarización de un niño. Es un problema que va mucho más allá del precio."},
+   {who:"irene",part:2,time:"ayer",likes:4,text:"Echo de menos datos sobre estudiantes universitarios desplazados. ¿Lo proponemos como pregunta para la autora?"}
+  ],
+  questions:[
+   {text:"¿Debería considerarse la vivienda un derecho fundamental, exigible ante los tribunales?",who:"marina",votes:14},
+   {text:"¿Qué medida tendría más impacto en los jóvenes: más vivienda pública en alquiler o ayudas directas?",who:"pau",votes:11},
+   {text:"¿Cómo afecta la crisis de vivienda a los estudiantes que se desplazan para estudiar?",who:"irene",votes:8},
+   {text:"¿Qué podemos aprender de otros países europeos?",who:"sergio",votes:5}
+  ],
+  pool:[{who:"sergio",text:"Muy buena reflexión, {name}. ¿La llevamos a la sesión del día 21? Creo que a la autora le interesará."},{who:"marina",text:"¡Gracias por sumarte, {name}! Coincido, esa parte da para mucho debate."}]},
+ {id:"educacion",title:"Aprender de otra manera",cover:"Aula abierta",coverClass:"cover-c",area:"Educación",status:"activo",month:"Club de enero",book:"b5",members:24,
+  intro:"Lecturas sobre educación, innovación docente y nuevas formas de aprender en la universidad.",
+  session:{day:"28",month:"Ene",full:"Jueves, 28 de enero de 2027 · 18:30 h",place:"En línea (videollamada desde la app)",guest:"Invitado: profesor de innovación docente (por confirmar)",agenda:[["18:30","Bienvenida"],["18:40","Charla del invitado"],["19:00","Debate abierto"],["19:40","Cierre"]]},
+  parts:["Capítulo 1 · Cómo aprendemos","Capítulo 2 · Tecnología en el aula","Capítulo 3 · Evaluar de otra manera"],
+  comments:[
+   {who:"clara",part:0,time:"hace 4 días",likes:6,text:"Me ha hecho pensar en cuántas veces estudio solo para el examen y a la semana lo he olvidado todo."},
+   {who:"leo",part:1,time:"hace 2 días",likes:3,text:"El capítulo de la tecnología es muy equilibrado: ni todo es bueno ni todo es malo."}
+  ],
+  questions:[{text:"¿Deberían todos los grados incluir una asignatura sobre cómo estudiar?",who:"clara",votes:9},{text:"¿Puede la IA personalizar el aprendizaje sin aislar al estudiante?",who:"leo",votes:6}],
+  pool:[{who:"clara",text:"¡Me encanta, {name}! Totalmente de acuerdo."}]},
+ {id:"tiempo",title:"Pensar nuestro tiempo",cover:"Ideas en diálogo",coverClass:"cover-b",area:"Humanidades",status:"proximo",month:"Febrero",book:"b6",members:12,
+  intro:"Filosofía, cultura y preguntas contemporáneas a través de una selección de ensayos breves.",
+  session:{day:"18",month:"Feb",full:"Jueves, 18 de febrero de 2027 · 19:00 h",place:"En línea",guest:"Invitado por confirmar",agenda:[["19:00","Bienvenida"],["19:10","Debate"]]},
+  parts:["Primera parte","Segunda parte"],comments:[],questions:[{text:"¿Qué significa «pensar» en la era de la información inmediata?",who:"leo",votes:4}],
+  pool:[{who:"leo",text:"¡Qué ganas de empezar, {name}!"}]},
+ {id:"redes",title:"Lo que vemos en pantalla",cover:"Medios y sociedad",coverClass:"",area:"Comunicación",status:"proximo",month:"Febrero",book:"b7",members:9,
+  intro:"Plataformas, algoritmos y opinión pública: ¿quién decide lo que vemos?",
+  session:{day:"25",month:"Feb",full:"Jueves, 25 de febrero de 2027 · 19:00 h",place:"En línea",guest:"Invitada por confirmar",agenda:[["19:00","Bienvenida"],["19:10","Debate"]]},
+  parts:["Primera parte","Segunda parte"],comments:[],questions:[],pool:[{who:"nuria",text:"¡Bienvenida, {name}!"}]}
+];
+const B=id=>books.find(b=>b.id===id), C=id=>clubs.find(c=>c.id===id), T=id=>threads.find(t=>t.id===id);
+
+/* ============ ESTADO ============ */
+const state={joined:new Set(["vivienda"]),followed:new Set(),started:[],myPosts:[],interests:["Propiedad intelectual","Humanidades","Cultura","Derecho y sociedad"],liked:new Set(),voted:new Set(),progress:{vivienda:1,educacion:0,tiempo:0,redes:0},currentThread:null,currentClub:null,clubPartFilter:-1,forumType:"",bookAccess:""};
+
+/* ============ UTILIDADES ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function colorFor(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
+function av(who,size){if(who==="me")return `<div class="avatar" style="background:var(--wine);color:#fff;${size?`width:${size}px;height:${size}px`:""}">${ME.initials}</div>`;const p=P(who);return `<div class="avatar" style="background:${colorFor(p.id)};color:#fff;${size?`width:${size}px;height:${size}px`:""}">${p.ini}</div>`}
+function whoLine(who){if(who==="me")return `<strong>${esc(ME.name)} <span class="pill" style="font-size:9px;padding:3px 7px">Tú</span></strong><span>${esc(ME.area)} · ${esc(ME.uni)}</span>`;const p=P(who);return `<strong>${p.name}</strong><span>${p.area} · ${p.uni}</span>`}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2600)}
+function miniBook(b,w){return `<div class="mini-book" style="background:${b.color}${w?`;width:${w}px;height:${Math.round(w*1.33)}px;font-size:${Math.round(w/3)}px`:""}">${b.id.replace("b","0")}</div>`}
+function accessPill(b){return b.access==="abierto"?'<span class="pill gold">◎ Acceso abierto</span>':'<span class="pill">Catálogo Tirant</span>'}
+function refCard(id){const b=B(id);return `<div class="ref" data-book="${b.id}">${miniBook(b,30)}<div><b>${esc(b.title)}</b><small>${b.access==="abierto"?"Acceso abierto · Leer gratis":"Catálogo Tirant"} · Ver ficha →</small></div></div>`}
+function fill(text){return text.replace(/\{name\}/g,ME.short)}
+
+/* ============ NAVEGACIÓN ============ */
+const crumbs={inicio:"Inicio",foro:"Foro",hilo:"Foro",clubes:"Clubes de lectura",club:"Clubes de lectura",biblioteca:"Biblioteca",comunidad:"Comunidad",perfil:"Mi perfil"};
+const parentNav={hilo:"foro",club:"clubes"};
+function go(page,sub){
+ $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+ const nav=parentNav[page]||page;
+ $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===nav));
+ $$(".tabbar button").forEach(b=>b.classList.toggle("active",b.dataset.tab===nav));
+ $("#crumb").innerHTML=sub?`${crumbs[page]} <span>›</span> <b>${esc(sub)}</b>`:crumbs[page];
+ $("#sidebar").classList.remove("open");window.scrollTo({top:0});
+ if(page==="foro")renderForum();if(page==="clubes")renderClubs();if(page==="biblioteca")renderBooks();if(page==="comunidad")renderPeople();if(page==="perfil")renderProfile();if(page==="inicio")renderHome();
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){if(g.dataset.access!==undefined){state.bookAccess=g.dataset.access;$$("#bookAccess button").forEach(b=>b.classList.toggle("on",b.dataset.acc===state.bookAccess))}go(g.dataset.go);return}
+ const n=e.target.closest(".nav button");if(n){go(n.dataset.page);return}
+ const th=e.target.closest("[data-thread]");if(th){openThread(th.dataset.thread);return}
+ const cl=e.target.closest("[data-club]");if(cl){openClub(cl.dataset.club);return}
+ const bk=e.target.closest("[data-book]");if(bk){openBook(bk.dataset.book);return}
+});
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+
+/* ============ MODAL ============ */
+function openModal(title,html,handler,submitLabel){
+ $("#modalTitle").textContent=title;$("#modalFields").innerHTML=html;
+ $("#modalFoot").style.display=handler?"flex":"none";$("#modalSubmit").textContent=submitLabel||"Enviar";
+ $("#modalBackdrop").classList.add("open");
+ $("#modalForm").onsubmit=ev=>{ev.preventDefault();if(handler)handler(new FormData(ev.target));closeModal();ev.target.reset()};
+}
+function closeModal(){$("#modalBackdrop").classList.remove("open")}
+$("#closeModal").onclick=closeModal;$("#cancelModal").onclick=closeModal;$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* ============ INICIO ============ */
+function threadCard(t){const a=P(t.author)||{name:"Tú"};const faces=[...new Set(t.replies.map(r=>r.who))].slice(0,4).map(w=>av(w)).join("");
+ return `<article class="conversation clickable" data-thread="${t.id}"><div class="card-top"><div class="pills"><span class="pill">${esc(t.area)}</span><span class="pill grey">${esc(t.type)}</span></div><span class="meta">Por ${esc(t.author==="me"?"ti":a.name)}${t.author!=="me"&&a.uni?" · "+a.uni:""} · ${esc(t.time)}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.body.length>190?t.body.slice(0,190)+"…":t.body)}</p><div class="conv-foot"><div class="faces">${faces}</div><span>◌ ${t.replies.length} respuestas</span><span>◉ ${t.views} lecturas</span>${t.replies.some(r=>r.ref)?'<span>▥ Con lecturas recomendadas</span>':''}<button class="go">Entrar en la conversación →</button></div></article>`}
+function renderHome(){
+ const top=[...threads].sort((a,b)=>b.replies.length-a.replies.length).slice(0,2);
+ $("#homeConversations").innerHTML=top.map(threadCard).join("");
+ $("#homeForumMeta").textContent=threads.length+" conversaciones activas";
+ $("#homeLibMeta").textContent=books.filter(b=>b.access==="abierto").length+" títulos en acceso abierto";
+ $("#homeComMeta").textContent=people.length+" estudiantes · "+new Set(people.map(p=>p.uni)).size+" universidades";
+ const c=C("vivienda");$("#cdComments").textContent=c.comments.length;
+ const target=new Date(2027,0,21,19,0),days=Math.max(0,Math.ceil((target-new Date())/864e5));$("#cdDays").textContent=days;
+ $("#homeClubFeed").innerHTML=c.comments.slice(-3).reverse().map(cm=>`<div class="list-item clickable" data-club="vivienda" style="border-radius:8px">${av(cm.who,30)}<div class="grow"><b style="font-size:12px">${cm.who==="me"?"Tú":P(cm.who).name}</b> <span class="meta">· ${esc(c.parts[cm.part].split(" · ")[0])}</span><div style="color:var(--muted);font-size:12px;margin-top:3px;line-height:1.45">${esc(cm.text.length>95?cm.text.slice(0,95)+"…":cm.text)}</div></div></div>`).join("");
+ $("#homeShelf").innerHTML=books.filter(b=>b.access==="abierto").map(b=>`<div class="card clickable" data-book="${b.id}">${miniBook(b)}<div><span class="pill gold">◎ Leer gratis</span><h3 style="font-size:15px;margin:7px 0 3px">${esc(b.title)}</h3><span class="meta">${esc(b.area)}${b.club?" · Tiene club de lectura":""}</span></div></div>`).join("");
+}
+
+/* ============ FORO ============ */
+function renderForum(){const q=$("#forumSearch").value.toLowerCase(),a=$("#forumFilter").value,ty=state.forumType;
+ const items=threads.filter(t=>(!a||t.area===a)&&(!ty||t.type===ty)&&(!q||(t.title+" "+t.body+" "+t.area).toLowerCase().includes(q)));
+ $("#conversationList").innerHTML=items.length?items.map(threadCard).join(""):'<div class="empty">No hay conversaciones que coincidan con tu búsqueda. ¿Por qué no abres tú la primera?</div>'}
+$("#forumSearch").addEventListener("input",renderForum);$("#forumFilter").addEventListener("change",renderForum);
+$$("#forumType button").forEach(b=>b.onclick=()=>{state.forumType=b.dataset.type;$$("#forumType button").forEach(x=>x.classList.toggle("on",x===b));renderForum()});
+
+function openThread(id){const t=T(id);state.currentThread=id;t.views++;go("hilo",t.title.length>40?t.title.slice(0,40)+"…":t.title);renderThread(t)}
+function replyHTML(r,i,t,isNew){const key=t.id+":"+i;const liked=state.liked.has(key);
+ return `<div class="reply ${r.who==="me"?"mine":""} ${isNew?"new":""}"><div class="author">${av(r.who)}<div>${whoLine(r.who)}</div>${r.best?'<span class="best">★ Respuesta más útil</span>':''}</div><div class="post-body">${esc(r.text)}</div>${r.ref?refCard(r.ref):""}<div class="reply-actions"><button class="like ${liked?"on":""}" data-like="${key}">▲ Útil · ${r.likes+(liked?1:0)}</button><span class="meta">${esc(r.time)}</span>${r.who==="me"?`<button class="del" data-del-reply="${i}">🗑 Borrar</button>`:""}</div></div>`}
+function renderThread(t,newIndex){
+ const a=t.author==="me"?"me":t.author;
+ $("#threadMain").innerHTML=`<div class="post op"><div class="pills" style="margin-bottom:14px"><span class="pill">${esc(t.area)}</span><span class="pill grey">${esc(t.type)}</span></div><h2 style="font-size:27px;line-height:1.25">${esc(t.title)}</h2><div class="author" style="margin-top:14px">${av(a)}<div>${whoLine(a)}</div><span class="meta" style="margin-left:auto">${esc(t.time)}</span></div><div class="post-body">${esc(t.body)}</div><div class="conv-foot"><span>◌ ${t.replies.length} respuestas</span><span>◉ ${t.views} lecturas</span>${t.author==="me"?`<button class="del" data-del-thread="${t.id}">🗑 Borrar conversación</button>`:""}</div></div>`;
+ $("#threadReplies").innerHTML=t.replies.map((r,i)=>replyHTML(r,i,t,i===newIndex)).join("")||'<div class="empty" style="margin-left:26px">Todavía no hay respuestas. Otros estudiantes recibirán un aviso de tu pregunta.</div>';
+ const refs=[...new Set(t.replies.filter(r=>r.ref).map(r=>r.ref))];
+ const parts=[...new Set([a,...t.replies.map(r=>r.who)])];
+ $("#threadAside").innerHTML=`<div class="side-card"><h4>Lecturas recomendadas</h4>${refs.length?refs.map(refCard).join(""):'<p class="meta" style="margin:0">Aún nadie ha recomendado lecturas. ¡Sé la primera persona!</p>'}</div><div class="side-card"><h4>Participan</h4>${parts.map(w=>`<div class="row">${av(w,30)}<div><b>${w==="me"?"Tú":P(w).name}</b><div class="meta">${w==="me"?ME.uni:P(w).uni}</div></div></div>`).join("")}<p class="meta" style="margin:10px 0 0">${new Set(parts.map(w=>w==="me"?ME.uni:P(w).uni)).size} universidades distintas en esta conversación</p></div>`;
+ $("#attachBookSel").innerHTML=books.map(b=>`<option value="${b.id}">${esc(b.title.length>45?b.title.slice(0,45)+"…":b.title)}</option>`).join("");
+ $("#threadTyping").innerHTML="";
+}
+$("#attachBook").onchange=e=>{$("#attachBookSel").style.display=e.target.checked?"inline-block":"none"};
+document.addEventListener("click",e=>{const l=e.target.closest("[data-like]");if(!l)return;const k=l.dataset.like;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);
+ const t=T(state.currentThread);if(t&&k.startsWith(t.id+":"))renderThread(t);});
+function simulateAnswer(pool,typingEl,usedKey,onDone){
+ const used=simulateAnswer.used[usedKey]||0;const resp=pool[used%pool.length];simulateAnswer.used[usedKey]=used+1;
+ setTimeout(()=>{typingEl.innerHTML=`<div class="typing">${av(resp.who,26)}<span>${P(resp.who).name} está escribiendo</span><span class="dots"><i></i><i></i><i></i></span></div>`},700);
+ setTimeout(()=>{typingEl.innerHTML="";onDone({who:resp.who,text:fill(resp.text)})},2800);
+}
+simulateAnswer.used={};
+$("#sendReply").onclick=()=>{const txt=$("#replyText").value.trim();if(!txt){$("#replyText").focus();return}
+ const t=T(state.currentThread);const r={who:"me",time:"ahora",likes:0,text:txt};if($("#attachBook").checked)r.ref=$("#attachBookSel").value;
+ r.uid="r"+Date.now();t.replies.push(r);state.myPosts.unshift({kind:"Respuesta en el foro",title:t.title,thread:t.id,uid:r.uid});
+ $("#replyText").value="";$("#attachBook").checked=false;$("#attachBookSel").style.display="none";
+ renderThread(t,t.replies.length-1);toast("Respuesta publicada.");
+ simulateAnswer(t.pool,$("#threadTyping"),t.id,ans=>{t.replies.push({...ans,time:"ahora",likes:0});if(state.currentThread===t.id&&$("#page-hilo").classList.contains("active"))renderThread(t,t.replies.length-1);toast(P(ans.who).name+" ha respondido a tu mensaje.")});
+};
+$("#newQuestion").onclick=()=>openModal("Iniciar una conversación",'<label for="qtitle">Título</label><input id="qtitle" name="title" required maxlength="120" placeholder="¿Qué pregunta te gustaría plantear?"><label for="qtype">Tipo</label><select id="qtype" name="type"><option>Duda académica</option><option>Actualidad</option></select><label for="qarea">Área</label><select id="qarea" name="area"><option>Derecho</option><option>Ciencias Sociales</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Economía</option></select><label for="qbody">Tu planteamiento</label><textarea id="qbody" name="body" required placeholder="Contextualiza tu pregunta e invita a otras personas a participar…"></textarea>',f=>{
+ const id="u"+Date.now();const area=f.get("area");const responder=people.find(p=>p.area===area)||P("marc");
+ threads.unshift({id,type:f.get("type"),area,title:f.get("title"),author:"me",time:"ahora",views:1,body:f.get("body"),replies:[],pool:[{who:responder.id,text:"¡Hola, {name}! Buena pregunta. Yo estudio "+responder.area+" en la "+responder.uni+" y algo parecido me pasó el año pasado. Lo que más me ayudó fue buscar una lectura introductoria en la biblioteca y luego comentarlo con compañeros. Si quieres, te paso lo que usé."},{who:"marc",text:"Me sumo a la conversación, {name}. Desde otra disciplina lo veo un poco distinto, pero creo que la clave está en concretar bien la pregunta."}]});
+ state.started.push(id);state.myPosts.unshift({kind:"Conversación iniciada",title:f.get("title"),thread:id});updateCounts();
+ openThread(id);toast("Tu conversación se ha publicado.");
+ const t=T(id);simulateAnswer(t.pool,$("#threadTyping"),id,ans=>{t.replies.push({...ans,time:"ahora",likes:0});if(state.currentThread===id)renderThread(t,t.replies.length-1);toast(P(ans.who).name+" ha respondido a tu pregunta.")});
+},"Publicar");
+
+/* ============ BORRAR MENSAJES PROPIOS ============ */
+function confirmDelete(what,onYes){openModal("¿Borrar "+what+"?",'<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">Se eliminará de la conversación. Esta acción no se puede deshacer.</p>',onYes,"Sí, borrar")}
+function dropLikes(prefix){[...state.liked].forEach(k=>{if(k.startsWith(prefix))state.liked.delete(k)})}
+document.addEventListener("click",e=>{
+ const dr=e.target.closest("[data-del-reply]");
+ if(dr){const t=T(state.currentThread),i=+dr.dataset.delReply;confirmDelete("tu respuesta",()=>{const r=t.replies[i];t.replies.splice(i,1);dropLikes(t.id+":");if(r&&r.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==r.uid);renderThread(t);toast("Respuesta borrada.")});return}
+ const dt=e.target.closest("[data-del-thread]");
+ if(dt){const id=dt.dataset.delThread;confirmDelete("esta conversación",()=>{threads=threads.filter(t=>t.id!==id);state.started=state.started.filter(x=>x!==id);state.myPosts=state.myPosts.filter(m=>m.thread!==id);updateCounts();go("foro");toast("Conversación borrada.")});return}
+ const dc=e.target.closest("[data-del-comment]");
+ if(dc){const c=C(state.currentClub),i=+dc.dataset.delComment;confirmDelete("tu comentario",()=>{const cm=c.comments[i];c.comments.splice(i,1);dropLikes("c:"+c.id+":");if(cm&&cm.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==cm.uid);renderClub(c);toast("Comentario borrado.")});return}
+ const dq=e.target.closest("[data-del-q]");
+ if(dq){const c=C(state.currentClub),i=+dq.dataset.delQ;confirmDelete("tu pregunta",()=>{c.questions.splice(i,1);[...state.voted].forEach(k=>{if(k.startsWith(c.id+":"))state.voted.delete(k)});renderClub(c);toast("Pregunta borrada.")});return}
+});
+
+/* ============ CLUBES ============ */
+function clubCard(c){const b=B(c.book);const j=state.joined.has(c.id);
+ return `<article class="card club-card"><div class="club-cover ${c.coverClass}"><span>${esc(c.cover)}</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${esc(c.month)}</span></div><div class="club-body"><div class="pills"><span class="pill">${esc(c.area)}</span>${b.access==="abierto"?'<span class="pill gold">◎ Acceso abierto</span>':''}</div><h3 style="margin-top:12px">${esc(c.title)}</h3><p>${esc(c.intro)}</p><div class="ref" data-book="${b.id}" style="margin-top:6px">${miniBook(b,30)}<div><b>${esc(b.title)}</b><small>Lectura del club</small></div></div><div class="meta" style="margin-top:12px">${c.members+(j&&c.id!=="vivienda"?1:0)} participantes · Sesión: ${c.session.day} ${c.session.month.toLowerCase()} · ${c.comments.length} comentarios</div><div class="actions"><button class="btn" data-club="${c.id}">Entrar en el club</button><button class="btn secondary join-btn" data-join="${c.id}">${j?"Te has unido ✓":"Unirme"}</button></div></div></article>`}
+function renderClubs(){$("#clubListActive").innerHTML=clubs.filter(c=>c.status==="activo").map(clubCard).join("");$("#clubListNext").innerHTML=clubs.filter(c=>c.status!=="activo").map(clubCard).join("")}
+document.addEventListener("click",e=>{const j=e.target.closest("[data-join]");if(!j)return;e.stopPropagation();const id=j.dataset.join;
+ if(state.joined.has(id)){state.joined.delete(id);toast("Has salido del club.")}else{state.joined.add(id);toast("Te has unido al club «"+C(id).title+"».")}
+ updateCounts();if($("#page-clubes").classList.contains("active"))renderClubs();if($("#page-club").classList.contains("active"))renderClub(C(id));},true);
+
+function openClub(id){const c=C(id);state.currentClub=id;state.clubPartFilter=-1;go("club",c.title);setTab("conv");renderClub(c)}
+function setTab(t){$$("#clubTabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".tabpane").forEach(p=>p.classList.toggle("on",p.id==="tab-"+t))}
+$$("#clubTabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function renderClub(c,newIdx){const b=B(c.book);const j=state.joined.has(c.id);const prog=state.progress[c.id]||0;
+ $("#clubHero").innerHTML=`<div class="club-hero"><div class="club-cover ${c.coverClass}"><div><div style="font-family:var(--font);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;margin-bottom:8px">${esc(c.month)} · ${esc(c.area)}</div>${esc(c.title)}</div></div><div class="club-hero-body"><div class="cover-book" style="background:${b.color}">${esc(b.title)}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${c.members+(j&&c.id!=="vivienda"?1:0)} participantes</span></div><h3 style="margin:10px 0 4px">${esc(b.title)}</h3><div class="meta">${esc(b.author)}</div><p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">${esc(c.intro)}</p></div><div class="actions" style="display:flex;flex-direction:column;gap:8px"><button class="btn ${j?"secondary":""}" data-join="${c.id}">${j?"Te has unido ✓":"Unirme al club"}</button><button class="btn ${b.access==="abierto"?"gold":"secondary"}" data-book="${b.id}">${b.access==="abierto"?"◎ Leer gratis":"Ver el libro"}</button></div></div></div>`;
+ $("#clubPart").innerHTML=c.parts.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
+ $("#clubPartFilter").innerHTML=`<button class="${state.clubPartFilter===-1?"on":""}" data-pf="-1">Todo</button>`+c.parts.map((p,i)=>`<button class="${state.clubPartFilter===i?"on":""}" data-pf="${i}">${esc(p.split(" · ")[0])}</button>`).join("");
+ $$("#clubPartFilter button").forEach(x=>x.onclick=()=>{state.clubPartFilter=+x.dataset.pf;renderClub(c)});
+ const list=c.comments.map((cm,i)=>({cm,i})).filter(o=>state.clubPartFilter===-1||o.cm.part===state.clubPartFilter);
+ $("#clubComments").innerHTML=list.length?list.map(({cm,i})=>{const k="c:"+c.id+":"+i,liked=state.liked.has(k);return `<div class="reply ${cm.who==="me"?"mine":""} ${i===newIdx?"new":""}" style="margin-left:0"><div class="author">${av(cm.who)}<div>${whoLine(cm.who)}</div><span class="pill grey" style="margin-left:auto">${esc(c.parts[cm.part].split(" · ")[0])}</span></div><div class="post-body">${esc(cm.text)}</div><div class="reply-actions"><button class="like ${liked?"on":""}" data-clike="${k}">♥ Me gusta · ${cm.likes+(liked?1:0)}</button><span class="meta">${esc(cm.time)}</span>${cm.who==="me"?`<button class="del" data-del-comment="${i}">🗑 Borrar</button>`:""}</div></div>`}).join(""):'<div class="empty">Todavía no hay comentarios en esta parte. ¡Estrena tú la conversación!</div>';
+ const qs=[...c.questions].map((q,i)=>({q,i})).sort((a,b)=>(b.q.votes+(state.voted.has(c.id+":"+b.i)?1:0))-(a.q.votes+(state.voted.has(c.id+":"+a.i)?1:0)));
+ $("#clubQuestions").innerHTML=qs.length?qs.map(({q,i})=>{const k=c.id+":"+i,v=state.voted.has(k);return `<div class="q"><button class="vote ${v?"on":""}" data-vote="${k}">▲ ${q.votes+(v?1:0)}<small>votos</small></button><div><p>${esc(q.text)}</p><div class="meta">Propuesta por ${q.who==="me"?"ti":P(q.who).name}${q.who==="me"?` · <button class="del" style="margin:0;padding:0" data-del-q="${i}">🗑 Borrar</button>`:""}</div></div></div>`}).join(""):'<div class="empty">Aún no hay preguntas. Propón la primera.</div>';
+ const s=c.session;
+ $("#clubSession").innerHTML=`<div class="card"><div class="event"><div class="date-box"><b>${s.day}</b><span>${s.month}</span></div><div><div class="eyebrow" style="margin-bottom:6px">Sesión final del club</div><h3>${esc(s.full)}</h3><p style="margin:4px 0">${esc(s.place)}</p><p style="margin:4px 0;color:var(--wine);font-weight:bold">${esc(s.guest)}</p></div></div><ul class="agenda">${s.agenda.map(a=>`<li><b>${a[0]}</b>${esc(a[1])}</li>`).join("")}</ul><div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="remindBtn">Recordármelo</button><button class="btn secondary" onclick="setTab('preg')">Ver preguntas más votadas</button></div></div>`;
+ $("#remindBtn").onclick=()=>toast("Te avisaremos el día antes de la sesión. (Demo)");
+ const doneParts=prog;
+ $("#clubAside").innerHTML=`<div class="side-card"><h4>Tu lectura</h4><div class="progress"><i style="width:${Math.round(prog/c.parts.length*100)}%"></i></div><div class="meta" style="margin:7px 0 10px">${prog} de ${c.parts.length} partes leídas</div><ul class="plan">${c.parts.map((p,i)=>`<li class="${i<doneParts?"done":""}"><span class="n">${i<doneParts?"✓":i+1}</span><span>${esc(p)}</span></li>`).join("")}</ul><button class="btn secondary small" style="margin-top:10px;width:100%" id="advanceBtn">${prog>=c.parts.length?"¡Lectura terminada! ✓":"He terminado la siguiente parte"}</button></div><div class="side-card"><h4>Próxima sesión</h4><div class="row"><div class="date-box" style="padding:6px 10px;border-radius:10px"><b style="font-size:20px">${s.day}</b><span style="font-size:9px">${s.month}</span></div><div>${esc(s.full.split(" · ")[1]||"")}<div class="meta">${esc(s.guest)}</div></div></div></div><div class="side-card"><h4>Quién participa</h4><div class="faces" style="margin-bottom:8px">${[...new Set(c.comments.map(x=>x.who))].map(w=>av(w,30)).join("")}</div><p class="meta" style="margin:0">Estudiantes de ${new Set(c.comments.filter(x=>x.who!=="me").map(x=>P(x.who).area)).size||1} disciplinas distintas</p></div>`;
+ $("#advanceBtn").onclick=()=>{if(state.progress[c.id]<c.parts.length){state.progress[c.id]++;renderClub(c);toast("¡Bien! Progreso actualizado.")}};
+}
+document.addEventListener("click",e=>{const l=e.target.closest("[data-clike]");if(l){const k=l.dataset.clike;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);renderClub(C(state.currentClub))}
+ const v=e.target.closest("[data-vote]");if(v){const k=v.dataset.vote;state.voted.has(k)?state.voted.delete(k):state.voted.add(k);renderClub(C(state.currentClub))}});
+$("#sendClub").onclick=()=>{const txt=$("#clubText").value.trim();if(!txt){$("#clubText").focus();return}const c=C(state.currentClub);
+ if(!state.joined.has(c.id)){state.joined.add(c.id);updateCounts()}
+ const part=+$("#clubPart").value;const uid="c"+Date.now();c.comments.push({who:"me",part,time:"ahora",likes:0,text:txt,uid});state.myPosts.unshift({kind:"Comentario en un club",title:c.title,club:c.id,uid});
+ $("#clubText").value="";state.clubPartFilter=-1;renderClub(c,c.comments.length-1);toast("Comentario publicado en el club.");
+ simulateAnswer(c.pool,$("#clubTyping"),"club:"+c.id,ans=>{c.comments.push({...ans,part,time:"ahora",likes:0});if(state.currentClub===c.id)renderClub(c,c.comments.length-1);toast(P(ans.who).name+" ha comentado en el club.")});
+};
+$("#sendQ").onclick=()=>{const txt=$("#newQ").value.trim();if(!txt)return;const c=C(state.currentClub);c.questions.push({text:txt,who:"me",votes:0});state.voted.add(c.id+":"+(c.questions.length-1));$("#newQ").value="";renderClub(c);toast("Pregunta añadida. ¡Ya tiene tu voto!")};
+$("#suggestClub").onclick=()=>openModal("Proponer una lectura",'<label for="ctitle">Temática o título</label><input id="ctitle" name="title" required placeholder="¿Qué te gustaría leer?"><label for="cwhy">¿Por qué sería interesante?</label><textarea id="cwhy" name="why" required placeholder="Cuéntanos tu propuesta…"></textarea>',()=>toast("Propuesta recibida. Si recibe apoyos, podría ser el próximo club."),"Enviar propuesta");
+
+/* ============ BIBLIOTECA ============ */
+function renderBooks(){const q=$("#bookSearch").value.toLowerCase(),a=$("#bookFilter").value,acc=state.bookAccess;
+ const items=books.filter(b=>(!a||b.area===a)&&(!acc||b.access===acc)&&(!q||(b.title+" "+b.area+" "+b.desc).toLowerCase().includes(q)));
+ $("#bookList").innerHTML=items.length?items.map(b=>{const mentions=threads.filter(t=>t.replies.some(r=>r.ref===b.id)).length;return `<div class="book-row" data-book="${b.id}">${miniBook(b)}<div class="grow"><div class="pills"><span class="pill">${esc(b.area)}</span>${!b.real?'<span class="pill grey">Ejemplo</span>':''}</div><h3>${esc(b.title)}</h3><p>${esc(b.desc.length>130?b.desc.slice(0,130)+"…":b.desc)}</p><span class="meta">${esc(b.author)}${b.club?" · ◉ Tiene club de lectura":""}${mentions?" · ▤ Recomendado en "+mentions+" conversación"+(mentions>1?"es":""):""}</span></div><div class="right">${accessPill(b)}<span class="card-link">Ver ficha →</span></div></div>`}).join(""):'<div class="empty" style="margin:14px 0">No hay títulos que coincidan con tu búsqueda.</div>'}
+$("#bookSearch").addEventListener("input",renderBooks);$("#bookFilter").addEventListener("change",renderBooks);
+$$("#bookAccess button").forEach(b=>b.onclick=()=>{state.bookAccess=b.dataset.acc;$$("#bookAccess button").forEach(x=>x.classList.toggle("on",x===b));renderBooks()});
+function openBook(id){const b=B(id);const ts=threads.filter(t=>t.replies.some(r=>r.ref===b.id));
+ openModal(b.title.length>60?"Ficha del libro":b.title,`<div style="display:flex;gap:16px;align-items:flex-start"><div class="cover-book" style="background:${b.color};flex:none;width:80px;height:110px;font-size:10px">${esc(b.title)}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${esc(b.area)}</span></div>${b.title.length>60?`<h3 style="margin:10px 0 4px;font-size:18px">${esc(b.title)}</h3>`:""}<div class="meta" style="margin-top:8px">${esc(b.author)}</div><p style="font-size:13px;line-height:1.6;color:var(--muted)">${esc(b.desc)}</p></div></div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">${b.access==="abierto"?'<button type="button" class="btn gold" id="bkRead">◎ Leer gratis</button>':`<button type="button" class="btn" id="bkBuy">Ver en la tienda Tirant</button>`}${b.club?`<button type="button" class="btn secondary" data-club="${b.club}" id="bkClub">Ir al club de lectura</button>`:""}</div>
+ ${ts.length?`<div style="margin-top:18px"><div class="eyebrow" style="margin-bottom:6px">Recomendado en el foro</div>${ts.map(t=>`<div class="list-item clickable" data-thread="${t.id}" style="cursor:pointer">▤<div class="grow">${esc(t.title)}</div>→</div>`).join("")}</div>`:""}
+ <p class="meta" style="margin-top:16px">${b.real?"Publicación de Tirant lo Blanch. Modalidad de acceso ilustrativa en esta demo.":"Título de ejemplo para la demo."}</p>`,null);
+ const r=$("#bkRead");if(r)r.onclick=()=>toast("En la versión real se abriría el libro completo en acceso abierto.");
+ const bu=$("#bkBuy");if(bu)bu.onclick=()=>toast("En la versión real se abriría la ficha en la tienda de Tirant.");
+ $$("#modalFields [data-club],#modalFields [data-thread]").forEach(x=>x.addEventListener("click",closeModal));
+}
+
+/* ============ COMUNIDAD ============ */
+function renderPeople(){const q=$("#peopleSearch").value.toLowerCase(),a=$("#peopleFilter").value;
+ const items=people.filter(p=>(!a||p.area===a)&&(!q||(p.name+" "+p.uni+" "+p.area+" "+p.bio+" "+p.tags.join(" ")).toLowerCase().includes(q)));
+ $("#peopleList").innerHTML=items.length?items.map(p=>{const f=state.followed.has(p.id);const common=p.tags.filter(t=>state.interests.map(x=>x.toLowerCase()).includes(t.toLowerCase()));
+ return `<article class="card person-card"><div class="person">${av(p.id)}<div><h3>${p.name}</h3><p>${p.area} · ${p.uni}</p></div></div><p>${esc(p.bio)}</p><div class="pills">${p.tags.map(t=>`<span class="pill grey">${esc(t)}</span>`).join("")}</div>${common.length?`<span class="common">✦ ${common.length} interés en común contigo</span>`:""}<div class="actions"><button class="btn small ${f?"":"secondary"}" data-follow="${p.id}">${f?"Siguiendo ✓":"Seguir +"}</button><button class="btn secondary small" disabled title="Disponible en la fase 2">Mensaje <span class="soon">Fase 2</span></button></div></article>`}).join(""):'<div class="empty">No hay perfiles que coincidan.</div>'}
+$("#peopleSearch").addEventListener("input",renderPeople);$("#peopleFilter").addEventListener("change",renderPeople);
+document.addEventListener("click",e=>{const f=e.target.closest("[data-follow]");if(!f)return;const id=f.dataset.follow;
+ if(state.followed.has(id)){state.followed.delete(id)}else{state.followed.add(id);toast("Ahora sigues a "+P(id).name+".")}updateCounts();renderPeople();if($("#page-perfil").classList.contains("active"))renderProfile()});
+
+/* ============ PERFIL ============ */
+function updateCounts(){$("#joinedCount").textContent=state.joined.size;$("#followCount").textContent=state.followed.size;$("#questionCount").textContent=state.started.length}
+function renderProfile(){updateCounts();
+ $("#interestChips").innerHTML=state.interests.map((t,i)=>`<span class="pill" style="font-size:12px;padding:7px 11px">${esc(t)}<button class="chip-x" data-rmi="${i}" aria-label="Quitar">×</button></span>`).join("")||'<span class="meta">Añade algún interés para recibir recomendaciones.</span>';
+ $$("[data-rmi]").forEach(b=>b.onclick=()=>{state.interests.splice(+b.dataset.rmi,1);saveProfile();renderProfile()});
+ $("#myClubs").innerHTML=state.joined.size?[...state.joined].map(id=>{const c=C(id);return `<div class="list-item clickable" data-club="${id}" style="cursor:pointer"><div class="mini-book" style="width:30px;height:40px;font-size:11px;background:${B(c.book).color}">◉</div><div class="grow"><b>${esc(c.title)}</b><div class="meta">Sesión ${c.session.day} ${c.session.month.toLowerCase()} · ${state.progress[id]}/${c.parts.length} partes leídas</div></div></div>`}).join(""):'<p>Aún no te has unido a ningún club. <button class="card-link" data-go="clubes">Explorar clubes →</button></p>';
+ $("#myPeople").innerHTML=state.followed.size?[...state.followed].map(id=>{const p=P(id);return `<div class="list-item">${av(id,32)}<div class="grow"><b>${p.name}</b><div class="meta">${p.area} · ${p.uni}</div></div></div>`}).join(""):'<p>Todavía no sigues a nadie. <button class="card-link" data-go="comunidad">Descubrir personas →</button></p>';
+ $("#myPosts").innerHTML=state.myPosts.length?state.myPosts.slice(0,6).map(m=>`<div class="list-item clickable" ${m.thread?`data-thread="${m.thread}"`:`data-club="${m.club}"`} style="cursor:pointer">${m.thread?"▤":"◉"}<div class="grow"><b style="font-size:12px">${esc(m.kind)}</b><div class="meta">${esc(m.title)}</div></div></div>`).join(""):'<p>Aún no has participado. <button class="card-link" data-go="foro">Ir al foro →</button></p>';
+}
+$("#addInterest").onclick=()=>{const v=$("#newInterest").value.trim();if(v&&!state.interests.includes(v)){state.interests.push(v);saveProfile();$("#newInterest").value="";renderProfile();toast("Interés añadido.")}};
+$("#newInterest").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addInterest").click()});
+$("#editProfile").onclick=()=>openModal("Editar perfil",`<label for="pname">Nombre</label><input id="pname" name="name" value="${esc(ME.name)}"><label for="parea">Estudios</label><input id="parea" name="area" value="${esc(ME.area)}"><label for="puni">Universidad</label><input id="puni" name="uni" value="${esc(ME.uni)}">`,f=>{
+ ME.name=f.get("name").trim()||"Estudiante";ME.short=ME.name.split(" ")[0];ME.initials=ME.name.split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();ME.area=f.get("area").trim()||ME.area;ME.uni=f.get("uni").trim()||ME.uni;
+ $("#profName").textContent=ME.name;$("#profAvatar").textContent=ME.initials;$("#profUni").textContent=ME.area+" · "+ME.uni;$$(".me-av").forEach(x=>x.textContent=ME.initials);saveProfile();toast("Perfil actualizado.")},"Guardar");
+
+/* ============ PERFIL PROPIO Y BIENVENIDA ============ */
+const INTEREST_OPTIONS=["Vivienda","Derecho y sociedad","Propiedad intelectual","Políticas públicas","Humanidades","Cultura","Filosofía","Innovación docente","Redes sociales","Sostenibilidad","Economía social","Tecnología e IA"];
+function initialsOf(n){return n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase()||"?"}
+function saveProfile(){try{localStorage.setItem(STORE,JSON.stringify({name:ME.name,area:ME.area,uni:ME.uni,interests:state.interests}))}catch(e){}}
+function loadProfile(){try{const d=JSON.parse(localStorage.getItem(STORE)||"null");return d&&d.name?d:null}catch(e){return null}}
+function applyProfile(d){ME.name=d.name;ME.short=d.name.split(/\s+/)[0];ME.initials=initialsOf(d.name);ME.area=d.area||"Estudiante";ME.uni=d.uni||"Universidad";state.interests=[...(d.interests||[])];
+ $$(".me-av").forEach(x=>x.textContent=ME.initials);$("#profName").textContent=ME.name;$("#profUni").textContent=ME.area+" · "+ME.uni;}
+let wSel=new Set();
+function renderWelcomeChips(){const all=[...new Set([...INTEREST_OPTIONS,...wSel])];$("#wInterests").innerHTML=all.map(t=>`<button type="button" class="${wSel.has(t)?"on":""}" data-wi="${esc(t)}">${esc(t)}</button>`).join("");
+ $$("#wInterests button").forEach(b=>b.onclick=()=>{const t=b.dataset.wi;wSel.has(t)?wSel.delete(t):wSel.add(t);renderWelcomeChips()})}
+function openWelcome(){wSel=new Set();$("#welcomeForm").reset();$("#wErr").textContent="";renderWelcomeChips();$("#welcome").classList.add("open");$("#welcome").scrollTop=0}
+$("#wAdd").onclick=()=>{const v=$("#wCustom").value.trim();if(v){wSel.add(v);$("#wCustom").value="";renderWelcomeChips()}};
+$("#wCustom").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#wAdd").click()}});
+$("#welcomeForm").onsubmit=e=>{e.preventDefault();const name=$("#wName").value.trim();
+ if(!name){$("#wErr").textContent="Escribe tu nombre para crear tu perfil.";$("#wName").focus();return}
+ if(!$("#wArea").value){$("#wErr").textContent="Elige qué estudias.";$("#wArea").focus();return}
+ if(!wSel.size){$("#wErr").textContent="Elige al menos un interés.";return}
+ applyProfile({name,area:$("#wArea").value,uni:$("#wUni").value.trim()||"Universidad",interests:[...wSel]});saveProfile();
+ $("#welcome").classList.remove("open");go("inicio");toast("¡Hola, "+ME.short+"! Tu perfil está listo.")};
+$("#resetProfile").onclick=()=>openModal("¿Empezar de nuevo?",'<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">Se borrará tu perfil de este dispositivo y volverás a la pantalla de bienvenida.</p>',()=>{try{localStorage.removeItem(STORE)}catch(e){}openWelcome()},"Sí, empezar de nuevo");
+
+/* ============ INICIO ============ */
+$("#profUni").textContent=ME.area+" · "+ME.uni;
+updateCounts();
+{const saved=loadProfile();if(saved)applyProfile(saved);else openWelcome();}
+const hv=(location.hash.match(/hero=([abc])/)||[])[1];if(hv)$("#hero").className="hero v-"+hv;
+renderHome();
+</script>
+</body></html>
