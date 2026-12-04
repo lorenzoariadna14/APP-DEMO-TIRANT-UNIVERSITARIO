@@ -225,72 +225,80 @@ h1{font-size:26px;margin-bottom:10px}h2{font-size:20px}h3{font-size:16px}
 .welcome .err{color:#b0304f;font-size:12px;margin-top:8px;min-height:15px}
 .welcome .go-btn{width:100%;margin-top:18px;padding:15px;font-size:15px;border-radius:12px}
 .welcome .small-print{font-size:11px;color:#9b8f95;text-align:center;margin-top:14px;line-height:1.5}
+
+.lang{display:inline-flex;border:1px solid #e6d6dc;border-radius:20px;padding:2px;background:#fff;flex:none}
+.lang button{border:0;background:none;font-size:11px;font-weight:700;color:#8b7f85;padding:5px 9px;border-radius:16px;letter-spacing:.3px}
+.lang button.on{background:var(--wine);color:#fff}
+.welcome .lang{position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px}
+.welcome-inner{position:relative}
+.welcome label span{font-weight:normal;color:#9b8f95}
+@media(max-width:650px){.lang button{padding:5px 7px;font-size:10.5px}.top-right{gap:8px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="mark">T</div><div><div class="brand-name">Tirant Universitario</div><div class="brand-sub">APRENDE · COMPARTE · DEBATE</div></div></div>
-  <div class="nav-label">Espacio universitario</div>
+  <div class="brand"><div class="mark">T</div><div><div class="brand-name">Tirant Universitario</div><div class="brand-sub" data-i="brandSub"></div></div></div>
+  <div class="nav-label" data-i="navUni"></div>
   <nav class="nav">
-    <button class="active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button>
-    <button data-page="foro"><span class="nav-icon">▤</span>Foro</button>
-    <button data-page="clubes"><span class="nav-icon">◉</span>Clubes de lectura<span class="badge">2</span></button>
-    <button data-page="biblioteca"><span class="nav-icon">▥</span>Biblioteca</button>
-    <button data-page="comunidad"><span class="nav-icon">♧</span>Comunidad</button>
+    <button class="active" data-page="inicio"><span class="nav-icon">⌂</span><span data-i="nInicio"></span></button>
+    <button data-page="foro"><span class="nav-icon">▤</span><span data-i="nForo"></span></button>
+    <button data-page="clubes"><span class="nav-icon">◉</span><span data-i="nClubes"></span><span class="badge">2</span></button>
+    <button data-page="biblioteca"><span class="nav-icon">▥</span><span data-i="nBiblio"></span></button>
+    <button data-page="comunidad"><span class="nav-icon">♧</span><span data-i="nCom"></span></button>
   </nav>
-  <div class="nav-label" style="margin-top:18px">Mi espacio</div>
-  <nav class="nav"><button data-page="perfil"><span class="nav-icon">○</span>Mi perfil</button></nav>
-  <div class="side-note"><strong>Una comunidad para aprender juntos.</strong>No solo encuentres libros. Encuentra personas con las que compartir lo que aprendes.</div>
+  <div class="nav-label" style="margin-top:18px" data-i="nMine"></div>
+  <nav class="nav"><button data-page="perfil"><span class="nav-icon">○</span><span data-i="nPerfil"></span></button></nav>
+  <div class="side-note" data-i="sideNote"></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="crumb"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button><span id="crumb">Inicio</span></div><div class="top-right"><span class="demo-tag">Prototipo demostrativo</span><button class="avatar btn-av me-av" data-go="perfil" title="Mi perfil">AL</button></div></header>
+<header class="topbar"><div class="crumb"><button class="mobile-menu" id="menuBtn" aria-label="Menu">☰</button><span id="crumb"></span></div><div class="top-right"><span class="demo-tag" data-i="demoTag"></span><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></div><button class="avatar btn-av me-av" data-go="perfil">AL</button></div></header>
 <div class="content">
 
 <!-- INICIO -->
 <section class="page active" id="page-inicio">
-  <div class="hero v-b" id="hero"><div class="hero-copy"><div class="eyebrow">Tu universidad, sin fronteras</div><h1>No solo estudies.<br><span>Conecta, comparte y debate.</span></h1><p class="lead">Un espacio para resolver dudas con estudiantes de otras universidades, debatir temas de actualidad y acercarte a libros que despiertan nuevas preguntas, muchos de ellos en acceso abierto.</p><div class="hero-actions"><button class="btn" data-go="foro">Entrar en el foro</button><button class="btn secondary" data-go="clubes">Explorar clubes</button></div></div><div class="hero-art"><svg class="line-book" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M160 48 C130 30 80 26 30 36 V186 C80 176 130 180 160 198 Z"/><path d="M160 48 C190 30 240 26 290 36 V186 C240 176 190 180 160 198"/><path d="M160 48 V198"/><path d="M52 66 C85 60 118 62 142 72M52 90 C85 84 118 86 142 96M52 114 C85 108 118 110 142 120M52 138 C85 132 118 134 142 144"/><path d="M178 72 C202 62 235 60 268 66M178 96 C202 86 235 84 268 90M178 120 C202 110 235 108 268 114"/><path d="M262 20 L262 74 L272 64 L282 74 L282 18" stroke-width="1.8"/></svg><div class="book-stack"><div class="book one">Ideas que<br>transforman</div><div class="book two">Leer para<br>comprender</div><div class="book three">Debatir para<br>aprender</div></div></div></div>
+  <div class="hero v-b" id="hero"><div class="hero-copy"><div class="eyebrow" data-i="hEyebrow"></div><h1 data-i="hTitle"></h1><p class="lead" data-i="hLead"></p><div class="hero-actions"><button class="btn" data-go="foro" data-i="hBtnForo"></button><button class="btn secondary" data-go="clubes" data-i="hBtnClubs"></button></div></div></div>
 
-  <div class="section-head"><div><div class="eyebrow">Empieza por aquí</div><h2>Todo lo que encontrarás</h2><p>Cuatro espacios conectados entre sí. Entra en el que más te apetezca.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow" data-i="hStartEy"></div><h2 data-i="hStartH"></h2><p data-i="hStartP"></p></div></div>
   <div class="grid four">
-    <article class="card clickable" data-go="foro"><div class="card-top"><span class="pill">Dudas y debate</span><span>▤</span></div><h3>El foro</h3><p>Pregunta a estudiantes de otras universidades y descubre qué les sirvió a ellos.</p><span class="meta" id="homeForumMeta"></span></article>
-    <article class="card clickable" data-go="clubes"><div class="card-top"><span class="pill">2 clubes al mes</span><span>◉</span></div><h3>Clubes de lectura</h3><p>Un libro de Tirant, preguntas compartidas y una sesión final, a veces con su autor.</p><span class="meta">Próxima sesión: 21 de enero</span></article>
-    <article class="card clickable" data-go="biblioteca"><div class="card-top"><span class="pill gold">Acceso abierto</span><span>▥</span></div><h3>La biblioteca</h3><p>Títulos para leer gratis y obras del catálogo Tirant para ampliar.</p><span class="meta" id="homeLibMeta"></span></article>
-    <article class="card clickable" data-go="comunidad"><div class="card-top"><span class="pill">Interdisciplinar</span><span>♧</span></div><h3>Comunidad</h3><p>Sigue a estudiantes con tus intereses, de tu carrera o de otras.</p><span class="meta" id="homeComMeta"></span></article>
+    <article class="card clickable" data-go="foro"><div class="card-top"><span class="pill" data-i="c1pill"></span><span>▤</span></div><h3 data-i="c1h"></h3><p data-i="c1p"></p><span class="meta" id="homeForumMeta"></span></article>
+    <article class="card clickable" data-go="clubes"><div class="card-top"><span class="pill" data-i="c2pill"></span><span>◉</span></div><h3 data-i="c2h"></h3><p data-i="c2p"></p><span class="meta" data-i="c2m"></span></article>
+    <article class="card clickable" data-go="biblioteca"><div class="card-top"><span class="pill gold" data-i="c3pill"></span><span>▥</span></div><h3 data-i="c3h"></h3><p data-i="c3p"></p><span class="meta" id="homeLibMeta"></span></article>
+    <article class="card clickable" data-go="comunidad"><div class="card-top"><span class="pill" data-i="c4pill"></span><span>♧</span></div><h3 data-i="c4h"></h3><p data-i="c4p"></p><span class="meta" id="homeComMeta"></span></article>
   </div>
 
-  <div class="section-head"><div><div class="eyebrow">Este mes en Tirant Universitario</div><h2>Club de lectura destacado</h2></div><button class="card-link" data-go="clubes">Ver todos los clubes →</button></div>
+  <div class="section-head"><div><div class="eyebrow" data-i="hMonthEy"></div><h2 data-i="hMonthH"></h2></div><button class="card-link" data-go="clubes" data-i="hAllClubs"></button></div>
   <div class="spotlight">
-    <div class="spot-main"><div class="pills"><span class="pill">Club de enero</span><span class="pill">Lectura en acceso abierto</span></div><h3>¿Quién construye la ciudad?</h3><p>Leemos juntos <em>La vivienda en España: respuesta institucional y colectivos vulnerables</em> (Tirant lo Blanch), una obra que mira la vivienda desde el derecho, la sociología y las políticas públicas.</p><div class="countdown"><div><b id="cdDays">–</b>días</div><div><b>18</b>participantes</div><div><b id="cdComments">–</b>comentarios</div></div><div class="hero-actions" style="margin-top:18px"><button class="btn" data-club="vivienda">Entrar en el club</button><button class="btn secondary" data-book="b1">Ver el libro</button></div></div>
-    <div class="card"><div class="eyebrow" style="margin-bottom:8px">Lo último en el club</div><div id="homeClubFeed"></div></div>
+    <div class="spot-main" id="spotMain"></div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:8px" data-i="latestClub"></div><div id="homeClubFeed"></div></div>
   </div>
 
-  <div class="section-head"><div><div class="eyebrow">Conversaciones destacadas</div><h2>Ideas que están sobre la mesa</h2></div><button class="card-link" data-go="foro">Ver todas →</button></div>
+  <div class="section-head"><div><div class="eyebrow" data-i="hConvEy"></div><h2 data-i="hConvH"></h2></div><button class="card-link" data-go="foro" data-i="seeAll"></button></div>
   <div id="homeConversations"></div>
 
-  <div class="section-head"><div><div class="eyebrow">Leer sin coste</div><h2>Para empezar, en acceso abierto</h2></div><button class="card-link" data-go="biblioteca" data-access="abierto">Ver biblioteca →</button></div>
+  <div class="section-head"><div><div class="eyebrow" data-i="hFreeEy"></div><h2 data-i="hFreeH"></h2></div><button class="card-link" data-go="biblioteca" data-access="abierto" data-i="seeLib"></button></div>
   <div class="shelf" id="homeShelf"></div>
 </section>
 
 <!-- FORO -->
 <section class="page" id="page-foro">
-  <div class="eyebrow">Pensar en compañía</div><h1>El foro</h1><p class="lead">Plantea dudas de tu carrera o temas de actualidad y escucha a quien ya pasó por ahí: qué leyó, qué le funcionó y cómo lo entendió. Las respuestas pueden venir de cualquier universidad y disciplina.</p>
-  <div class="toolbar"><input class="field" id="forumSearch" placeholder="Buscar conversaciones…"><select class="field" id="forumFilter"><option value="">Todas las áreas</option><option>Derecho</option><option>Ciencias Sociales</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Economía</option></select><div class="seg" id="forumType"><button class="on" data-type="">Todo</button><button data-type="Duda académica">Dudas académicas</button><button data-type="Actualidad">Actualidad</button></div><button class="btn" id="newQuestion">+ Nueva conversación</button></div>
+  <div class="eyebrow" data-i="fEy"></div><h1 data-i="fH"></h1><p class="lead" data-i="fLead"></p>
+  <div class="toolbar"><input class="field" id="forumSearch" data-ip="fSearch"><select class="field" id="forumFilter"></select><div class="seg" id="forumType"><button class="on" data-type="" data-i="all"></button><button data-type="duda" data-i="typeDuda"></button><button data-type="actualidad" data-i="typeAct"></button></div><button class="btn" id="newQuestion" data-i="newConv"></button></div>
   <div id="conversationList"></div>
 </section>
 
 <!-- HILO -->
 <section class="page" id="page-hilo">
-  <button class="back" data-go="foro">← Volver al foro</button>
+  <button class="back" data-go="foro" data-i="backForo"></button>
   <div class="layout">
     <div>
       <div id="threadMain"></div>
       <div id="threadReplies" class="replies"></div>
       <div id="threadTyping"></div>
       <div class="composer">
-        <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong>Tu respuesta</strong><span>Comparte tu experiencia, una lectura o cómo lo entendiste tú</span></div></div>
-        <textarea id="replyText" placeholder="Escribe tu aportación…"></textarea>
-        <div class="composer-foot"><label class="hint"><input type="checkbox" id="attachBook"> Recomendar un libro de la biblioteca</label><select class="field" id="attachBookSel" style="display:none;min-width:0;max-width:260px;padding:8px"></select><button class="btn" id="sendReply">Publicar respuesta</button></div>
+        <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong data-i="yourReply"></strong><span data-i="yourReplySub"></span></div></div>
+        <textarea id="replyText" data-ip="replyPh"></textarea>
+        <div class="composer-foot"><label class="hint"><input type="checkbox" id="attachBook"> <span data-i="recBook"></span></label><select class="field" id="attachBookSel" style="display:none;min-width:0;max-width:260px;padding:8px"></select><button class="btn" id="sendReply" data-i="publishReply"></button></div>
       </div>
     </div>
     <div class="aside-stack" id="threadAside"></div>
@@ -299,36 +307,36 @@ h1{font-size:26px;margin-bottom:10px}h2{font-size:20px}h3{font-size:16px}
 
 <!-- CLUBES -->
 <section class="page" id="page-clubes">
-  <div class="eyebrow">Leer también es conversar</div><h1>Clubes de lectura</h1><p class="lead">Cada mes abrimos dos clubes alrededor de un libro de Tirant, priorizando títulos en acceso abierto. Durante unas semanas se comenta la lectura y se proponen preguntas; el día de la sesión final se debate en directo, a veces con el autor o la autora.</p>
-  <div class="section-head"><div><h2>Clubes de enero</h2><p>Abiertos ahora: únete, lee a tu ritmo y participa cuando quieras.</p></div></div>
+  <div class="eyebrow" data-i="clEy"></div><h1 data-i="clH"></h1><p class="lead" data-i="clLead"></p>
+  <div class="section-head"><div><h2 data-i="clNowH"></h2><p data-i="clNowP"></p></div></div>
   <div class="grid two" id="clubListActive"></div>
-  <div class="section-head"><div><h2>Próximamente</h2><p>Puedes apuntarte ya y recibirás el aviso cuando empiece.</p></div></div>
+  <div class="section-head"><div><h2 data-i="clNextH"></h2><p data-i="clNextP"></p></div></div>
   <div class="grid" id="clubListNext"></div>
-  <div class="section-head"><div><h2>¿Qué te gustaría leer?</h2><p>Las propuestas más apoyadas pueden convertirse en el club del mes siguiente.</p></div></div>
-  <div class="card"><p style="margin-top:0">¿Tienes una temática o un libro en mente? Compártelo para que otras personas puedan sumarse.</p><button class="btn" id="suggestClub">Proponer una lectura</button></div>
+  <div class="section-head"><div><h2 data-i="clSugH"></h2><p data-i="clSugP"></p></div></div>
+  <div class="card"><p style="margin-top:0" data-i="clSugCard"></p><button class="btn" id="suggestClub" data-i="clSugBtn"></button></div>
 </section>
 
 <!-- CLUB DETALLE -->
 <section class="page" id="page-club">
-  <button class="back" data-go="clubes">← Volver a clubes</button>
+  <button class="back" data-go="clubes" data-i="backClubs"></button>
   <div id="clubHero"></div>
   <div class="layout" style="margin-top:6px">
     <div>
-      <div class="tabs" id="clubTabs"><button class="on" data-tab="conv">Conversación</button><button data-tab="preg">Preguntas para la sesión</button><button data-tab="sesion">Sesión en directo</button></div>
+      <div class="tabs" id="clubTabs"><button class="on" data-tab="conv" data-i="tabConv"></button><button data-tab="preg" data-i="tabQ"></button><button data-tab="sesion" data-i="tabS"></button></div>
       <div class="tabpane on" id="tab-conv">
         <div class="composer" style="margin-top:0;margin-bottom:14px">
-          <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong>Comparte lo que estás leyendo</strong><span>Una idea, una cita que te ha llamado la atención o una pregunta</span></div></div>
-          <textarea id="clubText" placeholder="¿Qué te ha parecido esta parte?"></textarea>
-          <div class="composer-foot"><select class="field" id="clubPart" style="min-width:0;padding:8px"></select><button class="btn" id="sendClub">Publicar comentario</button></div>
+          <div class="author" style="margin-bottom:10px"><div class="avatar me-av" style="background:var(--wine);color:#fff">AL</div><div><strong data-i="clubCompH"></strong><span data-i="clubCompS"></span></div></div>
+          <textarea id="clubText" data-ip="clubPh"></textarea>
+          <div class="composer-foot"><select class="field" id="clubPart" style="min-width:0;padding:8px"></select><button class="btn" id="sendClub" data-i="pubComment"></button></div>
         </div>
         <div class="seg" id="clubPartFilter" style="margin-bottom:12px"></div>
         <div id="clubComments" class="replies" style="margin-top:0"></div>
         <div id="clubTyping"></div>
       </div>
       <div class="tabpane" id="tab-preg">
-        <p class="lead" style="font-size:13px;margin-top:0">Vota las preguntas que más te interesen: las más votadas guiarán el debate del día de la sesión.</p>
+        <p class="lead" style="font-size:13px;margin-top:0" data-i="qLead"></p>
         <div id="clubQuestions"></div>
-        <div class="composer"><textarea id="newQ" placeholder="Propón una pregunta para la sesión…" style="min-height:60px"></textarea><div class="composer-foot"><span class="hint">Las preguntas se ordenan por votos.</span><button class="btn" id="sendQ">Añadir pregunta</button></div></div>
+        <div class="composer"><textarea id="newQ" data-ip="qPh" style="min-height:60px"></textarea><div class="composer-foot"><span class="hint" data-i="qHint"></span><button class="btn" id="sendQ" data-i="addQ"></button></div></div>
       </div>
       <div class="tabpane" id="tab-sesion"><div id="clubSession"></div></div>
     </div>
@@ -338,200 +346,387 @@ h1{font-size:26px;margin-bottom:10px}h2{font-size:20px}h3{font-size:16px}
 
 <!-- BIBLIOTECA -->
 <section class="page" id="page-biblioteca">
-  <div class="eyebrow">Descubrir conocimiento</div><h1>La biblioteca</h1><p class="lead">Publicaciones de Tirant lo Blanch para leer gratis en acceso abierto o para adquirir y profundizar. Cada libro muestra si tiene un club o si se ha recomendado en el foro.</p>
-  <div class="oa-banner"><div class="oa-icon">◎</div><div><b>Leer en abierto, sin coste</b><span>Los títulos marcados como «Acceso abierto» se pueden leer completos y gratis desde la app.</span></div></div>
-  <div class="toolbar"><input class="field" id="bookSearch" placeholder="Buscar por título o temática…"><select class="field" id="bookFilter"><option value="">Todas las áreas</option><option>Derecho</option><option>Ciencias Sociales</option><option>Economía</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option></select><div class="seg" id="bookAccess"><button class="on" data-acc="">Todos</button><button data-acc="abierto">Acceso abierto</button><button data-acc="compra">Comprar</button></div></div>
+  <div class="eyebrow" data-i="lbEy"></div><h1 data-i="lbH"></h1><p class="lead" data-i="lbLead"></p>
+  <div class="oa-banner"><div class="oa-icon">◎</div><div><b data-i="oaB"></b><span data-i="oaS"></span></div></div>
+  <div class="toolbar"><input class="field" id="bookSearch" data-ip="lbSearch"><select class="field" id="bookFilter"></select><div class="seg" id="bookAccess"><button class="on" data-acc="" data-i="allT"></button><button data-acc="abierto" data-i="accOpen"></button><button data-acc="compra" data-i="accBuy"></button></div></div>
   <div class="card" id="bookList" style="padding:6px 20px"></div>
-  <p class="footer-note">Los títulos sobre vivienda son publicaciones reales de Tirant lo Blanch; su modalidad de acceso y los precios de esta demo son ilustrativos. Los títulos marcados como «ejemplo» son inventados. En la versión real, cada ficha enlazaría con el catálogo o con el recurso Open Access correspondiente.</p>
+  <p class="footer-note" data-i="lbFoot"></p>
 </section>
 
 <!-- COMUNIDAD -->
 <section class="page" id="page-comunidad">
-  <div class="eyebrow">Aprender con otras personas</div><h1>Comunidad</h1><p class="lead">Conoce estudiantes de diferentes universidades y disciplinas. Las conversaciones más interesantes a veces empiezan fuera de tu propio ámbito de estudio.</p>
-  <div class="toolbar"><input class="field" id="peopleSearch" placeholder="Buscar por nombre, universidad o interés…"><select class="field" id="peopleFilter"><option value="">Todas las disciplinas</option><option>Derecho</option><option>Educación</option><option>Comunicación</option><option>Humanidades</option><option>Economía</option><option>Ciencias Sociales</option></select></div>
+  <div class="eyebrow" data-i="coEy"></div><h1 data-i="coH"></h1><p class="lead" data-i="coLead"></p>
+  <div class="toolbar"><input class="field" id="peopleSearch" data-ip="coSearch"><select class="field" id="peopleFilter"></select></div>
   <div class="grid" id="peopleList"></div>
-  <p class="footer-note">Los mensajes privados entre estudiantes llegarían en una segunda fase del proyecto.</p>
+  <p class="footer-note" data-i="coFoot"></p>
 </section>
 
 <!-- PERFIL -->
 <section class="page" id="page-perfil">
-  <div class="eyebrow">Tu espacio personal</div><h1>Mi perfil</h1>
-  <div class="profile-head"><div class="profile-avatar me-av" id="profAvatar">AL</div><div><h2 style="margin-bottom:4px" id="profName">Ariadna Lorenzo</h2><div class="meta" id="profUni">Estudiante · Universidad de ejemplo</div><p style="margin:9px 0 0;color:#746c71;font-size:13px">Así te ven el resto de estudiantes de la comunidad.</p></div></div>
-  <div class="section-head"><div><h2>Mis intereses</h2><p>Se muestran en tu perfil y sirven para recomendarte conversaciones, clubes y personas afines.</p></div></div>
-  <div class="card"><div class="pills" id="interestChips"></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><input class="field" id="newInterest" placeholder="Añadir un interés…" style="min-width:200px;padding:9px 12px"><button class="btn secondary small" id="addInterest">Añadir</button><button class="btn secondary small" id="editProfile">Editar perfil</button><button class="btn secondary small" id="resetProfile">Empezar de nuevo</button></div></div>
-  <div class="section-head"><div><h2>Mi actividad</h2><p>Un resumen de tu participación en la comunidad.</p></div></div>
-  <div class="stats"><div class="stat"><strong id="joinedCount">0</strong><span>Clubes a los que te has unido</span></div><div class="stat"><strong id="followCount">0</strong><span>Perfiles que sigues</span></div><div class="stat"><strong id="questionCount">0</strong><span>Conversaciones iniciadas</span></div></div>
+  <div class="eyebrow" data-i="pEy"></div><h1 data-i="pH"></h1>
+  <div class="profile-head"><div class="profile-avatar me-av" id="profAvatar">AL</div><div><h2 style="margin-bottom:4px" id="profName"></h2><div class="meta" id="profUni"></div><p style="margin:9px 0 0;color:#746c71;font-size:13px" data-i="pSee"></p></div></div>
+  <div class="section-head"><div><h2 data-i="pIntH"></h2><p data-i="pIntP"></p></div></div>
+  <div class="card"><div class="pills" id="interestChips"></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><input class="field" id="newInterest" data-ip="pAddPh" style="min-width:200px;padding:9px 12px"><button class="btn secondary small" id="addInterest" data-i="add"></button><button class="btn secondary small" id="editProfile" data-i="editProf"></button><button class="btn secondary small" id="resetProfile" data-i="reset"></button></div></div>
+  <div class="section-head"><div><h2 data-i="pActH"></h2><p data-i="pActP"></p></div></div>
+  <div class="stats"><div class="stat"><strong id="joinedCount">0</strong><span data-i="stJoined"></span></div><div class="stat"><strong id="followCount">0</strong><span data-i="stFollow"></span></div><div class="stat"><strong id="questionCount">0</strong><span data-i="stStarted"></span></div></div>
   <div class="grid" style="margin-top:16px">
-    <div class="card"><h3>Mis clubes</h3><div id="myClubs"></div></div>
-    <div class="card"><h3>Personas que sigo</h3><div id="myPeople"></div></div>
-    <div class="card"><h3>Mis aportaciones</h3><div id="myPosts"></div></div>
+    <div class="card"><h3 data-i="myClubs"></h3><div id="myClubs"></div></div>
+    <div class="card"><h3 data-i="myPeople"></h3><div id="myPeople"></div></div>
+    <div class="card"><h3 data-i="myPosts"></h3><div id="myPosts"></div></div>
   </div>
 </section>
 
-<div class="footer-note">Tirant Universitario · Prototipo conceptual · Conversaciones, perfiles e interacciones simuladas</div>
+<div class="footer-note" data-i="footer"></div>
 </div></main></div>
 
-<nav class="tabbar" id="tabbar" aria-label="Navegación principal">
-  <button class="active" data-go="inicio" data-tab="inicio"><span class="ti">⌂</span>Inicio</button>
-  <button data-go="foro" data-tab="foro"><span class="ti">▤</span>Foro</button>
-  <button data-go="clubes" data-tab="clubes"><span class="ti">◉</span>Clubes<span class="tb-badge">2</span></button>
-  <button data-go="biblioteca" data-tab="biblioteca"><span class="ti">▥</span>Biblioteca</button>
-  <button data-go="comunidad" data-tab="comunidad"><span class="ti">♧</span>Comunidad</button>
+<nav class="tabbar" id="tabbar">
+  <button class="active" data-go="inicio" data-tab="inicio"><span class="ti">⌂</span><span data-i="nInicio"></span></button>
+  <button data-go="foro" data-tab="foro"><span class="ti">▤</span><span data-i="nForo"></span></button>
+  <button data-go="clubes" data-tab="clubes"><span class="ti">◉</span><span data-i="nClubesShort"></span><span class="tb-badge">2</span></button>
+  <button data-go="biblioteca" data-tab="biblioteca"><span class="ti">▥</span><span data-i="nBiblio"></span></button>
+  <button data-go="comunidad" data-tab="comunidad"><span class="ti">♧</span><span data-i="nCom"></span></button>
 </nav>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="closeModal" aria-label="Cerrar">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-foot" id="modalFoot"><button type="button" class="btn secondary" id="cancelModal">Cancelar</button><button type="submit" class="btn" id="modalSubmit">Enviar</button></div></form></div></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="closeModal" aria-label="×">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-foot" id="modalFoot"><button type="button" class="btn secondary" id="cancelModal" data-i="cancel"></button><button type="submit" class="btn" id="modalSubmit"></button></div></form></div></div>
 <div class="welcome" id="welcome"><div class="welcome-inner">
+  <div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></div>
   <div class="mark">T</div>
-  <div class="eyebrow">Bienvenida a Tirant Universitario</div>
-  <h1>Antes de empezar,<br><span>cuéntanos quién eres.</span></h1>
-  <p class="lead">Así tu perfil aparecerá con tu nombre y te recomendaremos conversaciones y clubes según lo que te interesa.</p>
+  <div class="eyebrow" data-i="wEy"></div>
+  <h1 data-i="wH"></h1>
+  <p class="lead" data-i="wLead"></p>
   <form class="wcard" id="welcomeForm" novalidate>
-    <label for="wName">Tu nombre</label><input id="wName" autocomplete="given-name" placeholder="Nombre y apellido">
-    <label for="wArea">¿Qué estudias?</label><select id="wArea"><option value="">Elige un área</option><option>Derecho</option><option>Ciencias Sociales</option><option>Economía</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Otra</option></select>
-    <label for="wUni">Universidad <span style="font-weight:normal;color:#9b8f95">(opcional)</span></label><input id="wUni" placeholder="Por ejemplo: Universitat de València">
-    <label>Tus intereses <span style="font-weight:normal;color:#9b8f95">(elige al menos uno)</span></label>
+    <label for="wName" data-i="wName"></label><input id="wName" autocomplete="name" data-ip="wNamePh">
+    <label for="wArea" data-i="wArea"></label><select id="wArea"></select>
+    <label for="wUni" data-i="wUni"></label><input id="wUni" data-ip="wUniPh">
+    <label data-i="wInt"></label>
     <div class="choice" id="wInterests"></div>
-    <div class="add-row"><input id="wCustom" placeholder="Añadir otro interés…"><button type="button" class="btn secondary small" id="wAdd">Añadir</button></div>
+    <div class="add-row"><input id="wCustom" data-ip="wCustomPh"><button type="button" class="btn secondary small" id="wAdd" data-i="add"></button></div>
     <div class="err" id="wErr"></div>
-    <button type="submit" class="btn go-btn">Crear mi perfil →</button>
-    <p class="small-print">Tu perfil solo se guarda en este dispositivo. Es un prototipo demostrativo.</p>
+    <button type="submit" class="btn go-btn" data-i="wGo"></button>
+    <p class="small-print" data-i="wSmall"></p>
   </form>
 </div></div>
 <div class="toast" id="toast"></div>
-
 <script>
-/* ============ DATOS DE EJEMPLO ============ */
-const ME={name:"Ariadna Lorenzo",short:"Ariadna",initials:"AL",uni:"Universidad de ejemplo",area:"Derecho"};
-const STORE="tirantUni.perfil.v1";
+/* ============ TEXTOS DE LA INTERFAZ · [castellano, català, English] ============ */
+const D={
+brandSub:["APRENDE · COMPARTE · DEBATE","APRÈN · COMPARTEIX · DEBAT","LEARN · SHARE · DEBATE"],
+navUni:["Espacio universitario","Espai universitari","University space"],
+nInicio:["Inicio","Inici","Home"],nForo:["Foro","Fòrum","Forum"],nClubes:["Clubes de lectura","Clubs de lectura","Book clubs"],nClubesShort:["Clubes","Clubs","Clubs"],nBiblio:["Biblioteca","Biblioteca","Library"],nCom:["Comunidad","Comunitat","Community"],nMine:["Mi espacio","El meu espai","My space"],nPerfil:["Mi perfil","El meu perfil","My profile"],
+sideNote:["<strong>Una comunidad para aprender juntos.</strong>No solo encuentres libros. Encuentra personas con las que compartir lo que aprendes.","<strong>Una comunitat per aprendre junts.</strong>No només hi trobaràs llibres. Hi trobaràs persones amb qui compartir el que aprens.","<strong>A community to learn together.</strong>Don't just find books. Find people to share what you learn with."],
+demoTag:["Prototipo demostrativo","Prototip demostratiu","Demo prototype"],
+footer:["Tirant Universitario · Prototipo conceptual · Conversaciones, perfiles e interacciones simuladas","Tirant Universitario · Prototip conceptual · Converses, perfils i interaccions simulades","Tirant Universitario · Concept prototype · Simulated conversations, profiles and interactions"],
+docTitle:["Tirant Universitario · Aprende. Comparte. Debate.","Tirant Universitario · Aprèn. Comparteix. Debat.","Tirant Universitario · Learn. Share. Debate."],
+/* Inicio */
+hEyebrow:["Tu universidad, sin fronteras","La teva universitat, sense fronteres","Your university, without borders"],
+hTitle:["No solo estudies.<br><span>Conecta, comparte y debate.</span>","No només estudiïs.<br><span>Connecta, comparteix i debat.</span>","Don't just study.<br><span>Connect, share and debate.</span>"],
+hLead:["Un espacio para resolver dudas con estudiantes de otras universidades, debatir temas de actualidad y acercarte a libros que despiertan nuevas preguntas, muchos de ellos en acceso abierto.","Un espai per resoldre dubtes amb estudiants d'altres universitats, debatre temes d'actualitat i apropar-te a llibres que desperten noves preguntes, molts d'ells en accés obert.","A space to work through questions with students from other universities, debate current issues and discover books that spark new questions, many of them open access."],
+hBtnForo:["Entrar en el foro","Entra al fòrum","Go to the forum"],hBtnClubs:["Explorar clubes","Explora els clubs","Explore clubs"],
+hStartEy:["Empieza por aquí","Comença per aquí","Start here"],hStartH:["Todo lo que encontrarás","Tot el que hi trobaràs","Everything you'll find"],hStartP:["Cuatro espacios conectados entre sí. Entra en el que más te apetezca.","Quatre espais connectats entre si. Entra al que més et vingui de gust.","Four connected spaces. Jump into whichever you like."],
+c1pill:["Dudas y debate","Dubtes i debat","Questions & debate"],c1h:["El foro","El fòrum","The forum"],c1p:["Pregunta a estudiantes de otras universidades y descubre qué les sirvió a ellos.","Pregunta a estudiants d'altres universitats i descobreix què els va servir.","Ask students from other universities and find out what worked for them."],c1m:["{n} conversaciones activas","{n} converses actives","{n} active conversations"],
+c2pill:["2 clubes al mes","2 clubs al mes","2 clubs a month"],c2h:["Clubes de lectura","Clubs de lectura","Book clubs"],c2p:["Un libro de Tirant, preguntas compartidas y una sesión final, a veces con su autor.","Un llibre de Tirant, preguntes compartides i una sessió final, de vegades amb l'autor.","A Tirant book, shared questions and a final session, sometimes with the author."],c2m:["Próxima sesión: 21 de enero","Propera sessió: 21 de gener","Next session: 21 January"],
+c3pill:["Acceso abierto","Accés obert","Open access"],c3h:["La biblioteca","La biblioteca","The library"],c3p:["Títulos para leer gratis y obras del catálogo Tirant para ampliar.","Títols per llegir de franc i obres del catàleg Tirant per aprofundir-hi.","Free-to-read titles and works from the Tirant catalogue to go further."],c3m:["{n} títulos en acceso abierto","{n} títols en accés obert","{n} open-access titles"],
+c4pill:["Interdisciplinar","Interdisciplinari","Interdisciplinary"],c4h:["Comunidad","Comunitat","Community"],c4p:["Sigue a estudiantes con tus intereses, de tu carrera o de otras.","Segueix estudiants amb els teus interessos, de la teva carrera o d'altres.","Follow students who share your interests, in your degree or others."],c4m:["{n} estudiantes · {u} universidades","{n} estudiants · {u} universitats","{n} students · {u} universities"],
+hMonthEy:["Este mes en Tirant Universitario","Aquest mes a Tirant Universitario","This month at Tirant Universitario"],hMonthH:["Club de lectura destacado","Club de lectura destacat","Featured book club"],hAllClubs:["Ver todos los clubes →","Veure tots els clubs →","See all clubs →"],
+spotOpen:["Lectura en acceso abierto","Lectura en accés obert","Open-access read"],
+spotP:["Leemos juntos <em>{b}</em> (Tirant lo Blanch), una obra que mira la vivienda desde el derecho, la sociología y las políticas públicas.","Llegim junts <em>{b}</em> (Tirant lo Blanch), una obra que mira l'habitatge des del dret, la sociologia i les polítiques públiques.","We're reading <em>{b}</em> (Tirant lo Blanch) together, a book that looks at housing from law, sociology and public policy."],
+days:["días","dies","days"],participants:["participantes","participants","participants"],comments:["comentarios","comentaris","comments"],
+enterClub:["Entrar en el club","Entra al club","Enter the club"],seeBook:["Ver el libro","Veure el llibre","See the book"],latestClub:["Lo último en el club","El més recent al club","Latest in the club"],
+hConvEy:["Conversaciones destacadas","Converses destacades","Featured conversations"],hConvH:["Ideas que están sobre la mesa","Idees que són sobre la taula","Ideas on the table"],seeAll:["Ver todas →","Veure-les totes →","See all →"],
+hFreeEy:["Leer sin coste","Llegir sense cost","Read for free"],hFreeH:["Para empezar, en acceso abierto","Per començar, en accés obert","To start, open access"],seeLib:["Ver biblioteca →","Veure la biblioteca →","See library →"],
+readFree:["◎ Leer gratis","◎ Llegeix gratis","◎ Read for free"],hasClub:["Tiene club de lectura","Té club de lectura","Has a book club"],
+/* Foro */
+fEy:["Pensar en compañía","Pensar en companyia","Thinking together"],fH:["El foro","El fòrum","The forum"],
+fLead:["Plantea dudas de tu carrera o temas de actualidad y escucha a quien ya pasó por ahí: qué leyó, qué le funcionó y cómo lo entendió. Las respuestas pueden venir de cualquier universidad y disciplina.","Planteja dubtes de la teva carrera o temes d'actualitat i escolta qui ja hi ha passat: què va llegir, què li va funcionar i com ho va entendre. Les respostes poden venir de qualsevol universitat i disciplina.","Ask questions about your degree or current issues and hear from people who've been there: what they read, what worked and how they understood it. Answers can come from any university or field."],
+fSearch:["Buscar conversaciones…","Cerca converses…","Search conversations…"],allAreas:["Todas las áreas","Totes les àrees","All areas"],all:["Todo","Tot","All"],
+typeDuda:["Dudas académicas","Dubtes acadèmics","Academic questions"],typeDuda1:["Duda académica","Dubte acadèmic","Academic question"],typeAct:["Actualidad","Actualitat","Current affairs"],
+newConv:["+ Nueva conversación","+ Nova conversa","+ New conversation"],
+fEmpty:["No hay conversaciones que coincidan con tu búsqueda. ¿Por qué no abres tú la primera?","No hi ha cap conversa que coincideixi amb la cerca. Per què no n'obres tu la primera?","No conversations match your search. Why not start the first one?"],
+by:["Por {n}","Per {n}","By {n}"],youObj:["ti","tu","you"],you:["Tú","Tu","You"],
+nReplies:["{n} respuestas","{n} respostes","{n} replies"],nReads:["{n} lecturas","{n} lectures","{n} views"],withRefs:["Con lecturas recomendadas","Amb lectures recomanades","With recommended reads"],enterConv:["Entrar en la conversación →","Entra a la conversa →","Open conversation →"],
+/* Hilo */
+backForo:["← Volver al foro","← Torna al fòrum","← Back to forum"],
+yourReply:["Tu respuesta","La teva resposta","Your reply"],yourReplySub:["Comparte tu experiencia, una lectura o cómo lo entendiste tú","Comparteix la teva experiència, una lectura o com ho vas entendre tu","Share your experience, a reading or how you understood it"],
+replyPh:["Escribe tu aportación…","Escriu la teva aportació…","Write your contribution…"],recBook:["Recomendar un libro de la biblioteca","Recomanar un llibre de la biblioteca","Recommend a book from the library"],publishReply:["Publicar respuesta","Publica la resposta","Post reply"],
+recReads:["Lecturas recomendadas","Lectures recomanades","Recommended reads"],noRefs:["Aún nadie ha recomendado lecturas. ¡Sé la primera persona!","Encara ningú no ha recomanat cap lectura. Sigues la primera persona!","No one has recommended a read yet. Be the first!"],
+partic:["Participan","Hi participen","Taking part"],nUnis:["{n} universidades distintas en esta conversación","{n} universitats diferents en aquesta conversa","{n} different universities in this conversation"],
+noReplies:["Todavía no hay respuestas. Otros estudiantes recibirán un aviso de tu pregunta.","Encara no hi ha respostes. Altres estudiants rebran un avís de la teva pregunta.","No replies yet. Other students will be notified about your question."],
+useful:["▲ Útil · {n}","▲ Útil · {n}","▲ Helpful · {n}"],best:["★ Respuesta más útil","★ Resposta més útil","★ Most helpful answer"],
+del:["🗑 Borrar","🗑 Esborra","🗑 Delete"],delConv:["🗑 Borrar conversación","🗑 Esborra la conversa","🗑 Delete conversation"],
+typing:["{n} está escribiendo","{n} està escrivint","{n} is typing"],
+refOpen:["Acceso abierto · Leer gratis","Accés obert · Llegeix gratis","Open access · Read for free"],catTirant:["Catálogo Tirant","Catàleg Tirant","Tirant catalogue"],seeFicha:["Ver ficha →","Veure la fitxa →","See details →"],
+tReplied:["Respuesta publicada.","Resposta publicada.","Reply posted."],tAnswered:["{n} ha respondido a tu mensaje.","{n} ha respost el teu missatge.","{n} replied to your message."],tAnsweredQ:["{n} ha respondido a tu pregunta.","{n} ha respost la teva pregunta.","{n} answered your question."],tConvPub:["Tu conversación se ha publicado.","S'ha publicat la teva conversa.","Your conversation has been posted."],
+mNewConv:["Iniciar una conversación","Inicia una conversa","Start a conversation"],lTitle:["Título","Títol","Title"],phTitle:["¿Qué pregunta te gustaría plantear?","Quina pregunta t'agradaria plantejar?","What question would you like to ask?"],
+lType:["Tipo","Tipus","Type"],lArea:["Área","Àrea","Area"],lBody:["Tu planteamiento","El teu plantejament","Your question in detail"],phBody:["Contextualiza tu pregunta e invita a otras personas a participar…","Contextualitza la pregunta i convida altres persones a participar-hi…","Give some context and invite others to join in…"],
+publish:["Publicar","Publica","Post"],cancel:["Cancelar","Cancel·la","Cancel"],
+autoNew1:["¡Hola, {name}! Buena pregunta. Yo estudio {area} en la {uni} y algo parecido me pasó el año pasado. Lo que más me ayudó fue buscar una lectura introductoria en la biblioteca y luego comentarlo con compañeros. Si quieres, te paso lo que usé.","Hola, {name}! Bona pregunta. Jo estudio {area} a la {uni} i l'any passat em va passar una cosa semblant. El que més em va ajudar va ser buscar una lectura introductòria a la biblioteca i després comentar-la amb companys. Si vols, et passo el que vaig fer servir.","Hi {name}! Good question. I study {area} at {uni} and something similar happened to me last year. What helped most was finding an introductory read in the library and then talking it through with classmates. Happy to share what I used."],
+autoNew2:["Me sumo a la conversación, {name}. Desde otra disciplina lo veo un poco distinto, pero creo que la clave está en concretar bien la pregunta.","M'afegeixo a la conversa, {name}. Des d'una altra disciplina ho veig una mica diferent, però crec que la clau és concretar bé la pregunta.","Joining in, {name}. From another field I see it a bit differently, but I think the key is to narrow down the question."],
+/* Clubes */
+clEy:["Leer también es conversar","Llegir també és conversar","Reading is also conversation"],clH:["Clubes de lectura","Clubs de lectura","Book clubs"],
+clLead:["Cada mes abrimos dos clubes alrededor de un libro de Tirant, priorizando títulos en acceso abierto. Durante unas semanas se comenta la lectura y se proponen preguntas; el día de la sesión final se debate en directo, a veces con el autor o la autora.","Cada mes obrim dos clubs al voltant d'un llibre de Tirant, prioritzant títols en accés obert. Durant unes setmanes es comenta la lectura i es proposen preguntes; el dia de la sessió final es debat en directe, de vegades amb l'autor o l'autora.","Every month we open two clubs around a Tirant book, prioritising open-access titles. For a few weeks we discuss the reading and suggest questions; on the final session day we debate live, sometimes with the author."],
+clNowH:["Clubes de enero","Clubs de gener","January clubs"],clNowP:["Abiertos ahora: únete, lee a tu ritmo y participa cuando quieras.","Oberts ara: uneix-t'hi, llegeix al teu ritme i participa quan vulguis.","Open now: join, read at your own pace and take part whenever you like."],
+clNextH:["Próximamente","Properament","Coming soon"],clNextP:["Puedes apuntarte ya y recibirás el aviso cuando empiece.","Ja t'hi pots apuntar i rebràs l'avís quan comenci.","You can sign up now and we'll let you know when it starts."],
+clSugH:["¿Qué te gustaría leer?","Què t'agradaria llegir?","What would you like to read?"],clSugP:["Las propuestas más apoyadas pueden convertirse en el club del mes siguiente.","Les propostes amb més suport poden convertir-se en el club del mes següent.","The most supported ideas can become next month's club."],
+clSugCard:["¿Tienes una temática o un libro en mente? Compártelo para que otras personas puedan sumarse.","Tens una temàtica o un llibre al cap? Comparteix-lo perquè altres persones s'hi puguin sumar.","Have a topic or a book in mind? Share it so others can join in."],clSugBtn:["Proponer una lectura","Proposa una lectura","Suggest a reading"],
+join:["Unirme","Uneix-m'hi","Join"],joinClub:["Unirme al club","Uneix-me al club","Join the club"],joined:["Te has unido ✓","T'hi has unit ✓","Joined ✓"],clubRead:["Lectura del club","Lectura del club","Club reading"],
+sessionShort:["Sesión: {d}","Sessió: {d}","Session: {d}"],openAccess:["◎ Acceso abierto","◎ Accés obert","◎ Open access"],
+tJoined:["Te has unido al club «{n}».","T'has unit al club «{n}».","You joined “{n}”."],tLeft:["Has salido del club.","Has sortit del club.","You left the club."],
+mSug:["Proponer una lectura","Proposa una lectura","Suggest a reading"],lSugT:["Temática o título","Temàtica o títol","Topic or title"],phSugT:["¿Qué te gustaría leer?","Què t'agradaria llegir?","What would you like to read?"],lSugW:["¿Por qué sería interesante?","Per què seria interessant?","Why would it be interesting?"],phSugW:["Cuéntanos tu propuesta…","Explica'ns la teva proposta…","Tell us about your idea…"],sendSug:["Enviar propuesta","Envia la proposta","Send suggestion"],tSug:["Propuesta recibida. Si recibe apoyos, podría ser el próximo club.","Proposta rebuda. Si rep suports, podria ser el proper club.","Suggestion received. If it gets support, it could be the next club."],
+/* Club detalle */
+backClubs:["← Volver a clubes","← Torna als clubs","← Back to clubs"],tabConv:["Conversación","Conversa","Discussion"],tabQ:["Preguntas para la sesión","Preguntes per a la sessió","Questions for the session"],tabS:["Sesión en directo","Sessió en directe","Live session"],
+clubCompH:["Comparte lo que estás leyendo","Comparteix el que estàs llegint","Share what you're reading"],clubCompS:["Una idea, una cita que te ha llamado la atención o una pregunta","Una idea, una cita que t'ha cridat l'atenció o una pregunta","An idea, a quote that caught your eye or a question"],
+clubPh:["¿Qué te ha parecido esta parte?","Què t'ha semblat aquesta part?","What did you think of this part?"],pubComment:["Publicar comentario","Publica el comentari","Post comment"],
+noComments:["Todavía no hay comentarios en esta parte. ¡Estrena tú la conversación!","Encara no hi ha comentaris en aquesta part. Estrena tu la conversa!","No comments on this part yet. Start the conversation!"],
+like:["♥ Me gusta · {n}","♥ M'agrada · {n}","♥ Like · {n}"],
+qLead:["Vota las preguntas que más te interesen: las más votadas guiarán el debate del día de la sesión.","Vota les preguntes que més t'interessin: les més votades guiaran el debat el dia de la sessió.","Vote for the questions that interest you most: the top ones will guide the debate on session day."],
+votes:["votos","vots","votes"],proposedBy:["Propuesta por {n}","Proposada per {n}","Suggested by {n}"],noQ:["Aún no hay preguntas. Propón la primera.","Encara no hi ha preguntes. Proposa'n la primera.","No questions yet. Suggest the first one."],
+qPh:["Propón una pregunta para la sesión…","Proposa una pregunta per a la sessió…","Suggest a question for the session…"],qHint:["Las preguntas se ordenan por votos.","Les preguntes s'ordenen per vots.","Questions are sorted by votes."],addQ:["Añadir pregunta","Afegeix la pregunta","Add question"],
+finalSession:["Sesión final del club","Sessió final del club","Final club session"],remind:["Recordármelo","Recorda-m'ho","Remind me"],seeTopQ:["Ver preguntas más votadas","Veure les preguntes més votades","See top questions"],
+tRemind:["Te avisaremos el día antes de la sesión. (Demo)","T'avisarem el dia abans de la sessió. (Demo)","We'll remind you the day before the session. (Demo)"],
+yourReading:["Tu lectura","La teva lectura","Your reading"],partsRead:["{a} de {b} partes leídas","{a} de {b} parts llegides","{a} of {b} parts read"],nextPart:["He terminado la siguiente parte","He acabat la part següent","I've finished the next part"],readDone:["¡Lectura terminada! ✓","Lectura acabada! ✓","Reading finished! ✓"],
+nextSession:["Próxima sesión","Propera sessió","Next session"],whoTakes:["Quién participa","Qui hi participa","Who's taking part"],nDisc:["Estudiantes de {n} disciplinas distintas","Estudiants de {n} disciplines diferents","Students from {n} different fields"],
+tProgress:["¡Bien! Progreso actualizado.","Molt bé! Progrés actualitzat.","Nice! Progress updated."],tComment:["Comentario publicado en el club.","Comentari publicat al club.","Comment posted in the club."],tClubAns:["{n} ha comentado en el club.","{n} ha comentat al club.","{n} commented in the club."],tQAdded:["Pregunta añadida. ¡Ya tiene tu voto!","Pregunta afegida. Ja té el teu vot!","Question added. It already has your vote!"],
+/* Biblioteca */
+lbEy:["Descubrir conocimiento","Descobrir coneixement","Discover knowledge"],lbH:["La biblioteca","La biblioteca","The library"],
+lbLead:["Publicaciones de Tirant lo Blanch para leer gratis en acceso abierto o para adquirir y profundizar. Cada libro muestra si tiene un club o si se ha recomendado en el foro.","Publicacions de Tirant lo Blanch per llegir de franc en accés obert o per adquirir i aprofundir-hi. Cada llibre mostra si té un club o si s'ha recomanat al fòrum.","Tirant lo Blanch publications to read for free in open access or to buy and explore further. Each book shows whether it has a club or has been recommended in the forum."],
+oaB:["Leer en abierto, sin coste","Llegir en obert, sense cost","Open reading, at no cost"],oaS:["Los títulos marcados como «Acceso abierto» se pueden leer completos y gratis desde la app.","Els títols marcats com a «Accés obert» es poden llegir sencers i de franc des de l'app.","Titles marked “Open access” can be read in full, for free, from the app."],
+lbSearch:["Buscar por título o temática…","Cerca per títol o temàtica…","Search by title or topic…"],allT:["Todos","Tots","All"],accOpen:["Acceso abierto","Accés obert","Open access"],accBuy:["Comprar","Comprar","Buy"],
+lbFoot:["Los títulos sobre vivienda son publicaciones reales de Tirant lo Blanch; su modalidad de acceso en esta demo es ilustrativa. Los títulos marcados como «ejemplo» son inventados. En la versión real, cada ficha enlazaría con el catálogo o con el recurso Open Access correspondiente.","Els títols sobre habitatge són publicacions reals de Tirant lo Blanch; la modalitat d'accés en aquesta demo és il·lustrativa. Els títols marcats com a «exemple» són inventats. En la versió real, cada fitxa enllaçaria amb el catàleg o amb el recurs Open Access corresponent.","The housing titles are real Tirant lo Blanch publications; their access type in this demo is illustrative. Titles marked “example” are made up. In the real version, each entry would link to the catalogue or the corresponding Open Access resource."],
+example:["Ejemplo","Exemple","Example"],mentions1:["Recomendado en {n} conversación","Recomanat en {n} conversa","Recommended in {n} conversation"],mentionsN:["Recomendado en {n} conversaciones","Recomanat en {n} converses","Recommended in {n} conversations"],
+lbEmpty:["No hay títulos que coincidan con tu búsqueda.","No hi ha cap títol que coincideixi amb la cerca.","No titles match your search."],
+bookSheet:["Ficha del libro","Fitxa del llibre","Book details"],buyStore:["Ver en la tienda Tirant","Veure-ho a la botiga Tirant","See in the Tirant store"],goClub:["Ir al club de lectura","Anar al club de lectura","Go to the book club"],recForum:["Recomendado en el foro","Recomanat al fòrum","Recommended in the forum"],
+noteReal:["Publicación de Tirant lo Blanch. Modalidad de acceso ilustrativa en esta demo.","Publicació de Tirant lo Blanch. Modalitat d'accés il·lustrativa en aquesta demo.","Tirant lo Blanch publication. Access type is illustrative in this demo."],noteEx:["Título de ejemplo para la demo.","Títol d'exemple per a la demo.","Example title for the demo."],
+tRead:["En la versión real se abriría el libro completo en acceso abierto.","En la versió real s'obriria el llibre sencer en accés obert.","In the real version, the full open-access book would open."],tBuy:["En la versión real se abriría la ficha en la tienda de Tirant.","En la versió real s'obriria la fitxa a la botiga de Tirant.","In the real version, the Tirant store page would open."],
+/* Comunidad */
+coEy:["Aprender con otras personas","Aprendre amb altres persones","Learning with others"],coH:["Comunidad","Comunitat","Community"],
+coLead:["Conoce estudiantes de diferentes universidades y disciplinas. Las conversaciones más interesantes a veces empiezan fuera de tu propio ámbito de estudio.","Coneix estudiants de diferents universitats i disciplines. Les converses més interessants de vegades comencen fora del teu àmbit d'estudi.","Meet students from different universities and fields. The most interesting conversations sometimes start outside your own area of study."],
+coSearch:["Buscar por nombre, universidad o interés…","Cerca per nom, universitat o interès…","Search by name, university or interest…"],allDisc:["Todas las disciplinas","Totes les disciplines","All fields"],
+follow:["Seguir +","Segueix +","Follow +"],following:["Siguiendo ✓","Seguint ✓","Following ✓"],message:["Mensaje","Missatge","Message"],phase2:["Fase 2","Fase 2","Phase 2"],phase2T:["Disponible en la fase 2","Disponible a la fase 2","Available in phase 2"],
+common1:["✦ {n} interés en común contigo","✦ {n} interès en comú amb tu","✦ {n} interest in common with you"],commonN:["✦ {n} intereses en común contigo","✦ {n} interessos en comú amb tu","✦ {n} interests in common with you"],
+noPeople:["No hay perfiles que coincidan.","No hi ha cap perfil que coincideixi.","No profiles match."],coFoot:["Los mensajes privados entre estudiantes llegarían en una segunda fase del proyecto.","Els missatges privats entre estudiants arribarien en una segona fase del projecte.","Private messages between students would come in a second phase of the project."],
+tFollow:["Ahora sigues a {n}.","Ara segueixes {n}.","You're now following {n}."],
+/* Perfil */
+pEy:["Tu espacio personal","El teu espai personal","Your personal space"],pH:["Mi perfil","El meu perfil","My profile"],pSee:["Así te ven el resto de estudiantes de la comunidad.","Així et veuen la resta d'estudiants de la comunitat.","This is how other students in the community see you."],
+pIntH:["Mis intereses","Els meus interessos","My interests"],pIntP:["Se muestran en tu perfil y sirven para recomendarte conversaciones, clubes y personas afines.","Es mostren al teu perfil i serveixen per recomanar-te converses, clubs i persones afins.","They appear on your profile and help us recommend conversations, clubs and like-minded people."],
+pAddPh:["Añadir un interés…","Afegeix un interès…","Add an interest…"],add:["Añadir","Afegeix","Add"],editProf:["Editar perfil","Edita el perfil","Edit profile"],reset:["Empezar de nuevo","Torna a començar","Start over"],noInt:["Añade algún interés para recibir recomendaciones.","Afegeix algun interès per rebre recomanacions.","Add an interest to get recommendations."],
+pActH:["Mi actividad","La meva activitat","My activity"],pActP:["Un resumen de tu participación en la comunidad.","Un resum de la teva participació a la comunitat.","A summary of your participation in the community."],
+stJoined:["Clubes a los que te has unido","Clubs als quals t'has unit","Clubs you've joined"],stFollow:["Perfiles que sigues","Perfils que segueixes","Profiles you follow"],stStarted:["Conversaciones iniciadas","Converses iniciades","Conversations started"],
+myClubs:["Mis clubes","Els meus clubs","My clubs"],myPeople:["Personas que sigo","Persones que segueixo","People I follow"],myPosts:["Mis aportaciones","Les meves aportacions","My posts"],
+noClubs:["Aún no te has unido a ningún club.","Encara no t'has unit a cap club.","You haven't joined any clubs yet."],exploreClubs:["Explorar clubes →","Explora els clubs →","Explore clubs →"],
+noFollow:["Todavía no sigues a nadie.","Encara no segueixes ningú.","You're not following anyone yet."],discover:["Descubrir personas →","Descobreix persones →","Discover people →"],
+noPosts:["Aún no has participado.","Encara no hi has participat.","You haven't posted yet."],goForum:["Ir al foro →","Ves al fòrum →","Go to the forum →"],
+kReply:["Respuesta en el foro","Resposta al fòrum","Forum reply"],kStarted:["Conversación iniciada","Conversa iniciada","Conversation started"],kComment:["Comentario en un club","Comentari en un club","Club comment"],
+sessionOn:["Sesión {d}","Sessió {d}","Session {d}"],tIntAdded:["Interés añadido.","Interès afegit.","Interest added."],
+lName:["Nombre","Nom","Name"],lStudies:["Estudios","Estudis","Studies"],lUni:["Universidad","Universitat","University"],save:["Guardar","Desa","Save"],tProfUpd:["Perfil actualizado.","Perfil actualitzat.","Profile updated."],
+mReset:["¿Empezar de nuevo?","Vols tornar a començar?","Start over?"],resetTxt:["Se borrará tu perfil de este dispositivo y volverás a la pantalla de bienvenida.","S'esborrarà el teu perfil d'aquest dispositiu i tornaràs a la pantalla de benvinguda.","Your profile will be deleted from this device and you'll go back to the welcome screen."],resetYes:["Sí, empezar de nuevo","Sí, torna a començar","Yes, start over"],
+uniDefault:["Universidad","Universitat","University"],
+/* Borrar */
+delQ:["¿Borrar {w}?","Vols esborrar {w}?","Delete {w}?"],delTxt:["Se eliminará de la conversación. Esta acción no se puede deshacer.","S'eliminarà de la conversa. Aquesta acció no es pot desfer.","It will be removed from the conversation. This can't be undone."],delYes:["Sí, borrar","Sí, esborra","Yes, delete"],
+wReply:["tu respuesta","la teva resposta","your reply"],wConv:["esta conversación","aquesta conversa","this conversation"],wComment:["tu comentario","el teu comentari","your comment"],wQ:["tu pregunta","la teva pregunta","your question"],
+tDelReply:["Respuesta borrada.","Resposta esborrada.","Reply deleted."],tDelConv:["Conversación borrada.","Conversa esborrada.","Conversation deleted."],tDelComment:["Comentario borrado.","Comentari esborrat.","Comment deleted."],tDelQ:["Pregunta borrada.","Pregunta esborrada.","Question deleted."],
+/* Bienvenida */
+wEy:["Te damos la bienvenida","Et donem la benvinguda","Welcome"],
+wH:["Antes de empezar,<br><span>cuéntanos quién eres.</span>","Abans de començar,<br><span>explica'ns qui ets.</span>","Before you start,<br><span>tell us who you are.</span>"],
+wLead:["Así tu perfil aparecerá con tu nombre y te recomendaremos conversaciones y clubes según lo que te interesa.","Així el teu perfil apareixerà amb el teu nom i et recomanarem converses i clubs segons el que t'interessa.","Your profile will show your name and we'll recommend conversations and clubs based on your interests."],
+wName:["Tu nombre","El teu nom","Your name"],wNamePh:["Nombre y apellido","Nom i cognom","First and last name"],wArea:["¿Qué estudias?","Què estudies?","What do you study?"],wAreaPick:["Elige un área","Tria una àrea","Choose an area"],
+wUni:["Universidad <span>(opcional)</span>","Universitat <span>(opcional)</span>","University <span>(optional)</span>"],wUniPh:["Por ejemplo: Universitat de València","Per exemple: Universitat de València","For example: Universitat de València"],
+wInt:["Tus intereses <span>(elige al menos uno)</span>","Els teus interessos <span>(tria'n almenys un)</span>","Your interests <span>(choose at least one)</span>"],wCustomPh:["Añadir otro interés…","Afegeix un altre interès…","Add another interest…"],
+wGo:["Crear mi perfil →","Crea el meu perfil →","Create my profile →"],wSmall:["Tu perfil solo se guarda en este dispositivo. Es un prototipo demostrativo.","El teu perfil només es desa en aquest dispositiu. És un prototip demostratiu.","Your profile is only saved on this device. This is a demo prototype."],
+wErrName:["Escribe tu nombre para crear tu perfil.","Escriu el teu nom per crear el perfil.","Enter your name to create your profile."],wErrArea:["Elige qué estudias.","Tria què estudies.","Choose what you study."],wErrInt:["Elige al menos un interés.","Tria almenys un interès.","Choose at least one interest."],
+tHello:["¡Hola, {n}! Tu perfil está listo.","Hola, {n}! El teu perfil ja està a punt.","Hi {n}! Your profile is ready."]
+};
+const AREA={"Derecho":["Derecho","Dret","Law"],"Ciencias Sociales":["Ciencias Sociales","Ciències Socials","Social Sciences"],"Economía":["Economía","Economia","Economics"],"Humanidades":["Humanidades","Humanitats","Humanities"],"Educación":["Educación","Educació","Education"],"Comunicación":["Comunicación","Comunicació","Communication"],"Otra":["Otra","Una altra","Other"]};
+const INTERESTS={vivienda:["Vivienda","Habitatge","Housing"],derechoSoc:["Derecho y sociedad","Dret i societat","Law and society"],pi:["Propiedad intelectual","Propietat intel·lectual","Intellectual property"],politicas:["Políticas públicas","Polítiques públiques","Public policy"],humanidades:["Humanidades","Humanitats","Humanities"],cultura:["Cultura","Cultura","Culture"],filosofia:["Filosofía","Filosofia","Philosophy"],innovacion:["Innovación docente","Innovació docent","Teaching innovation"],redes:["Redes sociales","Xarxes socials","Social media"],sostenibilidad:["Sostenibilidad","Sostenibilitat","Sustainability"],ecoSocial:["Economía social","Economia social","Social economy"],tec:["Tecnología e IA","Tecnologia i IA","Technology and AI"],ciudad:["Ciudad","Ciutat","Cities"]};
+const INTEREST_OPTIONS=["vivienda","derechoSoc","pi","politicas","humanidades","cultura","filosofia","innovacion","redes","sostenibilidad","ecoSocial","tec"];
+
+/* ============ CONTENIDO SIMULADO · {es, ca, en} ============ */
+const X=(es,ca,en)=>({es,ca,en});
+const ME={name:"",short:"",initials:"?",uni:"",area:""};
+const STORE="tirantUni.perfil.v1", LSTORE="tirantUni.lang";
 const COLORS=["#76283d","#b08a65","#687782","#8f5a6b","#6e6254","#4e5963","#a5566c"];
 
 const books=[
- {id:"b1",title:"La vivienda en España: respuesta institucional y colectivos vulnerables",author:"Obra colectiva · Tirant lo Blanch",area:"Ciencias Sociales",access:"abierto",real:true,color:"#85344c",club:"vivienda",desc:"Una mirada a la vivienda desde varias disciplinas: aspectos teóricos, normativos y empíricos, con especial atención a los colectivos con más dificultades de acceso y a la respuesta de las instituciones."},
- {id:"b2",title:"Reformando las tenencias de la vivienda. Un hogar para tod@s",author:"Obra colectiva · Tirant lo Blanch",area:"Derecho",access:"compra",price:"Precio de ejemplo",real:true,color:"#b08a65",desc:"Recorrido crítico por la propiedad y el alquiler en España, con propuestas sobre políticas de vivienda, arrendamientos, hipoteca y fiscalidad. Primer volumen de la colección «Derecho de la vivienda»."},
- {id:"b3",title:"La crisis de asequibilidad de la vivienda. Análisis y propuestas",author:"Tirant lo Blanch",area:"Economía",access:"compra",price:"Precio de ejemplo",real:true,color:"#687782",desc:"Analiza qué decisiones legislativas han influido en que la vivienda sea cada vez menos asequible y plantea propuestas para mejorar el acceso, tanto en alquiler como en compra."},
- {id:"b4",title:"Derecho y políticas públicas de vivienda en Iberoamérica",author:"Obra colectiva · Tirant lo Blanch",area:"Derecho",access:"compra",price:"Precio de ejemplo",real:true,color:"#6e6254",desc:"Estudio comparado de cómo distintos países (España, México, Argentina, Chile…) han abordado jurídica y políticamente el derecho a la vivienda."},
- {id:"b5",title:"Aprender a aprender en la universidad",author:"Título de ejemplo",area:"Educación",access:"abierto",real:false,color:"#4e5963",club:"educacion",desc:"Una invitación a reflexionar sobre cómo aprendemos, el papel de la tecnología en el aula y las nuevas metodologías docentes."},
- {id:"b6",title:"Pensar nuestro tiempo",author:"Título de ejemplo",area:"Humanidades",access:"abierto",real:false,color:"#8f5a6b",club:"tiempo",desc:"Ensayos breves sobre los debates culturales y filosóficos del presente."},
- {id:"b7",title:"Plataformas digitales y conversación pública",author:"Título de ejemplo",area:"Comunicación",access:"compra",price:"Precio de ejemplo",real:false,color:"#a5566c",desc:"Cómo los modelos de negocio de las redes sociales influyen en lo que vemos, compartimos y debatimos."}
+ {id:"b1",title:"La vivienda en España: respuesta institucional y colectivos vulnerables",author:X("Obra colectiva · Tirant lo Blanch","Obra col·lectiva · Tirant lo Blanch","Edited volume · Tirant lo Blanch"),area:"Ciencias Sociales",access:"abierto",real:true,color:"#85344c",club:"vivienda",
+  desc:X("Una mirada a la vivienda desde varias disciplinas: aspectos teóricos, normativos y empíricos, con especial atención a los colectivos con más dificultades de acceso y a la respuesta de las instituciones.","Una mirada a l'habitatge des de diverses disciplines: aspectes teòrics, normatius i empírics, amb una atenció especial als col·lectius amb més dificultats d'accés i a la resposta de les institucions.","A look at housing from several disciplines: theoretical, legal and empirical aspects, with special attention to the groups with the hardest access and to how institutions respond.")},
+ {id:"b2",title:"Reformando las tenencias de la vivienda. Un hogar para tod@s",author:X("Obra colectiva · Tirant lo Blanch","Obra col·lectiva · Tirant lo Blanch","Edited volume · Tirant lo Blanch"),area:"Derecho",access:"compra",real:true,color:"#b08a65",
+  desc:X("Recorrido crítico por la propiedad y el alquiler en España, con propuestas sobre políticas de vivienda, arrendamientos, hipoteca y fiscalidad. Primer volumen de la colección «Derecho de la vivienda».","Recorregut crític per la propietat i el lloguer a Espanya, amb propostes sobre polítiques d'habitatge, arrendaments, hipoteca i fiscalitat. Primer volum de la col·lecció «Derecho de la vivienda».","A critical look at home ownership and renting in Spain, with proposals on housing policy, tenancies, mortgages and taxation. First volume in the “Derecho de la vivienda” series.")},
+ {id:"b3",title:"La crisis de asequibilidad de la vivienda. Análisis y propuestas",author:X("Tirant lo Blanch","Tirant lo Blanch","Tirant lo Blanch"),area:"Economía",access:"compra",real:true,color:"#687782",
+  desc:X("Analiza qué decisiones legislativas han influido en que la vivienda sea cada vez menos asequible y plantea propuestas para mejorar el acceso, tanto en alquiler como en compra.","Analitza quines decisions legislatives han fet que l'habitatge sigui cada vegada menys assequible i planteja propostes per millorar-ne l'accés, tant de lloguer com de compra.","Examines which legislative decisions have made housing less and less affordable, and proposes ways to improve access, both for renting and buying.")},
+ {id:"b4",title:"Derecho y políticas públicas de vivienda en Iberoamérica",author:X("Obra colectiva · Tirant lo Blanch","Obra col·lectiva · Tirant lo Blanch","Edited volume · Tirant lo Blanch"),area:"Derecho",access:"compra",real:true,color:"#6e6254",
+  desc:X("Estudio comparado de cómo distintos países (España, México, Argentina, Chile…) han abordado jurídica y políticamente el derecho a la vivienda.","Estudi comparat de com diversos països (Espanya, Mèxic, Argentina, Xile…) han abordat jurídicament i políticament el dret a l'habitatge.","A comparative study of how several countries (Spain, Mexico, Argentina, Chile…) have approached the right to housing in law and policy.")},
+ {id:"b5",title:X("Aprender a aprender en la universidad","Aprendre a aprendre a la universitat","Learning to learn at university"),author:X("Título de ejemplo","Títol d'exemple","Example title"),area:"Educación",access:"abierto",real:false,color:"#4e5963",club:"educacion",
+  desc:X("Una invitación a reflexionar sobre cómo aprendemos, el papel de la tecnología en el aula y las nuevas metodologías docentes.","Una invitació a reflexionar sobre com aprenem, el paper de la tecnologia a l'aula i les noves metodologies docents.","An invitation to reflect on how we learn, the role of technology in the classroom and new teaching methods.")},
+ {id:"b6",title:X("Pensar nuestro tiempo","Pensar el nostre temps","Thinking our time"),author:X("Título de ejemplo","Títol d'exemple","Example title"),area:"Humanidades",access:"abierto",real:false,color:"#8f5a6b",club:"tiempo",
+  desc:X("Ensayos breves sobre los debates culturales y filosóficos del presente.","Assajos breus sobre els debats culturals i filosòfics del present.","Short essays on today's cultural and philosophical debates.")},
+ {id:"b7",title:X("Plataformas digitales y conversación pública","Plataformes digitals i conversa pública","Digital platforms and public debate"),author:X("Título de ejemplo","Títol d'exemple","Example title"),area:"Comunicación",access:"compra",real:false,color:"#a5566c",
+  desc:X("Cómo los modelos de negocio de las redes sociales influyen en lo que vemos, compartimos y debatimos.","Com els models de negoci de les xarxes socials influeixen en el que veiem, compartim i debatem.","How social media business models shape what we see, share and debate.")}
 ];
 
 const people=[
- {id:"marina",name:"Marina G.",ini:"MG",area:"Derecho",uni:"Universitat de Barcelona",bio:"4.º de Derecho. Me interesan los derechos sociales y el urbanismo.",tags:["Derecho y sociedad","Vivienda"]},
- {id:"pau",name:"Pau R.",ini:"PR",area:"Economía",uni:"Universitat de València",bio:"Economía aplicada. Siempre con un gráfico a mano.",tags:["Políticas públicas","Vivienda"]},
- {id:"lucia",name:"Lucía F.",ini:"LF",area:"Humanidades",uni:"Universidad Complutense de Madrid",bio:"Historia y memoria colectiva. Archivos, museos y relatos.",tags:["Humanidades","Cultura"]},
- {id:"clara",name:"Clara M.",ini:"CM",area:"Educación",uni:"Universidad de Granada",bio:"Me interesa la innovación educativa y cómo aprendemos en comunidad.",tags:["Innovación docente","Cultura"]},
- {id:"marc",name:"Marc R.",ini:"MR",area:"Derecho",uni:"Universitat de València",bio:"Curioso por la relación entre el derecho, la tecnología y la sociedad.",tags:["Propiedad intelectual","Derecho y sociedad"]},
- {id:"nuria",name:"Nuria S.",ini:"NS",area:"Comunicación",uni:"Universidad de Sevilla",bio:"Analizo cómo circulan las ideas y cómo construimos opinión.",tags:["Redes sociales","Cultura"]},
- {id:"leo",name:"Leo G.",ini:"LG",area:"Humanidades",uni:"Universidad de Salamanca",bio:"Lectura, filosofía y debates culturales. Siempre buscando nuevas perspectivas.",tags:["Humanidades","Filosofía"]},
- {id:"irene",name:"Irene P.",ini:"IP",area:"Economía",uni:"Universidad de Zaragoza",bio:"Economía social, sostenibilidad y políticas públicas.",tags:["Políticas públicas","Sostenibilidad"]},
- {id:"sergio",name:"Sergio T.",ini:"ST",area:"Ciencias Sociales",uni:"Universitat Autònoma de Barcelona",bio:"Sociología urbana. Barrios, gentrificación y vida cotidiana.",tags:["Vivienda","Ciudad"]}
+ {id:"marina",name:"Marina G.",ini:"MG",area:"Derecho",uni:"Universitat de Barcelona",bio:X("4.º de Derecho. Me interesan los derechos sociales y el urbanismo.","4t de Dret. M'interessen els drets socials i l'urbanisme.","4th-year Law student. Interested in social rights and urban planning."),tags:["derechoSoc","vivienda"]},
+ {id:"pau",name:"Pau R.",ini:"PR",area:"Economía",uni:"Universitat de València",bio:X("Economía aplicada. Siempre con un gráfico a mano.","Economia aplicada. Sempre amb un gràfic a mà.","Applied economics. Always with a chart at hand."),tags:["politicas","vivienda"]},
+ {id:"lucia",name:"Lucía F.",ini:"LF",area:"Humanidades",uni:"Universidad Complutense de Madrid",bio:X("Historia y memoria colectiva. Archivos, museos y relatos.","Història i memòria col·lectiva. Arxius, museus i relats.","History and collective memory. Archives, museums and stories."),tags:["humanidades","cultura"]},
+ {id:"clara",name:"Clara M.",ini:"CM",area:"Educación",uni:"Universidad de Granada",bio:X("Me interesa la innovación educativa y cómo aprendemos en comunidad.","M'interessa la innovació educativa i com aprenem en comunitat.","Interested in educational innovation and how we learn as a community."),tags:["innovacion","cultura"]},
+ {id:"marc",name:"Marc R.",ini:"MR",area:"Derecho",uni:"Universitat de València",bio:X("Curioso por la relación entre el derecho, la tecnología y la sociedad.","Curiós per la relació entre el dret, la tecnologia i la societat.","Curious about how law, technology and society relate."),tags:["pi","derechoSoc"]},
+ {id:"nuria",name:"Nuria S.",ini:"NS",area:"Comunicación",uni:"Universidad de Sevilla",bio:X("Analizo cómo circulan las ideas y cómo construimos opinión.","Analitzo com circulen les idees i com construïm opinió.","I study how ideas spread and how we form opinions."),tags:["redes","cultura"]},
+ {id:"leo",name:"Leo G.",ini:"LG",area:"Humanidades",uni:"Universidad de Salamanca",bio:X("Lectura, filosofía y debates culturales. Siempre buscando nuevas perspectivas.","Lectura, filosofia i debats culturals. Sempre buscant noves perspectives.","Reading, philosophy and cultural debates. Always looking for new perspectives."),tags:["humanidades","filosofia"]},
+ {id:"irene",name:"Irene P.",ini:"IP",area:"Economía",uni:"Universidad de Zaragoza",bio:X("Economía social, sostenibilidad y políticas públicas.","Economia social, sostenibilitat i polítiques públiques.","Social economy, sustainability and public policy."),tags:["politicas","sostenibilidad"]},
+ {id:"sergio",name:"Sergio T.",ini:"ST",area:"Ciencias Sociales",uni:"Universitat Autònoma de Barcelona",bio:X("Sociología urbana. Barrios, gentrificación y vida cotidiana.","Sociologia urbana. Barris, gentrificació i vida quotidiana.","Urban sociology. Neighbourhoods, gentrification and everyday life."),tags:["vivienda","ciudad"]}
 ];
-const P=id=>people.find(p=>p.id===id);
 
 let threads=[
- {id:"t1",type:"Duda académica",area:"Derecho",title:"¿Por qué el derecho a la vivienda «no se puede exigir» igual que otros derechos?",author:"marina",time:"hace 3 h",views:142,
-  body:"Estoy preparando el examen de Constitucional y no acabo de entender la diferencia entre los derechos fundamentales y los «principios rectores» como el artículo 47. El profesor dice que la vivienda no es exigible directamente ante un juez, pero entonces… ¿para qué sirve que esté en la Constitución? ¿Alguien lo tiene claro o me recomienda algo para entenderlo?",
+ {id:"t1",type:"duda",area:"Derecho",author:"marina",time:"3h",views:142,
+  title:X("¿Por qué el derecho a la vivienda «no se puede exigir» igual que otros derechos?","Per què el dret a l'habitatge «no es pot exigir» com altres drets?","Why can't the right to housing be “enforced” like other rights?"),
+  body:X("Estoy preparando el examen de Constitucional y no acabo de entender la diferencia entre los derechos fundamentales y los «principios rectores» como el artículo 47. El profesor dice que la vivienda no es exigible directamente ante un juez, pero entonces… ¿para qué sirve que esté en la Constitución? ¿Alguien lo tiene claro o me recomienda algo para entenderlo?",
+   "Estic preparant l'examen de Constitucional i no acabo d'entendre la diferència entre els drets fonamentals i els «principis rectors», com l'article 47. El professor diu que l'habitatge no és exigible directament davant d'un jutge, però aleshores… per a què serveix que sigui a la Constitució? Algú ho té clar o em recomana alguna cosa per entendre-ho?",
+   "I'm preparing for my Constitutional Law exam and I still don't get the difference between fundamental rights and “guiding principles” like Article 47. My lecturer says housing can't be claimed directly before a judge, but then… what's the point of having it in the Constitution? Does anyone get it, or can you recommend something to help me understand?"),
   replies:[
-   {who:"marc",time:"hace 2 h",likes:14,best:true,text:"A mí me pasó lo mismo en segundo. Lo que me ayudó fue verlo como un esquema: el art. 47 está en el capítulo de los «principios rectores de la política social y económica». Según el art. 53.3, estos principios orientan la legislación y la actuación de los poderes públicos, pero solo se pueden alegar ante los tribunales según lo que digan las leyes que los desarrollan.\n\nO sea: no es que no sirva, es que necesita una ley que lo concrete. Por eso fue tan importante la Ley 12/2023 por el derecho a la vivienda.",ref:"b2"},
-   {who:"pau",time:"hace 2 h",likes:6,text:"Desde Economía lo vemos al revés: aunque no sea exigible ante un juez, condiciona el presupuesto (ayudas al alquiler, vivienda pública…). Si te interesa la parte de «por qué ha fallado», este me abrió los ojos:",ref:"b3"},
-   {who:"sergio",time:"hace 1 h",likes:4,text:"Truco que me funcionó: buscar sentencias reales sobre desahucios y ver cómo citan el art. 47. Ahí se entiende enseguida que es un «criterio de interpretación» y no un derecho que puedas reclamar tú solo."}
+   {who:"marc",time:"2h",likes:14,best:true,ref:"b2",text:X("A mí me pasó lo mismo en segundo. Lo que me ayudó fue verlo como un esquema: el art. 47 está en el capítulo de los «principios rectores de la política social y económica». Según el art. 53.3, estos principios orientan la legislación y la actuación de los poderes públicos, pero solo se pueden alegar ante los tribunales según lo que digan las leyes que los desarrollan.\n\nO sea: no es que no sirva, es que necesita una ley que lo concrete. Por eso fue tan importante la Ley 12/2023 por el derecho a la vivienda.",
+    "A mi em va passar el mateix a segon. El que em va ajudar va ser veure-ho com un esquema: l'art. 47 és al capítol dels «principis rectors de la política social i econòmica». Segons l'art. 53.3, aquests principis orienten la legislació i l'actuació dels poders públics, però només es poden al·legar davant dels tribunals d'acord amb el que diguin les lleis que els despleguen.\n\nÉs a dir: no és que no serveixi, és que necessita una llei que el concreti. Per això va ser tan important la Llei 12/2023 pel dret a l'habitatge.",
+    "Same thing happened to me in second year. What helped was seeing it as a diagram: Article 47 sits in the chapter on the “guiding principles of social and economic policy”. Under Article 53.3, these principles guide legislation and the actions of public authorities, but they can only be invoked before the courts as provided by the laws that develop them.\n\nIn other words: it's not useless, it just needs a law to make it concrete. That's why Law 12/2023 on the right to housing mattered so much.")},
+   {who:"pau",time:"2h",likes:6,ref:"b3",text:X("Desde Economía lo vemos al revés: aunque no sea exigible ante un juez, condiciona el presupuesto (ayudas al alquiler, vivienda pública…). Si te interesa la parte de «por qué ha fallado», este me abrió los ojos:","Des d'Economia ho veiem al revés: encara que no sigui exigible davant d'un jutge, condiciona el pressupost (ajudes al lloguer, habitatge públic…). Si t'interessa la part de «per què ha fallat», aquest em va obrir els ulls:","In Economics we see it the other way round: even if you can't claim it before a judge, it shapes the budget (rent support, public housing…). If you're interested in the “why has it failed” side, this one opened my eyes:")},
+   {who:"sergio",time:"1h",likes:4,text:X("Truco que me funcionó: buscar sentencias reales sobre desahucios y ver cómo citan el art. 47. Ahí se entiende enseguida que es un «criterio de interpretación» y no un derecho que puedas reclamar tú solo.","Un truc que em va funcionar: buscar sentències reals sobre desnonaments i veure com citen l'art. 47. Així s'entén de seguida que és un «criteri d'interpretació» i no un dret que puguis reclamar tu sol.","A trick that worked for me: look up real eviction rulings and see how they cite Article 47. You quickly see it's an “interpretive criterion”, not a right you can claim on your own.")}
   ],
-  pool:[{who:"marc",text:"¡Exacto, {name}! Y si quieres verlo con casos concretos, el club de lectura de este mes sobre vivienda trata justo eso. Te dejo el enlace en la ficha del libro."},{who:"marina",text:"Gracias, {name}, me lo apunto para el esquema del examen. Ya os contaré si me sirvió 🙂"}]},
- {id:"t2",type:"Actualidad",area:"Ciencias Sociales",title:"La vivienda: ¿un derecho o un bien de mercado?",author:"sergio",time:"ayer",views:231,
-  body:"Con los precios del alquiler como están, cada vez más gente de nuestra edad no se puede independizar. Desde el derecho, la economía y la sociología se ve de forma muy distinta. ¿Qué debería prevalecer en las políticas públicas: la regulación de precios, construir más o ayudas directas?",
+  pool:[{who:"marc",text:X("¡Exacto, {name}! Y si quieres verlo con casos concretos, el club de lectura de este mes sobre vivienda trata justo eso. Lo tienes en la ficha del libro.","Exacte, {name}! I si ho vols veure amb casos concrets, el club de lectura d'aquest mes sobre habitatge tracta justament això. Ho tens a la fitxa del llibre.","Exactly, {name}! And if you want to see it with real cases, this month's book club on housing covers just that. It's linked from the book's page.")},{who:"marina",text:X("Gracias, {name}, me lo apunto para el esquema del examen. Ya os contaré si me sirvió 🙂","Gràcies, {name}, m'ho apunto per a l'esquema de l'examen. Ja us explicaré si m'ha servit 🙂","Thanks, {name}, I'm adding this to my exam notes. I'll let you know if it helped 🙂")}]},
+ {id:"t2",type:"actualidad",area:"Ciencias Sociales",author:"sergio",time:"yday",views:231,
+  title:X("La vivienda: ¿un derecho o un bien de mercado?","L'habitatge: un dret o un bé de mercat?","Housing: a right or a market good?"),
+  body:X("Con los precios del alquiler como están, cada vez más gente de nuestra edad no se puede independizar. Desde el derecho, la economía y la sociología se ve de forma muy distinta. ¿Qué debería prevalecer en las políticas públicas: la regulación de precios, construir más o ayudas directas?","Amb els preus del lloguer com estan, cada vegada més gent de la nostra edat no es pot emancipar. Des del dret, l'economia i la sociologia es veu de manera molt diferent. Què hauria de prevaler en les polítiques públiques: la regulació de preus, construir més o ajudes directes?","With rents where they are, more and more people our age can't afford to leave home. Law, economics and sociology see it very differently. What should come first in public policy: price regulation, building more or direct support?"),
   replies:[
-   {who:"irene",time:"ayer",likes:11,text:"Creo que la pregunta no es «o una cosa o la otra». Sin más oferta, cualquier tope de precios se queda corto; pero sin regulación, la nueva oferta tampoco llega a quien más la necesita."},
-   {who:"marina",time:"ayer",likes:8,text:"Para el TFG estoy leyendo esta obra colectiva y está muy bien porque junta juristas, sociólogos y trabajadores sociales. ¡Y es la lectura del club de enero!",ref:"b1"},
-   {who:"lucia",time:"hace 20 h",likes:3,text:"Añado una mirada histórica: la idea de «ser propietario» como meta vital es bastante reciente en España. Entender de dónde viene ayuda a debatir hacia dónde vamos."}
+   {who:"irene",time:"yday",likes:11,text:X("Creo que la pregunta no es «o una cosa o la otra». Sin más oferta, cualquier tope de precios se queda corto; pero sin regulación, la nueva oferta tampoco llega a quien más la necesita.","Crec que la pregunta no és «o una cosa o l'altra». Sense més oferta, qualsevol topall de preus es queda curt; però sense regulació, la nova oferta tampoc no arriba a qui més la necessita.","I don't think it's “one or the other”. Without more supply, any price cap falls short; but without regulation, new supply doesn't reach those who need it most.")},
+   {who:"marina",time:"yday",likes:8,ref:"b1",text:X("Para el TFG estoy leyendo esta obra colectiva y está muy bien porque junta juristas, sociólogos y trabajadores sociales. ¡Y es la lectura del club de enero!","Per al TFG estic llegint aquesta obra col·lectiva i està molt bé perquè hi ajunta juristes, sociòlegs i treballadors socials. I és la lectura del club de gener!","I'm reading this edited volume for my dissertation and it's great because it brings together lawyers, sociologists and social workers. And it's January's book club read!")},
+   {who:"lucia",time:"20h",likes:3,text:X("Añado una mirada histórica: la idea de «ser propietario» como meta vital es bastante reciente en España. Entender de dónde viene ayuda a debatir hacia dónde vamos.","Hi afegeixo una mirada històrica: la idea de «ser propietari» com a meta vital és força recent a Espanya. Entendre d'on ve ajuda a debatre cap a on anem.","Adding a historical angle: the idea of “owning your home” as a life goal is fairly recent in Spain. Understanding where it comes from helps us debate where we're heading.")}
   ],
-  pool:[{who:"irene",text:"Muy interesante lo que dices, {name}. ¿Lo planteas también para ciudades pequeñas o solo para las grandes?"},{who:"sergio",text:"Totalmente de acuerdo contigo, {name}. Lo llevo como pregunta a la sesión del club del día 21."}]},
- {id:"t3",type:"Duda académica",area:"Educación",title:"¿Cómo citáis el uso de la IA en un trabajo universitario?",author:"clara",time:"hace 5 h",views:88,
-  body:"En mi facultad cada profesor dice una cosa distinta. ¿En vuestra universidad hay normas claras sobre si se puede usar la IA y cómo indicarlo en el trabajo?",
+  pool:[{who:"irene",text:X("Muy interesante lo que dices, {name}. ¿Lo planteas también para ciudades pequeñas o solo para las grandes?","Molt interessant el que dius, {name}. Ho plantejaries també per a ciutats petites o només per a les grans?","Really interesting point, {name}. Would you apply it to small towns too, or just big cities?")},{who:"sergio",text:X("Totalmente de acuerdo contigo, {name}. Lo llevo como pregunta a la sesión del club del día 21.","Totalment d'acord amb tu, {name}. Ho porto com a pregunta a la sessió del club del dia 21.","Totally agree, {name}. I'll bring it as a question to the club session on the 21st.")}]},
+ {id:"t3",type:"duda",area:"Educación",author:"clara",time:"5h",views:88,
+  title:X("¿Cómo citáis el uso de la IA en un trabajo universitario?","Com citeu l'ús de la IA en un treball universitari?","How do you cite AI use in a university assignment?"),
+  body:X("En mi facultad cada profesor dice una cosa distinta. ¿En vuestra universidad hay normas claras sobre si se puede usar la IA y cómo indicarlo en el trabajo?","A la meva facultat cada professor diu una cosa diferent. A la vostra universitat hi ha normes clares sobre si es pot fer servir la IA i com indicar-ho al treball?","At my faculty every lecturer says something different. Does your university have clear rules on whether you can use AI and how to state it in your work?"),
   replies:[
-   {who:"nuria",time:"hace 4 h",likes:9,text:"En la mía piden un párrafo al final explicando para qué la usaste (buscar ideas, corregir, resumir…) y que nunca sustituya a las fuentes. Lo más seguro es preguntar al profesor antes de empezar."},
-   {who:"leo",time:"hace 3 h",likes:5,text:"Yo lo uso para ordenar ideas, pero los libros y artículos los cito siempre de la fuente original. Si citas algo que «dijo» la IA sin comprobarlo, te la juegas."}
+   {who:"nuria",time:"4h",likes:9,text:X("En la mía piden un párrafo al final explicando para qué la usaste (buscar ideas, corregir, resumir…) y que nunca sustituya a las fuentes. Lo más seguro es preguntar al profesor antes de empezar.","A la meva demanen un paràgraf al final explicant per a què la vas fer servir (buscar idees, corregir, resumir…) i que mai no substitueixi les fonts. El més segur és preguntar-ho al professor abans de començar.","Mine asks for a paragraph at the end explaining what you used it for (brainstorming, proofreading, summarising…) and it must never replace sources. Safest is to ask your lecturer before you start.")},
+   {who:"leo",time:"3h",likes:5,text:X("Yo lo uso para ordenar ideas, pero los libros y artículos los cito siempre de la fuente original. Si citas algo que «dijo» la IA sin comprobarlo, te la juegas.","Jo la faig servir per ordenar idees, però els llibres i articles els cito sempre de la font original. Si cites alguna cosa que «ha dit» la IA sense comprovar-la, t'hi jugues molt.","I use it to organise ideas, but I always cite books and articles from the original source. Quoting something the AI “said” without checking it is a big risk.")}
   ],
-  pool:[{who:"clara",text:"¡Gracias, {name}! Me parece buena idea; lo propondré en la reunión con mi tutora."}]},
- {id:"t4",type:"Actualidad",area:"Comunicación",title:"Redes sociales: ¿espacio público o negocio privado?",author:"nuria",time:"hace 2 días",views:176,
-  body:"¿Cómo afecta el modelo de negocio de las plataformas a la conversación pública y a la libertad de expresión? ¿Deberían tener las mismas reglas que un periódico?",
+  pool:[{who:"clara",text:X("¡Gracias, {name}! Me parece buena idea; lo propondré en la reunión con mi tutora.","Gràcies, {name}! Em sembla bona idea; ho proposaré a la reunió amb la meva tutora.","Thanks, {name}! Good idea; I'll bring it up with my supervisor.")}]},
+ {id:"t4",type:"actualidad",area:"Comunicación",author:"nuria",time:"2d",views:176,
+  title:X("Redes sociales: ¿espacio público o negocio privado?","Xarxes socials: espai públic o negoci privat?","Social media: public space or private business?"),
+  body:X("¿Cómo afecta el modelo de negocio de las plataformas a la conversación pública y a la libertad de expresión? ¿Deberían tener las mismas reglas que un periódico?","Com afecta el model de negoci de les plataformes la conversa pública i la llibertat d'expressió? Haurien de tenir les mateixes regles que un diari?","How does platforms' business model affect public debate and freedom of expression? Should they follow the same rules as a newspaper?"),
   replies:[
-   {who:"marc",time:"hace 2 días",likes:7,text:"Desde Derecho, la clave es si son meros intermediarios o si «editan» lo que vemos con sus algoritmos. Las normas europeas recientes van por ahí."},
-   {who:"irene",time:"hace 1 día",likes:4,text:"Y desde Economía: si el producto es tu atención, el incentivo es mostrarte lo que más engancha, no lo más fiable.",ref:"b7"}
+   {who:"marc",time:"2d",likes:7,text:X("Desde Derecho, la clave es si son meros intermediarios o si «editan» lo que vemos con sus algoritmos. Las normas europeas recientes van por ahí.","Des del Dret, la clau és si són simples intermediaris o si «editen» el que veiem amb els seus algoritmes. Les normes europees recents van per aquí.","From a legal angle, the key is whether they're mere intermediaries or whether they “edit” what we see with their algorithms. Recent EU rules go in that direction.")},
+   {who:"irene",time:"yday",likes:4,ref:"b7",text:X("Y desde Economía: si el producto es tu atención, el incentivo es mostrarte lo que más engancha, no lo más fiable.","I des de l'Economia: si el producte és la teva atenció, l'incentiu és mostrar-te el que més enganxa, no el més fiable.","And from Economics: if the product is your attention, the incentive is to show you what's most addictive, not what's most reliable.")}
   ],
-  pool:[{who:"nuria",text:"Buen punto, {name}. ¿Crees que la alfabetización mediática debería estar en todos los grados, no solo en Comunicación?"}]},
- {id:"t5",type:"Actualidad",area:"Humanidades",title:"¿Quién decide qué merece ser recordado?",author:"lucia",time:"hace 4 días",views:64,
-  body:"Museos, archivos, medios y memoria colectiva: ¿cómo se construye el relato de nuestro pasado y quién se queda fuera?",
-  replies:[{who:"leo",time:"hace 3 días",likes:3,text:"Me encanta esta pregunta. Los archivos también tienen silencios: lo que no se guardó dice tanto como lo que sí.",ref:"b6"}],
-  pool:[{who:"lucia",text:"¡Qué bien visto, {name}! Esto daría para un club de lectura entero."}]}
+  pool:[{who:"nuria",text:X("Buen punto, {name}. ¿Crees que la alfabetización mediática debería estar en todos los grados, no solo en Comunicación?","Bon punt, {name}. Creus que l'alfabetització mediàtica hauria de ser a tots els graus, no només a Comunicació?","Good point, {name}. Do you think media literacy should be in every degree, not just Communication?")}]},
+ {id:"t5",type:"actualidad",area:"Humanidades",author:"lucia",time:"4d",views:64,
+  title:X("¿Quién decide qué merece ser recordado?","Qui decideix què mereix ser recordat?","Who decides what deserves to be remembered?"),
+  body:X("Museos, archivos, medios y memoria colectiva: ¿cómo se construye el relato de nuestro pasado y quién se queda fuera?","Museus, arxius, mitjans i memòria col·lectiva: com es construeix el relat del nostre passat i qui en queda fora?","Museums, archives, media and collective memory: how is the story of our past built, and who gets left out?"),
+  replies:[{who:"leo",time:"3d",likes:3,ref:"b6",text:X("Me encanta esta pregunta. Los archivos también tienen silencios: lo que no se guardó dice tanto como lo que sí.","M'encanta aquesta pregunta. Els arxius també tenen silencis: el que no es va guardar diu tant com el que sí.","Love this question. Archives have silences too: what wasn't kept says as much as what was.")}],
+  pool:[{who:"lucia",text:X("¡Qué bien visto, {name}! Esto daría para un club de lectura entero.","Molt ben vist, {name}! Això donaria per a un club de lectura sencer.","Great point, {name}! This could be a whole book club.")}]}
 ];
 
+const WELCOME_ITEM=X("Bienvenida y presentación de la obra","Benvinguda i presentació de l'obra","Welcome and introduction to the book");
 const clubs=[
- {id:"vivienda",title:"¿Quién construye la ciudad?",cover:"Sociedad y futuro",coverClass:"",area:"Ciencias Sociales",status:"activo",month:"Club de enero",book:"b1",members:18,
-  intro:"Vivienda, desigualdad y derechos: leemos una obra colectiva de Tirant que analiza la crisis de acceso a la vivienda desde varias disciplinas.",
-  session:{day:"21",month:"Ene",full:"Jueves, 21 de enero de 2027 · 19:00 h",place:"En línea (videollamada desde la app)",guest:"Invitada: una de las coordinadoras de la obra (por confirmar)",agenda:[["19:00","Bienvenida y presentación de la obra"],["19:10","Intervención de la autora invitada"],["19:30","Debate con las preguntas más votadas"],["20:10","Conclusiones y propuesta del próximo club"]]},
-  parts:["Bloque 1 · El derecho a la vivienda","Bloque 2 · Marco normativo","Bloque 3 · Colectivos vulnerables","Bloque 4 · Propuestas"],
+ {id:"vivienda",title:X("¿Quién construye la ciudad?","Qui construeix la ciutat?","Who builds the city?"),cover:X("Sociedad y futuro","Societat i futur","Society and future"),coverClass:"",area:"Ciencias Sociales",status:"activo",month:X("Club de enero","Club de gener","January club"),book:"b1",members:18,
+  intro:X("Vivienda, desigualdad y derechos: leemos una obra colectiva de Tirant que analiza la crisis de acceso a la vivienda desde varias disciplinas.","Habitatge, desigualtat i drets: llegim una obra col·lectiva de Tirant que analitza la crisi d'accés a l'habitatge des de diverses disciplines.","Housing, inequality and rights: we're reading a Tirant edited volume that analyses the housing access crisis from several disciplines."),
+  session:{day:"21",mon:X("Ene","Gen","Jan"),full:X("Jueves, 21 de enero de 2027 · 19:00 h","Dijous, 21 de gener de 2027 · 19.00 h","Thursday, 21 January 2027 · 7:00 pm"),place:X("En línea (videollamada desde la app)","En línia (videotrucada des de l'app)","Online (video call in the app)"),guest:X("Invitada: una de las coordinadoras de la obra (por confirmar)","Convidada: una de les coordinadores de l'obra (per confirmar)","Guest: one of the book's editors (to be confirmed)"),
+   agenda:[["19:00",WELCOME_ITEM],["19:10",X("Intervención de la autora invitada","Intervenció de l'autora convidada","Talk by the guest author")],["19:30",X("Debate con las preguntas más votadas","Debat amb les preguntes més votades","Debate on the most voted questions")],["20:10",X("Conclusiones y propuesta del próximo club","Conclusions i proposta del proper club","Wrap-up and next club proposal")]]},
+  parts:X(["Bloque 1 · El derecho a la vivienda","Bloque 2 · Marco normativo","Bloque 3 · Colectivos vulnerables","Bloque 4 · Propuestas"],["Bloc 1 · El dret a l'habitatge","Bloc 2 · Marc normatiu","Bloc 3 · Col·lectius vulnerables","Bloc 4 · Propostes"],["Block 1 · The right to housing","Block 2 · Legal framework","Block 3 · Vulnerable groups","Block 4 · Proposals"]),
   comments:[
-   {who:"sergio",part:0,time:"hace 6 días",likes:9,text:"Me ha sorprendido que el libro empiece definiendo qué es una vivienda «digna y adecuada». Parece obvio, pero no lo es: ¿una habitación compartida a los 30 cuenta?"},
-   {who:"marina",part:0,time:"hace 5 días",likes:7,text:"Respondiendo a Sergio: justo eso es lo interesante para los juristas. Si no defines bien el derecho, es muy difícil exigir que se cumpla."},
-   {who:"pau",part:1,time:"hace 3 días",likes:5,text:"La parte sobre la Ley 12/2023 me ha ayudado a entender por qué se habla tanto de «zonas tensionadas». Lo había oído en las noticias y no sabía qué implicaba."},
-   {who:"clara",part:2,time:"hace 2 días",likes:6,text:"Desde Educación, me quedo con la idea de que sin vivienda estable es muy difícil sostener la escolarización de un niño. Es un problema que va mucho más allá del precio."},
-   {who:"irene",part:2,time:"ayer",likes:4,text:"Echo de menos datos sobre estudiantes universitarios desplazados. ¿Lo proponemos como pregunta para la autora?"}
+   {who:"sergio",part:0,time:"6d",likes:9,text:X("Me ha sorprendido que el libro empiece definiendo qué es una vivienda «digna y adecuada». Parece obvio, pero no lo es: ¿una habitación compartida a los 30 cuenta?","M'ha sorprès que el llibre comenci definint què és un habitatge «digne i adequat». Sembla obvi, però no ho és: una habitació compartida als 30 compta?","I was surprised the book starts by defining what “decent and adequate” housing means. It seems obvious, but it isn't: does a shared room at 30 count?")},
+   {who:"marina",part:0,time:"5d",likes:7,text:X("Respondiendo a Sergio: justo eso es lo interesante para los juristas. Si no defines bien el derecho, es muy difícil exigir que se cumpla.","Responent al Sergio: justament això és el que interessa als juristes. Si no defineixes bé el dret, és molt difícil exigir que es compleixi.","Replying to Sergio: that's exactly what matters to lawyers. If you don't define the right properly, it's very hard to demand that it's fulfilled.")},
+   {who:"pau",part:1,time:"3d",likes:5,text:X("La parte sobre la Ley 12/2023 me ha ayudado a entender por qué se habla tanto de «zonas tensionadas». Lo había oído en las noticias y no sabía qué implicaba.","La part sobre la Llei 12/2023 m'ha ajudat a entendre per què es parla tant de «zones tensionades». Ho havia sentit a les notícies i no sabia què implicava.","The section on Law 12/2023 helped me understand why everyone talks about “stressed market areas”. I'd heard it on the news but didn't know what it meant.")},
+   {who:"clara",part:2,time:"2d",likes:6,text:X("Desde Educación, me quedo con la idea de que sin vivienda estable es muy difícil sostener la escolarización de un niño. Es un problema que va mucho más allá del precio.","Des d'Educació, em quedo amb la idea que sense un habitatge estable és molt difícil sostenir l'escolarització d'un infant. És un problema que va molt més enllà del preu.","From Education, what stays with me is that without stable housing it's very hard for a child to keep up with school. It's a problem that goes far beyond price.")},
+   {who:"irene",part:2,time:"yday",likes:4,text:X("Echo de menos datos sobre estudiantes universitarios desplazados. ¿Lo proponemos como pregunta para la autora?","Trobo a faltar dades sobre estudiants universitaris desplaçats. Ho proposem com a pregunta per a l'autora?","I miss data on university students who move away to study. Shall we suggest it as a question for the author?")}
   ],
   questions:[
-   {text:"¿Debería considerarse la vivienda un derecho fundamental, exigible ante los tribunales?",who:"marina",votes:14},
-   {text:"¿Qué medida tendría más impacto en los jóvenes: más vivienda pública en alquiler o ayudas directas?",who:"pau",votes:11},
-   {text:"¿Cómo afecta la crisis de vivienda a los estudiantes que se desplazan para estudiar?",who:"irene",votes:8},
-   {text:"¿Qué podemos aprender de otros países europeos?",who:"sergio",votes:5}
+   {who:"marina",votes:14,text:X("¿Debería considerarse la vivienda un derecho fundamental, exigible ante los tribunales?","Caldria considerar l'habitatge un dret fonamental, exigible davant dels tribunals?","Should housing be considered a fundamental right, enforceable in court?")},
+   {who:"pau",votes:11,text:X("¿Qué medida tendría más impacto en los jóvenes: más vivienda pública en alquiler o ayudas directas?","Quina mesura tindria més impacte en els joves: més habitatge públic de lloguer o ajudes directes?","Which measure would help young people most: more public rental housing or direct support?")},
+   {who:"irene",votes:8,text:X("¿Cómo afecta la crisis de vivienda a los estudiantes que se desplazan para estudiar?","Com afecta la crisi de l'habitatge als estudiants que es desplacen per estudiar?","How does the housing crisis affect students who move away to study?")},
+   {who:"sergio",votes:5,text:X("¿Qué podemos aprender de otros países europeos?","Què podem aprendre d'altres països europeus?","What can we learn from other European countries?")}
   ],
-  pool:[{who:"sergio",text:"Muy buena reflexión, {name}. ¿La llevamos a la sesión del día 21? Creo que a la autora le interesará."},{who:"marina",text:"¡Gracias por sumarte, {name}! Coincido, esa parte da para mucho debate."}]},
- {id:"educacion",title:"Aprender de otra manera",cover:"Aula abierta",coverClass:"cover-c",area:"Educación",status:"activo",month:"Club de enero",book:"b5",members:24,
-  intro:"Lecturas sobre educación, innovación docente y nuevas formas de aprender en la universidad.",
-  session:{day:"28",month:"Ene",full:"Jueves, 28 de enero de 2027 · 18:30 h",place:"En línea (videollamada desde la app)",guest:"Invitado: profesor de innovación docente (por confirmar)",agenda:[["18:30","Bienvenida"],["18:40","Charla del invitado"],["19:00","Debate abierto"],["19:40","Cierre"]]},
-  parts:["Capítulo 1 · Cómo aprendemos","Capítulo 2 · Tecnología en el aula","Capítulo 3 · Evaluar de otra manera"],
+  pool:[{who:"sergio",text:X("Muy buena reflexión, {name}. ¿La llevamos a la sesión del día 21? Creo que a la autora le interesará.","Molt bona reflexió, {name}. La portem a la sessió del dia 21? Crec que a l'autora li interessarà.","Great reflection, {name}. Shall we take it to the session on the 21st? I think the author will find it interesting.")},{who:"marina",text:X("¡Gracias por sumarte, {name}! Coincido, esa parte da para mucho debate.","Gràcies per sumar-t'hi, {name}! Hi estic d'acord, aquesta part dona per a molt de debat.","Thanks for joining in, {name}! Agreed, that part gives a lot to talk about.")}]},
+ {id:"educacion",title:X("Aprender de otra manera","Aprendre d'una altra manera","Learning differently"),cover:X("Aula abierta","Aula oberta","Open classroom"),coverClass:"cover-c",area:"Educación",status:"activo",month:X("Club de enero","Club de gener","January club"),book:"b5",members:24,
+  intro:X("Lecturas sobre educación, innovación docente y nuevas formas de aprender en la universidad.","Lectures sobre educació, innovació docent i noves maneres d'aprendre a la universitat.","Readings on education, teaching innovation and new ways of learning at university."),
+  session:{day:"28",mon:X("Ene","Gen","Jan"),full:X("Jueves, 28 de enero de 2027 · 18:30 h","Dijous, 28 de gener de 2027 · 18.30 h","Thursday, 28 January 2027 · 6:30 pm"),place:X("En línea (videollamada desde la app)","En línia (videotrucada des de l'app)","Online (video call in the app)"),guest:X("Invitado: profesor de innovación docente (por confirmar)","Convidat: professor d'innovació docent (per confirmar)","Guest: a teaching innovation lecturer (to be confirmed)"),
+   agenda:[["18:30",X("Bienvenida","Benvinguda","Welcome")],["18:40",X("Charla del invitado","Xerrada del convidat","Guest talk")],["19:00",X("Debate abierto","Debat obert","Open debate")],["19:40",X("Cierre","Cloenda","Close")]]},
+  parts:X(["Capítulo 1 · Cómo aprendemos","Capítulo 2 · Tecnología en el aula","Capítulo 3 · Evaluar de otra manera"],["Capítol 1 · Com aprenem","Capítol 2 · Tecnologia a l'aula","Capítol 3 · Avaluar d'una altra manera"],["Chapter 1 · How we learn","Chapter 2 · Technology in the classroom","Chapter 3 · Assessing differently"]),
   comments:[
-   {who:"clara",part:0,time:"hace 4 días",likes:6,text:"Me ha hecho pensar en cuántas veces estudio solo para el examen y a la semana lo he olvidado todo."},
-   {who:"leo",part:1,time:"hace 2 días",likes:3,text:"El capítulo de la tecnología es muy equilibrado: ni todo es bueno ni todo es malo."}
+   {who:"clara",part:0,time:"4d",likes:6,text:X("Me ha hecho pensar en cuántas veces estudio solo para el examen y a la semana lo he olvidado todo.","M'ha fet pensar en quantes vegades estudio només per a l'examen i al cap d'una setmana ho he oblidat tot.","It made me think how often I study just for the exam and forget everything a week later.")},
+   {who:"leo",part:1,time:"2d",likes:3,text:X("El capítulo de la tecnología es muy equilibrado: ni todo es bueno ni todo es malo.","El capítol de la tecnologia és molt equilibrat: ni tot és bo ni tot és dolent.","The technology chapter is very balanced: not all good, not all bad.")}
   ],
-  questions:[{text:"¿Deberían todos los grados incluir una asignatura sobre cómo estudiar?",who:"clara",votes:9},{text:"¿Puede la IA personalizar el aprendizaje sin aislar al estudiante?",who:"leo",votes:6}],
-  pool:[{who:"clara",text:"¡Me encanta, {name}! Totalmente de acuerdo."}]},
- {id:"tiempo",title:"Pensar nuestro tiempo",cover:"Ideas en diálogo",coverClass:"cover-b",area:"Humanidades",status:"proximo",month:"Febrero",book:"b6",members:12,
-  intro:"Filosofía, cultura y preguntas contemporáneas a través de una selección de ensayos breves.",
-  session:{day:"18",month:"Feb",full:"Jueves, 18 de febrero de 2027 · 19:00 h",place:"En línea",guest:"Invitado por confirmar",agenda:[["19:00","Bienvenida"],["19:10","Debate"]]},
-  parts:["Primera parte","Segunda parte"],comments:[],questions:[{text:"¿Qué significa «pensar» en la era de la información inmediata?",who:"leo",votes:4}],
-  pool:[{who:"leo",text:"¡Qué ganas de empezar, {name}!"}]},
- {id:"redes",title:"Lo que vemos en pantalla",cover:"Medios y sociedad",coverClass:"",area:"Comunicación",status:"proximo",month:"Febrero",book:"b7",members:9,
-  intro:"Plataformas, algoritmos y opinión pública: ¿quién decide lo que vemos?",
-  session:{day:"25",month:"Feb",full:"Jueves, 25 de febrero de 2027 · 19:00 h",place:"En línea",guest:"Invitada por confirmar",agenda:[["19:00","Bienvenida"],["19:10","Debate"]]},
-  parts:["Primera parte","Segunda parte"],comments:[],questions:[],pool:[{who:"nuria",text:"¡Bienvenida, {name}!"}]}
+  questions:[{who:"clara",votes:9,text:X("¿Deberían todos los grados incluir una asignatura sobre cómo estudiar?","Tots els graus haurien d'incloure una assignatura sobre com estudiar?","Should every degree include a course on how to study?")},{who:"leo",votes:6,text:X("¿Puede la IA personalizar el aprendizaje sin aislar al estudiante?","Pot la IA personalitzar l'aprenentatge sense aïllar l'estudiant?","Can AI personalise learning without isolating the student?")}],
+  pool:[{who:"clara",text:X("¡Me encanta, {name}! Totalmente de acuerdo.","M'encanta, {name}! Totalment d'acord.","Love it, {name}! Totally agree.")}]},
+ {id:"tiempo",title:X("Pensar nuestro tiempo","Pensar el nostre temps","Thinking our time"),cover:X("Ideas en diálogo","Idees en diàleg","Ideas in dialogue"),coverClass:"cover-b",area:"Humanidades",status:"proximo",month:X("Febrero","Febrer","February"),book:"b6",members:12,
+  intro:X("Filosofía, cultura y preguntas contemporáneas a través de una selección de ensayos breves.","Filosofia, cultura i preguntes contemporànies a través d'una selecció d'assajos breus.","Philosophy, culture and contemporary questions through a selection of short essays."),
+  session:{day:"18",mon:X("Feb","Febr","Feb"),full:X("Jueves, 18 de febrero de 2027 · 19:00 h","Dijous, 18 de febrer de 2027 · 19.00 h","Thursday, 18 February 2027 · 7:00 pm"),place:X("En línea","En línia","Online"),guest:X("Invitado por confirmar","Convidat per confirmar","Guest to be confirmed"),agenda:[["19:00",X("Bienvenida","Benvinguda","Welcome")],["19:10",X("Debate","Debat","Debate")]]},
+  parts:X(["Primera parte","Segunda parte"],["Primera part","Segona part"],["Part one","Part two"]),comments:[],
+  questions:[{who:"leo",votes:4,text:X("¿Qué significa «pensar» en la era de la información inmediata?","Què vol dir «pensar» en l'era de la informació immediata?","What does “thinking” mean in the age of instant information?")}],
+  pool:[{who:"leo",text:X("¡Qué ganas de empezar, {name}!","Quines ganes de començar, {name}!","Can't wait to start, {name}!")}]},
+ {id:"redes",title:X("Lo que vemos en pantalla","El que veiem a la pantalla","What we see on screen"),cover:X("Medios y sociedad","Mitjans i societat","Media and society"),coverClass:"",area:"Comunicación",status:"proximo",month:X("Febrero","Febrer","February"),book:"b7",members:9,
+  intro:X("Plataformas, algoritmos y opinión pública: ¿quién decide lo que vemos?","Plataformes, algoritmes i opinió pública: qui decideix el que veiem?","Platforms, algorithms and public opinion: who decides what we see?"),
+  session:{day:"25",mon:X("Feb","Febr","Feb"),full:X("Jueves, 25 de febrero de 2027 · 19:00 h","Dijous, 25 de febrer de 2027 · 19.00 h","Thursday, 25 February 2027 · 7:00 pm"),place:X("En línea","En línia","Online"),guest:X("Invitada por confirmar","Convidada per confirmar","Guest to be confirmed"),agenda:[["19:00",X("Bienvenida","Benvinguda","Welcome")],["19:10",X("Debate","Debat","Debate")]]},
+  parts:X(["Primera parte","Segunda parte"],["Primera part","Segona part"],["Part one","Part two"]),comments:[],questions:[],
+  pool:[{who:"nuria",text:X("¡Hola, {name}! Qué bien que te sumes.","Hola, {name}! Que bé que t'hi sumis.","Hi {name}! Great to have you here.")}]}
 ];
-const B=id=>books.find(b=>b.id===id), C=id=>clubs.find(c=>c.id===id), T=id=>threads.find(t=>t.id===id);
+
+/* ============ IDIOMA ============ */
+let LANG=(()=>{try{const s=localStorage.getItem(LSTORE);if(s)return s}catch(e){}const n=(navigator.language||"es").toLowerCase();return n.startsWith("ca")?"ca":n.startsWith("en")?"en":"es"})();
+const IDX=()=>({es:0,ca:1,en:2})[LANG];
+function T(k,p){const a=D[k];let s=a?(a[IDX()]??a[0]):k;if(p)for(const x in p)s=s.split("{"+x+"}").join(p[x]);return s}
+function L(x){return x&&typeof x==="object"&&!Array.isArray(x)?(x[LANG]??x.es):x}
+function A(a){return AREA[a]?AREA[a][IDX()]:a}
+function I(k){return INTERESTS[k]?INTERESTS[k][IDX()]:k}
+function R(code){if(code==="now")return["ahora","ara","now"][IDX()];if(code==="yday")return["ayer","ahir","yesterday"][IDX()];
+ const n=parseInt(code),u=code.slice(-1);
+ if(u==="h")return[`hace ${n} h`,`fa ${n} h`,`${n} h ago`][IDX()];
+ return[`hace ${n} días`,`fa ${n} dies`,`${n} days ago`][IDX()]}
 
 /* ============ ESTADO ============ */
-const state={joined:new Set(["vivienda"]),followed:new Set(),started:[],myPosts:[],interests:["Propiedad intelectual","Humanidades","Cultura","Derecho y sociedad"],liked:new Set(),voted:new Set(),progress:{vivienda:1,educacion:0,tiempo:0,redes:0},currentThread:null,currentClub:null,clubPartFilter:-1,forumType:"",bookAccess:""};
+const state={page:"inicio",joined:new Set(["vivienda"]),followed:new Set(),started:[],myPosts:[],interests:[],liked:new Set(),voted:new Set(),progress:{vivienda:1,educacion:0,tiempo:0,redes:0},currentThread:null,currentClub:null,clubPartFilter:-1,forumType:"",bookAccess:"",tab:"conv"};
 
 /* ============ UTILIDADES ============ */
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=id=>people.find(p=>p.id===id),B=id=>books.find(b=>b.id===id),C=id=>clubs.find(c=>c.id===id),TH=id=>threads.find(t=>t.id===id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cut(s,n){return s.length>n?s.slice(0,n)+"…":s}
 function colorFor(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
-function av(who,size){if(who==="me")return `<div class="avatar" style="background:var(--wine);color:#fff;${size?`width:${size}px;height:${size}px`:""}">${ME.initials}</div>`;const p=P(who);return `<div class="avatar" style="background:${colorFor(p.id)};color:#fff;${size?`width:${size}px;height:${size}px`:""}">${p.ini}</div>`}
-function whoLine(who){if(who==="me")return `<strong>${esc(ME.name)} <span class="pill" style="font-size:9px;padding:3px 7px">Tú</span></strong><span>${esc(ME.area)} · ${esc(ME.uni)}</span>`;const p=P(who);return `<strong>${p.name}</strong><span>${p.area} · ${p.uni}</span>`}
+function av(who,size){const st=size?`width:${size}px;height:${size}px;`:"";if(who==="me")return `<div class="avatar" style="background:var(--wine);color:#fff;${st}">${esc(ME.initials)}</div>`;const p=P(who);return `<div class="avatar" style="background:${colorFor(p.id)};color:#fff;${st}">${p.ini}</div>`}
+function nameOf(w){return w==="me"?T("you"):P(w).name}
+function uniOf(w){return w==="me"?(ME.uni||T("uniDefault")):P(w).uni}
+function areaOf(w){return w==="me"?A(ME.area):A(P(w).area)}
+function whoLine(who){if(who==="me")return `<strong>${esc(ME.name)} <span class="pill" style="font-size:9px;padding:3px 7px">${T("you")}</span></strong><span>${esc(areaOf("me"))} · ${esc(uniOf("me"))}</span>`;const p=P(who);return `<strong>${p.name}</strong><span>${A(p.area)} · ${p.uni}</span>`}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2600)}
+function bTitle(b){return L(b.title)}
 function miniBook(b,w){return `<div class="mini-book" style="background:${b.color}${w?`;width:${w}px;height:${Math.round(w*1.33)}px;font-size:${Math.round(w/3)}px`:""}">${b.id.replace("b","0")}</div>`}
-function accessPill(b){return b.access==="abierto"?'<span class="pill gold">◎ Acceso abierto</span>':'<span class="pill">Catálogo Tirant</span>'}
-function refCard(id){const b=B(id);return `<div class="ref" data-book="${b.id}">${miniBook(b,30)}<div><b>${esc(b.title)}</b><small>${b.access==="abierto"?"Acceso abierto · Leer gratis":"Catálogo Tirant"} · Ver ficha →</small></div></div>`}
-function fill(text){return text.replace(/\{name\}/g,ME.short)}
+function accessPill(b){return b.access==="abierto"?`<span class="pill gold">${T("openAccess")}</span>`:`<span class="pill">${T("catTirant")}</span>`}
+function refCard(id){const b=B(id);return `<div class="ref" data-book="${b.id}">${miniBook(b,30)}<div><b>${esc(bTitle(b))}</b><small>${b.access==="abierto"?T("refOpen"):T("catTirant")} · ${T("seeFicha")}</small></div></div>`}
+function fill(text){return L(text).replace(/\{name\}/g,ME.short)}
+function txt(x){return typeof x==="string"?x:L(x)}
+function typeLabel(t){return t==="duda"?T("typeDuda1"):T("typeAct")}
+
+/* ============ TEXTOS FIJOS Y SELECTOR DE IDIOMA ============ */
+function areaOptions(sel,firstKey,keys){const v=sel.value;sel.innerHTML=`<option value="">${T(firstKey)}</option>`+keys.map(k=>`<option value="${k}">${A(k)}</option>`).join("");sel.value=v}
+function applyStatic(){
+ document.documentElement.lang=LANG;document.title=T("docTitle");
+ $$("[data-i]").forEach(e=>e.innerHTML=T(e.dataset.i));
+ $$("[data-ip]").forEach(e=>e.placeholder=T(e.dataset.ip));
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));
+ const main=["Derecho","Ciencias Sociales","Humanidades","Educación","Comunicación","Economía"];
+ areaOptions($("#forumFilter"),"allAreas",main);areaOptions($("#bookFilter"),"allAreas",main);areaOptions($("#peopleFilter"),"allDisc",main);
+ areaOptions($("#wArea"),"wAreaPick",[...main,"Otra"]);
+ $$(".me-av").forEach(x=>x.textContent=ME.initials);
+}
+function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem(LSTORE,l)}catch(e){}closeModal();applyStatic();renderPage();if($("#welcome").classList.contains("open"))renderWelcomeChips()}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 
 /* ============ NAVEGACIÓN ============ */
-const crumbs={inicio:"Inicio",foro:"Foro",hilo:"Foro",clubes:"Clubes de lectura",club:"Clubes de lectura",biblioteca:"Biblioteca",comunidad:"Comunidad",perfil:"Mi perfil"};
+const crumbKey={inicio:"nInicio",foro:"nForo",hilo:"nForo",clubes:"nClubes",club:"nClubes",biblioteca:"nBiblio",comunidad:"nCom",perfil:"nPerfil"};
 const parentNav={hilo:"foro",club:"clubes"};
-function go(page,sub){
+function setCrumb(){let sub="";if(state.page==="hilo"&&TH(state.currentThread))sub=cut(L(TH(state.currentThread).title),40);if(state.page==="club"&&C(state.currentClub))sub=L(C(state.currentClub).title);
+ $("#crumb").innerHTML=sub?`${T(crumbKey[state.page])} <span>›</span> <b>${esc(sub)}</b>`:T(crumbKey[state.page])}
+function renderPage(){setCrumb();const p=state.page;
+ if(p==="inicio")renderHome();if(p==="foro")renderForum();if(p==="hilo")renderThread(TH(state.currentThread));if(p==="clubes")renderClubs();if(p==="club")renderClub(C(state.currentClub));if(p==="biblioteca")renderBooks();if(p==="comunidad")renderPeople();if(p==="perfil")renderProfile()}
+function go(page){state.page=page;
  $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
  const nav=parentNav[page]||page;
  $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===nav));
  $$(".tabbar button").forEach(b=>b.classList.toggle("active",b.dataset.tab===nav));
- $("#crumb").innerHTML=sub?`${crumbs[page]} <span>›</span> <b>${esc(sub)}</b>`:crumbs[page];
- $("#sidebar").classList.remove("open");window.scrollTo({top:0});
- if(page==="foro")renderForum();if(page==="clubes")renderClubs();if(page==="biblioteca")renderBooks();if(page==="comunidad")renderPeople();if(page==="perfil")renderProfile();if(page==="inicio")renderHome();
-}
+ $("#sidebar").classList.remove("open");window.scrollTo({top:0});renderPage()}
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){if(g.dataset.access!==undefined){state.bookAccess=g.dataset.access;$$("#bookAccess button").forEach(b=>b.classList.toggle("on",b.dataset.acc===state.bookAccess))}go(g.dataset.go);return}
  const n=e.target.closest(".nav button");if(n){go(n.dataset.page);return}
@@ -544,7 +739,7 @@ $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"
 /* ============ MODAL ============ */
 function openModal(title,html,handler,submitLabel){
  $("#modalTitle").textContent=title;$("#modalFields").innerHTML=html;
- $("#modalFoot").style.display=handler?"flex":"none";$("#modalSubmit").textContent=submitLabel||"Enviar";
+ $("#modalFoot").style.display=handler?"flex":"none";$("#modalSubmit").textContent=submitLabel||T("publish");$("#cancelModal").textContent=T("cancel");
  $("#modalBackdrop").classList.add("open");
  $("#modalForm").onsubmit=ev=>{ev.preventDefault();if(handler)handler(new FormData(ev.target));closeModal();ev.target.reset()};
 }
@@ -553,182 +748,190 @@ $("#closeModal").onclick=closeModal;$("#cancelModal").onclick=closeModal;$("#mod
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 /* ============ INICIO ============ */
-function threadCard(t){const a=P(t.author)||{name:"Tú"};const faces=[...new Set(t.replies.map(r=>r.who))].slice(0,4).map(w=>av(w)).join("");
- return `<article class="conversation clickable" data-thread="${t.id}"><div class="card-top"><div class="pills"><span class="pill">${esc(t.area)}</span><span class="pill grey">${esc(t.type)}</span></div><span class="meta">Por ${esc(t.author==="me"?"ti":a.name)}${t.author!=="me"&&a.uni?" · "+a.uni:""} · ${esc(t.time)}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.body.length>190?t.body.slice(0,190)+"…":t.body)}</p><div class="conv-foot"><div class="faces">${faces}</div><span>◌ ${t.replies.length} respuestas</span><span>◉ ${t.views} lecturas</span>${t.replies.some(r=>r.ref)?'<span>▥ Con lecturas recomendadas</span>':''}<button class="go">Entrar en la conversación →</button></div></article>`}
+function threadCard(t){const isMe=t.author==="me";const faces=[...new Set(t.replies.map(r=>r.who))].slice(0,4).map(w=>av(w)).join("");const body=txt(t.body);
+ return `<article class="conversation clickable" data-thread="${t.id}"><div class="card-top"><div class="pills"><span class="pill">${esc(A(t.area))}</span><span class="pill grey">${esc(typeLabel(t.type))}</span></div><span class="meta">${T("by",{n:isMe?T("youObj"):P(t.author).name})}${isMe?"":" · "+P(t.author).uni} · ${esc(R(t.time))}</span></div><h3>${esc(txt(t.title))}</h3><p>${esc(cut(body,190))}</p><div class="conv-foot"><div class="faces">${faces}</div><span>◌ ${T("nReplies",{n:t.replies.length})}</span><span>◉ ${T("nReads",{n:t.views})}</span>${t.replies.some(r=>r.ref)?`<span>▥ ${T("withRefs")}</span>`:""}<button class="go">${T("enterConv")}</button></div></article>`}
 function renderHome(){
  const top=[...threads].sort((a,b)=>b.replies.length-a.replies.length).slice(0,2);
  $("#homeConversations").innerHTML=top.map(threadCard).join("");
- $("#homeForumMeta").textContent=threads.length+" conversaciones activas";
- $("#homeLibMeta").textContent=books.filter(b=>b.access==="abierto").length+" títulos en acceso abierto";
- $("#homeComMeta").textContent=people.length+" estudiantes · "+new Set(people.map(p=>p.uni)).size+" universidades";
- const c=C("vivienda");$("#cdComments").textContent=c.comments.length;
- const target=new Date(2027,0,21,19,0),days=Math.max(0,Math.ceil((target-new Date())/864e5));$("#cdDays").textContent=days;
- $("#homeClubFeed").innerHTML=c.comments.slice(-3).reverse().map(cm=>`<div class="list-item clickable" data-club="vivienda" style="border-radius:8px">${av(cm.who,30)}<div class="grow"><b style="font-size:12px">${cm.who==="me"?"Tú":P(cm.who).name}</b> <span class="meta">· ${esc(c.parts[cm.part].split(" · ")[0])}</span><div style="color:var(--muted);font-size:12px;margin-top:3px;line-height:1.45">${esc(cm.text.length>95?cm.text.slice(0,95)+"…":cm.text)}</div></div></div>`).join("");
- $("#homeShelf").innerHTML=books.filter(b=>b.access==="abierto").map(b=>`<div class="card clickable" data-book="${b.id}">${miniBook(b)}<div><span class="pill gold">◎ Leer gratis</span><h3 style="font-size:15px;margin:7px 0 3px">${esc(b.title)}</h3><span class="meta">${esc(b.area)}${b.club?" · Tiene club de lectura":""}</span></div></div>`).join("");
+ $("#homeForumMeta").textContent=T("c1m",{n:threads.length});
+ $("#homeLibMeta").textContent=T("c3m",{n:books.filter(b=>b.access==="abierto").length});
+ $("#homeComMeta").textContent=T("c4m",{n:people.length,u:new Set(people.map(p=>p.uni)).size});
+ const c=C("vivienda"),b=B(c.book);
+ const days=Math.max(0,Math.ceil((new Date(2027,0,21,19,0)-new Date())/864e5));
+ $("#spotMain").innerHTML=`<div class="pills"><span class="pill">${esc(L(c.month))}</span><span class="pill">${T("spotOpen")}</span></div><h3>${esc(L(c.title))}</h3><p>${T("spotP",{b:esc(bTitle(b))})}</p><div class="countdown"><div><b>${days}</b>${T("days")}</div><div><b>${c.members}</b>${T("participants")}</div><div><b>${c.comments.length}</b>${T("comments")}</div></div><div class="hero-actions" style="margin-top:18px"><button class="btn" data-club="vivienda">${T("enterClub")}</button><button class="btn secondary" data-book="b1">${T("seeBook")}</button></div>`;
+ const parts=L(c.parts);
+ $("#homeClubFeed").innerHTML=c.comments.slice(-3).reverse().map(cm=>`<div class="list-item clickable" data-club="vivienda" style="border-radius:8px">${av(cm.who,30)}<div class="grow"><b style="font-size:12px">${esc(nameOf(cm.who))}</b> <span class="meta">· ${esc(parts[cm.part].split(" · ")[0])}</span><div style="color:var(--muted);font-size:12px;margin-top:3px;line-height:1.45">${esc(cut(txt(cm.text),95))}</div></div></div>`).join("");
+ $("#homeShelf").innerHTML=books.filter(b=>b.access==="abierto").map(b=>`<div class="card clickable" data-book="${b.id}">${miniBook(b)}<div><span class="pill gold">${T("readFree")}</span><h3 style="font-size:15px;margin:7px 0 3px">${esc(bTitle(b))}</h3><span class="meta">${esc(A(b.area))}${b.club?" · "+T("hasClub"):""}</span></div></div>`).join("");
 }
 
 /* ============ FORO ============ */
 function renderForum(){const q=$("#forumSearch").value.toLowerCase(),a=$("#forumFilter").value,ty=state.forumType;
- const items=threads.filter(t=>(!a||t.area===a)&&(!ty||t.type===ty)&&(!q||(t.title+" "+t.body+" "+t.area).toLowerCase().includes(q)));
- $("#conversationList").innerHTML=items.length?items.map(threadCard).join(""):'<div class="empty">No hay conversaciones que coincidan con tu búsqueda. ¿Por qué no abres tú la primera?</div>'}
+ const items=threads.filter(t=>(!a||t.area===a)&&(!ty||t.type===ty)&&(!q||(txt(t.title)+" "+txt(t.body)+" "+A(t.area)).toLowerCase().includes(q)));
+ $("#conversationList").innerHTML=items.length?items.map(threadCard).join(""):`<div class="empty">${T("fEmpty")}</div>`}
 $("#forumSearch").addEventListener("input",renderForum);$("#forumFilter").addEventListener("change",renderForum);
 $$("#forumType button").forEach(b=>b.onclick=()=>{state.forumType=b.dataset.type;$$("#forumType button").forEach(x=>x.classList.toggle("on",x===b));renderForum()});
 
-function openThread(id){const t=T(id);state.currentThread=id;t.views++;go("hilo",t.title.length>40?t.title.slice(0,40)+"…":t.title);renderThread(t)}
+function openThread(id){const t=TH(id);if(!t)return;state.currentThread=id;t.views++;go("hilo")}
 function replyHTML(r,i,t,isNew){const key=t.id+":"+i;const liked=state.liked.has(key);
- return `<div class="reply ${r.who==="me"?"mine":""} ${isNew?"new":""}"><div class="author">${av(r.who)}<div>${whoLine(r.who)}</div>${r.best?'<span class="best">★ Respuesta más útil</span>':''}</div><div class="post-body">${esc(r.text)}</div>${r.ref?refCard(r.ref):""}<div class="reply-actions"><button class="like ${liked?"on":""}" data-like="${key}">▲ Útil · ${r.likes+(liked?1:0)}</button><span class="meta">${esc(r.time)}</span>${r.who==="me"?`<button class="del" data-del-reply="${i}">🗑 Borrar</button>`:""}</div></div>`}
-function renderThread(t,newIndex){
- const a=t.author==="me"?"me":t.author;
- $("#threadMain").innerHTML=`<div class="post op"><div class="pills" style="margin-bottom:14px"><span class="pill">${esc(t.area)}</span><span class="pill grey">${esc(t.type)}</span></div><h2 style="font-size:27px;line-height:1.25">${esc(t.title)}</h2><div class="author" style="margin-top:14px">${av(a)}<div>${whoLine(a)}</div><span class="meta" style="margin-left:auto">${esc(t.time)}</span></div><div class="post-body">${esc(t.body)}</div><div class="conv-foot"><span>◌ ${t.replies.length} respuestas</span><span>◉ ${t.views} lecturas</span>${t.author==="me"?`<button class="del" data-del-thread="${t.id}">🗑 Borrar conversación</button>`:""}</div></div>`;
- $("#threadReplies").innerHTML=t.replies.map((r,i)=>replyHTML(r,i,t,i===newIndex)).join("")||'<div class="empty" style="margin-left:26px">Todavía no hay respuestas. Otros estudiantes recibirán un aviso de tu pregunta.</div>';
+ return `<div class="reply ${r.who==="me"?"mine":""} ${isNew?"new":""}"><div class="author">${av(r.who)}<div>${whoLine(r.who)}</div>${r.best?`<span class="best">${T("best")}</span>`:""}</div><div class="post-body">${esc(txt(r.text))}</div>${r.ref?refCard(r.ref):""}<div class="reply-actions"><button class="like ${liked?"on":""}" data-like="${key}">${T("useful",{n:r.likes+(liked?1:0)})}</button><span class="meta">${esc(R(r.time))}</span>${r.who==="me"?`<button class="del" data-del-reply="${i}">${T("del")}</button>`:""}</div></div>`}
+function renderThread(t,newIndex){if(!t){go("foro");return}
+ const a=t.author;
+ $("#threadMain").innerHTML=`<div class="post op"><div class="pills" style="margin-bottom:14px"><span class="pill">${esc(A(t.area))}</span><span class="pill grey">${esc(typeLabel(t.type))}</span></div><h2 style="font-size:27px;line-height:1.25">${esc(txt(t.title))}</h2><div class="author" style="margin-top:14px">${av(a)}<div>${whoLine(a)}</div><span class="meta" style="margin-left:auto">${esc(R(t.time))}</span></div><div class="post-body">${esc(txt(t.body))}</div><div class="conv-foot"><span>◌ ${T("nReplies",{n:t.replies.length})}</span><span>◉ ${T("nReads",{n:t.views})}</span>${a==="me"?`<button class="del" data-del-thread="${t.id}">${T("delConv")}</button>`:""}</div></div>`;
+ $("#threadReplies").innerHTML=t.replies.map((r,i)=>replyHTML(r,i,t,i===newIndex)).join("")||`<div class="empty">${T("noReplies")}</div>`;
  const refs=[...new Set(t.replies.filter(r=>r.ref).map(r=>r.ref))];
  const parts=[...new Set([a,...t.replies.map(r=>r.who)])];
- $("#threadAside").innerHTML=`<div class="side-card"><h4>Lecturas recomendadas</h4>${refs.length?refs.map(refCard).join(""):'<p class="meta" style="margin:0">Aún nadie ha recomendado lecturas. ¡Sé la primera persona!</p>'}</div><div class="side-card"><h4>Participan</h4>${parts.map(w=>`<div class="row">${av(w,30)}<div><b>${w==="me"?"Tú":P(w).name}</b><div class="meta">${w==="me"?ME.uni:P(w).uni}</div></div></div>`).join("")}<p class="meta" style="margin:10px 0 0">${new Set(parts.map(w=>w==="me"?ME.uni:P(w).uni)).size} universidades distintas en esta conversación</p></div>`;
- $("#attachBookSel").innerHTML=books.map(b=>`<option value="${b.id}">${esc(b.title.length>45?b.title.slice(0,45)+"…":b.title)}</option>`).join("");
- $("#threadTyping").innerHTML="";
+ $("#threadAside").innerHTML=`<div class="side-card"><h4>${T("recReads")}</h4>${refs.length?refs.map(refCard).join(""):`<p class="meta" style="margin:0">${T("noRefs")}</p>`}</div><div class="side-card"><h4>${T("partic")}</h4>${parts.map(w=>`<div class="row">${av(w,30)}<div><b>${esc(nameOf(w))}</b><div class="meta">${esc(uniOf(w))}</div></div></div>`).join("")}<p class="meta" style="margin:10px 0 0">${T("nUnis",{n:new Set(parts.map(uniOf)).size})}</p></div>`;
+ $("#attachBookSel").innerHTML=books.map(b=>`<option value="${b.id}">${esc(cut(bTitle(b),45))}</option>`).join("");
+ if(newIndex===undefined)$("#threadTyping").innerHTML="";
 }
 $("#attachBook").onchange=e=>{$("#attachBookSel").style.display=e.target.checked?"inline-block":"none"};
-document.addEventListener("click",e=>{const l=e.target.closest("[data-like]");if(!l)return;const k=l.dataset.like;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);
- const t=T(state.currentThread);if(t&&k.startsWith(t.id+":"))renderThread(t);});
+document.addEventListener("click",e=>{const l=e.target.closest("[data-like]");if(!l)return;const k=l.dataset.like;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);const t=TH(state.currentThread);if(t&&k.startsWith(t.id+":"))renderThread(t)});
 function simulateAnswer(pool,typingEl,usedKey,onDone){
  const used=simulateAnswer.used[usedKey]||0;const resp=pool[used%pool.length];simulateAnswer.used[usedKey]=used+1;
- setTimeout(()=>{typingEl.innerHTML=`<div class="typing">${av(resp.who,26)}<span>${P(resp.who).name} está escribiendo</span><span class="dots"><i></i><i></i><i></i></span></div>`},700);
- setTimeout(()=>{typingEl.innerHTML="";onDone({who:resp.who,text:fill(resp.text)})},2800);
+ setTimeout(()=>{typingEl.innerHTML=`<div class="typing">${av(resp.who,26)}<span>${T("typing",{n:P(resp.who).name})}</span><span class="dots"><i></i><i></i><i></i></span></div>`},700);
+ setTimeout(()=>{typingEl.innerHTML="";onDone({who:resp.who,text:resp.text,filled:true})},2800);
 }
 simulateAnswer.used={};
-$("#sendReply").onclick=()=>{const txt=$("#replyText").value.trim();if(!txt){$("#replyText").focus();return}
- const t=T(state.currentThread);const r={who:"me",time:"ahora",likes:0,text:txt};if($("#attachBook").checked)r.ref=$("#attachBookSel").value;
- r.uid="r"+Date.now();t.replies.push(r);state.myPosts.unshift({kind:"Respuesta en el foro",title:t.title,thread:t.id,uid:r.uid});
+/* Las respuestas simuladas se guardan con todos los idiomas, sustituyendo el nombre al mostrarlas */
+function personalize(text){if(typeof text==="string")return text;const o={};for(const k in text)o[k]=text[k].replace(/\{name\}/g,ME.short);return o}
+$("#sendReply").onclick=()=>{const v=$("#replyText").value.trim();if(!v){$("#replyText").focus();return}
+ const t=TH(state.currentThread);const r={who:"me",time:"now",likes:0,text:v,uid:"r"+Date.now()};if($("#attachBook").checked)r.ref=$("#attachBookSel").value;
+ t.replies.push(r);state.myPosts.unshift({kind:"kReply",thread:t.id,uid:r.uid});
  $("#replyText").value="";$("#attachBook").checked=false;$("#attachBookSel").style.display="none";
- renderThread(t,t.replies.length-1);toast("Respuesta publicada.");
- simulateAnswer(t.pool,$("#threadTyping"),t.id,ans=>{t.replies.push({...ans,time:"ahora",likes:0});if(state.currentThread===t.id&&$("#page-hilo").classList.contains("active"))renderThread(t,t.replies.length-1);toast(P(ans.who).name+" ha respondido a tu mensaje.")});
+ renderThread(t,t.replies.length-1);toast(T("tReplied"));
+ simulateAnswer(t.pool,$("#threadTyping"),t.id,ans=>{t.replies.push({who:ans.who,text:personalize(ans.text),time:"now",likes:0});if(state.page==="hilo"&&state.currentThread===t.id)renderThread(t,t.replies.length-1);toast(T("tAnswered",{n:P(ans.who).name}))});
 };
-$("#newQuestion").onclick=()=>openModal("Iniciar una conversación",'<label for="qtitle">Título</label><input id="qtitle" name="title" required maxlength="120" placeholder="¿Qué pregunta te gustaría plantear?"><label for="qtype">Tipo</label><select id="qtype" name="type"><option>Duda académica</option><option>Actualidad</option></select><label for="qarea">Área</label><select id="qarea" name="area"><option>Derecho</option><option>Ciencias Sociales</option><option>Humanidades</option><option>Educación</option><option>Comunicación</option><option>Economía</option></select><label for="qbody">Tu planteamiento</label><textarea id="qbody" name="body" required placeholder="Contextualiza tu pregunta e invita a otras personas a participar…"></textarea>',f=>{
+$("#newQuestion").onclick=()=>{const main=["Derecho","Ciencias Sociales","Humanidades","Educación","Comunicación","Economía"];
+ openModal(T("mNewConv"),`<label for="qtitle">${T("lTitle")}</label><input id="qtitle" name="title" required maxlength="120" placeholder="${esc(T("phTitle"))}"><label for="qtype">${T("lType")}</label><select id="qtype" name="type"><option value="duda">${T("typeDuda1")}</option><option value="actualidad">${T("typeAct")}</option></select><label for="qarea">${T("lArea")}</label><select id="qarea" name="area">${main.map(k=>`<option value="${k}">${A(k)}</option>`).join("")}</select><label for="qbody">${T("lBody")}</label><textarea id="qbody" name="body" required placeholder="${esc(T("phBody"))}"></textarea>`,f=>{
  const id="u"+Date.now();const area=f.get("area");const responder=people.find(p=>p.area===area)||P("marc");
- threads.unshift({id,type:f.get("type"),area,title:f.get("title"),author:"me",time:"ahora",views:1,body:f.get("body"),replies:[],pool:[{who:responder.id,text:"¡Hola, {name}! Buena pregunta. Yo estudio "+responder.area+" en la "+responder.uni+" y algo parecido me pasó el año pasado. Lo que más me ayudó fue buscar una lectura introductoria en la biblioteca y luego comentarlo con compañeros. Si quieres, te paso lo que usé."},{who:"marc",text:"Me sumo a la conversación, {name}. Desde otra disciplina lo veo un poco distinto, pero creo que la clave está en concretar bien la pregunta."}]});
- state.started.push(id);state.myPosts.unshift({kind:"Conversación iniciada",title:f.get("title"),thread:id});updateCounts();
- openThread(id);toast("Tu conversación se ha publicado.");
- const t=T(id);simulateAnswer(t.pool,$("#threadTyping"),id,ans=>{t.replies.push({...ans,time:"ahora",likes:0});if(state.currentThread===id)renderThread(t,t.replies.length-1);toast(P(ans.who).name+" ha respondido a tu pregunta.")});
-},"Publicar");
+ const mk=(k,extra)=>{const o={};["es","ca","en"].forEach((l,i)=>{let s=D[k][i];for(const x in extra)s=s.split("{"+x+"}").join(typeof extra[x]==="object"?extra[x][l]:extra[x]);o[l]=s});return o};
+ const areaAll={es:AREA[responder.area][0],ca:AREA[responder.area][1],en:AREA[responder.area][2]};
+ threads.unshift({id,type:f.get("type"),area,title:f.get("title"),author:"me",time:"now",views:1,body:f.get("body"),replies:[],
+  pool:[{who:responder.id,text:mk("autoNew1",{area:areaAll,uni:responder.uni})},{who:"marc",text:mk("autoNew2",{})}]});
+ state.started.push(id);state.myPosts.unshift({kind:"kStarted",thread:id});updateCounts();
+ openThread(id);toast(T("tConvPub"));
+ const t=TH(id);simulateAnswer(t.pool,$("#threadTyping"),id,ans=>{t.replies.push({who:ans.who,text:personalize(ans.text),time:"now",likes:0});if(state.page==="hilo"&&state.currentThread===id)renderThread(t,t.replies.length-1);toast(T("tAnsweredQ",{n:P(ans.who).name}))});
+},T("publish"))};
 
 /* ============ BORRAR MENSAJES PROPIOS ============ */
-function confirmDelete(what,onYes){openModal("¿Borrar "+what+"?",'<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">Se eliminará de la conversación. Esta acción no se puede deshacer.</p>',onYes,"Sí, borrar")}
+function confirmDelete(whatKey,onYes){openModal(T("delQ",{w:T(whatKey)}),`<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">${T("delTxt")}</p>`,onYes,T("delYes"))}
 function dropLikes(prefix){[...state.liked].forEach(k=>{if(k.startsWith(prefix))state.liked.delete(k)})}
 document.addEventListener("click",e=>{
  const dr=e.target.closest("[data-del-reply]");
- if(dr){const t=T(state.currentThread),i=+dr.dataset.delReply;confirmDelete("tu respuesta",()=>{const r=t.replies[i];t.replies.splice(i,1);dropLikes(t.id+":");if(r&&r.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==r.uid);renderThread(t);toast("Respuesta borrada.")});return}
+ if(dr){const t=TH(state.currentThread),i=+dr.dataset.delReply;confirmDelete("wReply",()=>{const r=t.replies[i];t.replies.splice(i,1);dropLikes(t.id+":");if(r&&r.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==r.uid);renderThread(t);toast(T("tDelReply"))});return}
  const dt=e.target.closest("[data-del-thread]");
- if(dt){const id=dt.dataset.delThread;confirmDelete("esta conversación",()=>{threads=threads.filter(t=>t.id!==id);state.started=state.started.filter(x=>x!==id);state.myPosts=state.myPosts.filter(m=>m.thread!==id);updateCounts();go("foro");toast("Conversación borrada.")});return}
+ if(dt){const id=dt.dataset.delThread;confirmDelete("wConv",()=>{threads=threads.filter(t=>t.id!==id);state.started=state.started.filter(x=>x!==id);state.myPosts=state.myPosts.filter(m=>m.thread!==id);updateCounts();go("foro");toast(T("tDelConv"))});return}
  const dc=e.target.closest("[data-del-comment]");
- if(dc){const c=C(state.currentClub),i=+dc.dataset.delComment;confirmDelete("tu comentario",()=>{const cm=c.comments[i];c.comments.splice(i,1);dropLikes("c:"+c.id+":");if(cm&&cm.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==cm.uid);renderClub(c);toast("Comentario borrado.")});return}
+ if(dc){const c=C(state.currentClub),i=+dc.dataset.delComment;confirmDelete("wComment",()=>{const cm=c.comments[i];c.comments.splice(i,1);dropLikes("c:"+c.id+":");if(cm&&cm.uid)state.myPosts=state.myPosts.filter(m=>m.uid!==cm.uid);renderClub(c);toast(T("tDelComment"))});return}
  const dq=e.target.closest("[data-del-q]");
- if(dq){const c=C(state.currentClub),i=+dq.dataset.delQ;confirmDelete("tu pregunta",()=>{c.questions.splice(i,1);[...state.voted].forEach(k=>{if(k.startsWith(c.id+":"))state.voted.delete(k)});renderClub(c);toast("Pregunta borrada.")});return}
+ if(dq){const c=C(state.currentClub),i=+dq.dataset.delQ;confirmDelete("wQ",()=>{c.questions.splice(i,1);[...state.voted].forEach(k=>{if(k.startsWith(c.id+":"))state.voted.delete(k)});renderClub(c);toast(T("tDelQ"))});return}
 });
 
 /* ============ CLUBES ============ */
-function clubCard(c){const b=B(c.book);const j=state.joined.has(c.id);
- return `<article class="card club-card"><div class="club-cover ${c.coverClass}"><span>${esc(c.cover)}</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${esc(c.month)}</span></div><div class="club-body"><div class="pills"><span class="pill">${esc(c.area)}</span>${b.access==="abierto"?'<span class="pill gold">◎ Acceso abierto</span>':''}</div><h3 style="margin-top:12px">${esc(c.title)}</h3><p>${esc(c.intro)}</p><div class="ref" data-book="${b.id}" style="margin-top:6px">${miniBook(b,30)}<div><b>${esc(b.title)}</b><small>Lectura del club</small></div></div><div class="meta" style="margin-top:12px">${c.members+(j&&c.id!=="vivienda"?1:0)} participantes · Sesión: ${c.session.day} ${c.session.month.toLowerCase()} · ${c.comments.length} comentarios</div><div class="actions"><button class="btn" data-club="${c.id}">Entrar en el club</button><button class="btn secondary join-btn" data-join="${c.id}">${j?"Te has unido ✓":"Unirme"}</button></div></div></article>`}
+function clubCard(c){const b=B(c.book);const j=state.joined.has(c.id);const extra=j&&c.id!=="vivienda"?1:0;
+ return `<article class="card club-card"><div class="club-cover ${c.coverClass}"><span>${esc(L(c.cover))}</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${esc(L(c.month))}</span></div><div class="club-body"><div class="pills"><span class="pill">${esc(A(c.area))}</span>${b.access==="abierto"?`<span class="pill gold">${T("openAccess")}</span>`:""}</div><h3 style="margin-top:12px">${esc(L(c.title))}</h3><p>${esc(L(c.intro))}</p><div class="ref" data-book="${b.id}" style="margin-top:6px">${miniBook(b,30)}<div><b>${esc(bTitle(b))}</b><small>${T("clubRead")}</small></div></div><div class="meta" style="margin-top:12px">${c.members+extra} ${T("participants")} · ${T("sessionShort",{d:c.session.day+" "+L(c.session.mon).toLowerCase()})} · ${c.comments.length} ${T("comments")}</div><div class="actions"><button class="btn" data-club="${c.id}">${T("enterClub")}</button><button class="btn secondary join-btn" data-join="${c.id}">${j?T("joined"):T("join")}</button></div></div></article>`}
 function renderClubs(){$("#clubListActive").innerHTML=clubs.filter(c=>c.status==="activo").map(clubCard).join("");$("#clubListNext").innerHTML=clubs.filter(c=>c.status!=="activo").map(clubCard).join("")}
 document.addEventListener("click",e=>{const j=e.target.closest("[data-join]");if(!j)return;e.stopPropagation();const id=j.dataset.join;
- if(state.joined.has(id)){state.joined.delete(id);toast("Has salido del club.")}else{state.joined.add(id);toast("Te has unido al club «"+C(id).title+"».")}
- updateCounts();if($("#page-clubes").classList.contains("active"))renderClubs();if($("#page-club").classList.contains("active"))renderClub(C(id));},true);
+ if(state.joined.has(id)){state.joined.delete(id);toast(T("tLeft"))}else{state.joined.add(id);toast(T("tJoined",{n:L(C(id).title)}))}
+ updateCounts();if(state.page==="clubes")renderClubs();if(state.page==="club")renderClub(C(id))},true);
 
-function openClub(id){const c=C(id);state.currentClub=id;state.clubPartFilter=-1;go("club",c.title);setTab("conv");renderClub(c)}
-function setTab(t){$$("#clubTabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".tabpane").forEach(p=>p.classList.toggle("on",p.id==="tab-"+t))}
+function openClub(id){state.currentClub=id;state.clubPartFilter=-1;state.tab="conv";go("club")}
+function setTab(t){state.tab=t;$$("#clubTabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".tabpane").forEach(p=>p.classList.toggle("on",p.id==="tab-"+t))}
 $$("#clubTabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-function renderClub(c,newIdx){const b=B(c.book);const j=state.joined.has(c.id);const prog=state.progress[c.id]||0;
- $("#clubHero").innerHTML=`<div class="club-hero"><div class="club-cover ${c.coverClass}"><div><div style="font-family:var(--font);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;margin-bottom:8px">${esc(c.month)} · ${esc(c.area)}</div>${esc(c.title)}</div></div><div class="club-hero-body"><div class="cover-book" style="background:${b.color}">${esc(b.title)}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${c.members+(j&&c.id!=="vivienda"?1:0)} participantes</span></div><h3 style="margin:10px 0 4px">${esc(b.title)}</h3><div class="meta">${esc(b.author)}</div><p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">${esc(c.intro)}</p></div><div class="actions" style="display:flex;flex-direction:column;gap:8px"><button class="btn ${j?"secondary":""}" data-join="${c.id}">${j?"Te has unido ✓":"Unirme al club"}</button><button class="btn ${b.access==="abierto"?"gold":"secondary"}" data-book="${b.id}">${b.access==="abierto"?"◎ Leer gratis":"Ver el libro"}</button></div></div></div>`;
- $("#clubPart").innerHTML=c.parts.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
- $("#clubPartFilter").innerHTML=`<button class="${state.clubPartFilter===-1?"on":""}" data-pf="-1">Todo</button>`+c.parts.map((p,i)=>`<button class="${state.clubPartFilter===i?"on":""}" data-pf="${i}">${esc(p.split(" · ")[0])}</button>`).join("");
+function renderClub(c,newIdx){if(!c){go("clubes");return}const b=B(c.book);const j=state.joined.has(c.id);const prog=state.progress[c.id]||0;const parts=L(c.parts);const extra=j&&c.id!=="vivienda"?1:0;
+ setTab(state.tab);
+ $("#clubHero").innerHTML=`<div class="club-hero"><div class="club-cover ${c.coverClass}"><div><div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;margin-bottom:8px">${esc(L(c.month))} · ${esc(A(c.area))}</div>${esc(L(c.title))}</div></div><div class="club-hero-body"><div class="cover-book" style="background:${b.color}">${esc(bTitle(b))}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${c.members+extra} ${T("participants")}</span></div><h3 style="margin:10px 0 4px">${esc(bTitle(b))}</h3><div class="meta">${esc(L(b.author))}</div><p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">${esc(L(c.intro))}</p></div><div class="actions" style="display:flex;flex-direction:column;gap:8px"><button class="btn ${j?"secondary":""}" data-join="${c.id}">${j?T("joined"):T("joinClub")}</button><button class="btn ${b.access==="abierto"?"gold":"secondary"}" data-book="${b.id}">${b.access==="abierto"?T("readFree"):T("seeBook")}</button></div></div></div>`;
+ const pv=$("#clubPart").value;$("#clubPart").innerHTML=parts.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");if(pv)$("#clubPart").value=pv;
+ $("#clubPartFilter").innerHTML=`<button class="${state.clubPartFilter===-1?"on":""}" data-pf="-1">${T("all")}</button>`+parts.map((p,i)=>`<button class="${state.clubPartFilter===i?"on":""}" data-pf="${i}">${esc(p.split(" · ")[0])}</button>`).join("");
  $$("#clubPartFilter button").forEach(x=>x.onclick=()=>{state.clubPartFilter=+x.dataset.pf;renderClub(c)});
  const list=c.comments.map((cm,i)=>({cm,i})).filter(o=>state.clubPartFilter===-1||o.cm.part===state.clubPartFilter);
- $("#clubComments").innerHTML=list.length?list.map(({cm,i})=>{const k="c:"+c.id+":"+i,liked=state.liked.has(k);return `<div class="reply ${cm.who==="me"?"mine":""} ${i===newIdx?"new":""}" style="margin-left:0"><div class="author">${av(cm.who)}<div>${whoLine(cm.who)}</div><span class="pill grey" style="margin-left:auto">${esc(c.parts[cm.part].split(" · ")[0])}</span></div><div class="post-body">${esc(cm.text)}</div><div class="reply-actions"><button class="like ${liked?"on":""}" data-clike="${k}">♥ Me gusta · ${cm.likes+(liked?1:0)}</button><span class="meta">${esc(cm.time)}</span>${cm.who==="me"?`<button class="del" data-del-comment="${i}">🗑 Borrar</button>`:""}</div></div>`}).join(""):'<div class="empty">Todavía no hay comentarios en esta parte. ¡Estrena tú la conversación!</div>';
- const qs=[...c.questions].map((q,i)=>({q,i})).sort((a,b)=>(b.q.votes+(state.voted.has(c.id+":"+b.i)?1:0))-(a.q.votes+(state.voted.has(c.id+":"+a.i)?1:0)));
- $("#clubQuestions").innerHTML=qs.length?qs.map(({q,i})=>{const k=c.id+":"+i,v=state.voted.has(k);return `<div class="q"><button class="vote ${v?"on":""}" data-vote="${k}">▲ ${q.votes+(v?1:0)}<small>votos</small></button><div><p>${esc(q.text)}</p><div class="meta">Propuesta por ${q.who==="me"?"ti":P(q.who).name}${q.who==="me"?` · <button class="del" style="margin:0;padding:0" data-del-q="${i}">🗑 Borrar</button>`:""}</div></div></div>`}).join(""):'<div class="empty">Aún no hay preguntas. Propón la primera.</div>';
+ $("#clubComments").innerHTML=list.length?list.map(({cm,i})=>{const k="c:"+c.id+":"+i,liked=state.liked.has(k);return `<div class="reply ${cm.who==="me"?"mine":""} ${i===newIdx?"new":""}" style="margin-left:0"><div class="author">${av(cm.who)}<div>${whoLine(cm.who)}</div><span class="pill grey" style="margin-left:auto">${esc(parts[cm.part].split(" · ")[0])}</span></div><div class="post-body">${esc(txt(cm.text))}</div><div class="reply-actions"><button class="like ${liked?"on":""}" data-clike="${k}">${T("like",{n:cm.likes+(liked?1:0)})}</button><span class="meta">${esc(R(cm.time))}</span>${cm.who==="me"?`<button class="del" data-del-comment="${i}">${T("del")}</button>`:""}</div></div>`}).join(""):`<div class="empty">${T("noComments")}</div>`;
+ const qs=c.questions.map((q,i)=>({q,i})).sort((a,b)=>(b.q.votes+(state.voted.has(c.id+":"+b.i)?1:0))-(a.q.votes+(state.voted.has(c.id+":"+a.i)?1:0)));
+ $("#clubQuestions").innerHTML=qs.length?qs.map(({q,i})=>{const k=c.id+":"+i,v=state.voted.has(k);return `<div class="q"><button class="vote ${v?"on":""}" data-vote="${k}">▲ ${q.votes+(v?1:0)}<small>${T("votes")}</small></button><div><p>${esc(txt(q.text))}</p><div class="meta">${T("proposedBy",{n:q.who==="me"?T("youObj"):P(q.who).name})}${q.who==="me"?` · <button class="del" style="margin:0;padding:0" data-del-q="${i}">${T("del")}</button>`:""}</div></div></div>`}).join(""):`<div class="empty">${T("noQ")}</div>`;
  const s=c.session;
- $("#clubSession").innerHTML=`<div class="card"><div class="event"><div class="date-box"><b>${s.day}</b><span>${s.month}</span></div><div><div class="eyebrow" style="margin-bottom:6px">Sesión final del club</div><h3>${esc(s.full)}</h3><p style="margin:4px 0">${esc(s.place)}</p><p style="margin:4px 0;color:var(--wine);font-weight:bold">${esc(s.guest)}</p></div></div><ul class="agenda">${s.agenda.map(a=>`<li><b>${a[0]}</b>${esc(a[1])}</li>`).join("")}</ul><div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="remindBtn">Recordármelo</button><button class="btn secondary" onclick="setTab('preg')">Ver preguntas más votadas</button></div></div>`;
- $("#remindBtn").onclick=()=>toast("Te avisaremos el día antes de la sesión. (Demo)");
- const doneParts=prog;
- $("#clubAside").innerHTML=`<div class="side-card"><h4>Tu lectura</h4><div class="progress"><i style="width:${Math.round(prog/c.parts.length*100)}%"></i></div><div class="meta" style="margin:7px 0 10px">${prog} de ${c.parts.length} partes leídas</div><ul class="plan">${c.parts.map((p,i)=>`<li class="${i<doneParts?"done":""}"><span class="n">${i<doneParts?"✓":i+1}</span><span>${esc(p)}</span></li>`).join("")}</ul><button class="btn secondary small" style="margin-top:10px;width:100%" id="advanceBtn">${prog>=c.parts.length?"¡Lectura terminada! ✓":"He terminado la siguiente parte"}</button></div><div class="side-card"><h4>Próxima sesión</h4><div class="row"><div class="date-box" style="padding:6px 10px;border-radius:10px"><b style="font-size:20px">${s.day}</b><span style="font-size:9px">${s.month}</span></div><div>${esc(s.full.split(" · ")[1]||"")}<div class="meta">${esc(s.guest)}</div></div></div></div><div class="side-card"><h4>Quién participa</h4><div class="faces" style="margin-bottom:8px">${[...new Set(c.comments.map(x=>x.who))].map(w=>av(w,30)).join("")}</div><p class="meta" style="margin:0">Estudiantes de ${new Set(c.comments.filter(x=>x.who!=="me").map(x=>P(x.who).area)).size||1} disciplinas distintas</p></div>`;
- $("#advanceBtn").onclick=()=>{if(state.progress[c.id]<c.parts.length){state.progress[c.id]++;renderClub(c);toast("¡Bien! Progreso actualizado.")}};
+ $("#clubSession").innerHTML=`<div class="card"><div class="event"><div class="date-box"><b>${s.day}</b><span>${esc(L(s.mon))}</span></div><div><div class="eyebrow" style="margin-bottom:6px">${T("finalSession")}</div><h3>${esc(L(s.full))}</h3><p style="margin:4px 0">${esc(L(s.place))}</p><p style="margin:4px 0;color:var(--wine);font-weight:bold">${esc(L(s.guest))}</p></div></div><ul class="agenda">${s.agenda.map(a=>`<li><b>${a[0]}</b>${esc(L(a[1]))}</li>`).join("")}</ul><div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="remindBtn">${T("remind")}</button><button class="btn secondary" id="topQBtn">${T("seeTopQ")}</button></div></div>`;
+ $("#remindBtn").onclick=()=>toast(T("tRemind"));$("#topQBtn").onclick=()=>setTab("preg");
+ const time=L(s.full).split(" · ")[1]||"";
+ $("#clubAside").innerHTML=`<div class="side-card"><h4>${T("yourReading")}</h4><div class="progress"><i style="width:${Math.round(prog/parts.length*100)}%"></i></div><div class="meta" style="margin:7px 0 10px">${T("partsRead",{a:prog,b:parts.length})}</div><ul class="plan">${parts.map((p,i)=>`<li class="${i<prog?"done":""}"><span class="n">${i<prog?"✓":i+1}</span><span>${esc(p)}</span></li>`).join("")}</ul><button class="btn secondary small" style="margin-top:10px;width:100%" id="advanceBtn">${prog>=parts.length?T("readDone"):T("nextPart")}</button></div><div class="side-card"><h4>${T("nextSession")}</h4><div class="row"><div class="date-box" style="padding:6px 10px;border-radius:10px"><b style="font-size:20px">${s.day}</b><span style="font-size:9px">${esc(L(s.mon))}</span></div><div>${esc(time)}<div class="meta">${esc(L(s.guest))}</div></div></div></div><div class="side-card"><h4>${T("whoTakes")}</h4><div class="faces" style="margin-bottom:8px">${[...new Set(c.comments.map(x=>x.who))].map(w=>av(w,30)).join("")}</div><p class="meta" style="margin:0">${T("nDisc",{n:new Set(c.comments.map(x=>x.who==="me"?ME.area:P(x.who).area)).size||1})}</p></div>`;
+ $("#advanceBtn").onclick=()=>{if(state.progress[c.id]<parts.length){state.progress[c.id]++;renderClub(c);toast(T("tProgress"))}};
 }
 document.addEventListener("click",e=>{const l=e.target.closest("[data-clike]");if(l){const k=l.dataset.clike;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);renderClub(C(state.currentClub))}
  const v=e.target.closest("[data-vote]");if(v){const k=v.dataset.vote;state.voted.has(k)?state.voted.delete(k):state.voted.add(k);renderClub(C(state.currentClub))}});
-$("#sendClub").onclick=()=>{const txt=$("#clubText").value.trim();if(!txt){$("#clubText").focus();return}const c=C(state.currentClub);
+$("#sendClub").onclick=()=>{const v=$("#clubText").value.trim();if(!v){$("#clubText").focus();return}const c=C(state.currentClub);
  if(!state.joined.has(c.id)){state.joined.add(c.id);updateCounts()}
- const part=+$("#clubPart").value;const uid="c"+Date.now();c.comments.push({who:"me",part,time:"ahora",likes:0,text:txt,uid});state.myPosts.unshift({kind:"Comentario en un club",title:c.title,club:c.id,uid});
- $("#clubText").value="";state.clubPartFilter=-1;renderClub(c,c.comments.length-1);toast("Comentario publicado en el club.");
- simulateAnswer(c.pool,$("#clubTyping"),"club:"+c.id,ans=>{c.comments.push({...ans,part,time:"ahora",likes:0});if(state.currentClub===c.id)renderClub(c,c.comments.length-1);toast(P(ans.who).name+" ha comentado en el club.")});
+ const part=+$("#clubPart").value;const uid="c"+Date.now();c.comments.push({who:"me",part,time:"now",likes:0,text:v,uid});state.myPosts.unshift({kind:"kComment",club:c.id,uid});
+ $("#clubText").value="";state.clubPartFilter=-1;renderClub(c,c.comments.length-1);toast(T("tComment"));
+ simulateAnswer(c.pool,$("#clubTyping"),"club:"+c.id,ans=>{c.comments.push({who:ans.who,text:personalize(ans.text),part,time:"now",likes:0});if(state.page==="club"&&state.currentClub===c.id)renderClub(c,c.comments.length-1);toast(T("tClubAns",{n:P(ans.who).name}))});
 };
-$("#sendQ").onclick=()=>{const txt=$("#newQ").value.trim();if(!txt)return;const c=C(state.currentClub);c.questions.push({text:txt,who:"me",votes:0});state.voted.add(c.id+":"+(c.questions.length-1));$("#newQ").value="";renderClub(c);toast("Pregunta añadida. ¡Ya tiene tu voto!")};
-$("#suggestClub").onclick=()=>openModal("Proponer una lectura",'<label for="ctitle">Temática o título</label><input id="ctitle" name="title" required placeholder="¿Qué te gustaría leer?"><label for="cwhy">¿Por qué sería interesante?</label><textarea id="cwhy" name="why" required placeholder="Cuéntanos tu propuesta…"></textarea>',()=>toast("Propuesta recibida. Si recibe apoyos, podría ser el próximo club."),"Enviar propuesta");
+$("#sendQ").onclick=()=>{const v=$("#newQ").value.trim();if(!v)return;const c=C(state.currentClub);c.questions.push({text:v,who:"me",votes:0});state.voted.add(c.id+":"+(c.questions.length-1));$("#newQ").value="";renderClub(c);toast(T("tQAdded"))};
+$("#suggestClub").onclick=()=>openModal(T("mSug"),`<label for="ctitle">${T("lSugT")}</label><input id="ctitle" name="title" required placeholder="${esc(T("phSugT"))}"><label for="cwhy">${T("lSugW")}</label><textarea id="cwhy" name="why" required placeholder="${esc(T("phSugW"))}"></textarea>`,()=>toast(T("tSug")),T("sendSug"));
 
 /* ============ BIBLIOTECA ============ */
 function renderBooks(){const q=$("#bookSearch").value.toLowerCase(),a=$("#bookFilter").value,acc=state.bookAccess;
- const items=books.filter(b=>(!a||b.area===a)&&(!acc||b.access===acc)&&(!q||(b.title+" "+b.area+" "+b.desc).toLowerCase().includes(q)));
- $("#bookList").innerHTML=items.length?items.map(b=>{const mentions=threads.filter(t=>t.replies.some(r=>r.ref===b.id)).length;return `<div class="book-row" data-book="${b.id}">${miniBook(b)}<div class="grow"><div class="pills"><span class="pill">${esc(b.area)}</span>${!b.real?'<span class="pill grey">Ejemplo</span>':''}</div><h3>${esc(b.title)}</h3><p>${esc(b.desc.length>130?b.desc.slice(0,130)+"…":b.desc)}</p><span class="meta">${esc(b.author)}${b.club?" · ◉ Tiene club de lectura":""}${mentions?" · ▤ Recomendado en "+mentions+" conversación"+(mentions>1?"es":""):""}</span></div><div class="right">${accessPill(b)}<span class="card-link">Ver ficha →</span></div></div>`}).join(""):'<div class="empty" style="margin:14px 0">No hay títulos que coincidan con tu búsqueda.</div>'}
+ const items=books.filter(b=>(!a||b.area===a)&&(!acc||b.access===acc)&&(!q||(bTitle(b)+" "+A(b.area)+" "+L(b.desc)).toLowerCase().includes(q)));
+ $("#bookList").innerHTML=items.length?items.map(b=>{const m=threads.filter(t=>t.replies.some(r=>r.ref===b.id)).length;return `<div class="book-row" data-book="${b.id}">${miniBook(b)}<div class="grow"><div class="pills"><span class="pill">${esc(A(b.area))}</span>${!b.real?`<span class="pill grey">${T("example")}</span>`:""}</div><h3>${esc(bTitle(b))}</h3><p>${esc(cut(L(b.desc),130))}</p><span class="meta">${esc(L(b.author))}${b.club?" · ◉ "+T("hasClub"):""}${m?" · ▤ "+T(m>1?"mentionsN":"mentions1",{n:m}):""}</span></div><div class="right">${accessPill(b)}<span class="card-link">${T("seeFicha")}</span></div></div>`}).join(""):`<div class="empty" style="margin:14px 0">${T("lbEmpty")}</div>`}
 $("#bookSearch").addEventListener("input",renderBooks);$("#bookFilter").addEventListener("change",renderBooks);
 $$("#bookAccess button").forEach(b=>b.onclick=()=>{state.bookAccess=b.dataset.acc;$$("#bookAccess button").forEach(x=>x.classList.toggle("on",x===b));renderBooks()});
-function openBook(id){const b=B(id);const ts=threads.filter(t=>t.replies.some(r=>r.ref===b.id));
- openModal(b.title.length>60?"Ficha del libro":b.title,`<div style="display:flex;gap:16px;align-items:flex-start"><div class="cover-book" style="background:${b.color};flex:none;width:80px;height:110px;font-size:10px">${esc(b.title)}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${esc(b.area)}</span></div>${b.title.length>60?`<h3 style="margin:10px 0 4px;font-size:18px">${esc(b.title)}</h3>`:""}<div class="meta" style="margin-top:8px">${esc(b.author)}</div><p style="font-size:13px;line-height:1.6;color:var(--muted)">${esc(b.desc)}</p></div></div>
- <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">${b.access==="abierto"?'<button type="button" class="btn gold" id="bkRead">◎ Leer gratis</button>':`<button type="button" class="btn" id="bkBuy">Ver en la tienda Tirant</button>`}${b.club?`<button type="button" class="btn secondary" data-club="${b.club}" id="bkClub">Ir al club de lectura</button>`:""}</div>
- ${ts.length?`<div style="margin-top:18px"><div class="eyebrow" style="margin-bottom:6px">Recomendado en el foro</div>${ts.map(t=>`<div class="list-item clickable" data-thread="${t.id}" style="cursor:pointer">▤<div class="grow">${esc(t.title)}</div>→</div>`).join("")}</div>`:""}
- <p class="meta" style="margin-top:16px">${b.real?"Publicación de Tirant lo Blanch. Modalidad de acceso ilustrativa en esta demo.":"Título de ejemplo para la demo."}</p>`,null);
- const r=$("#bkRead");if(r)r.onclick=()=>toast("En la versión real se abriría el libro completo en acceso abierto.");
- const bu=$("#bkBuy");if(bu)bu.onclick=()=>toast("En la versión real se abriría la ficha en la tienda de Tirant.");
+function openBook(id){const b=B(id);const ts=threads.filter(t=>t.replies.some(r=>r.ref===b.id));const title=bTitle(b);
+ openModal(title.length>60?T("bookSheet"):title,`<div style="display:flex;gap:16px;align-items:flex-start"><div class="cover-book" style="background:${b.color};flex:none;width:80px;height:110px;font-size:10px">${esc(title)}</div><div><div class="pills">${accessPill(b)}<span class="pill grey">${esc(A(b.area))}</span></div>${title.length>60?`<h3 style="margin:10px 0 4px;font-size:18px">${esc(title)}</h3>`:""}<div class="meta" style="margin-top:8px">${esc(L(b.author))}</div><p style="font-size:13px;line-height:1.6;color:var(--muted)">${esc(L(b.desc))}</p></div></div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">${b.access==="abierto"?`<button type="button" class="btn gold" id="bkRead">${T("readFree")}</button>`:`<button type="button" class="btn" id="bkBuy">${T("buyStore")}</button>`}${b.club?`<button type="button" class="btn secondary" data-club="${b.club}">${T("goClub")}</button>`:""}</div>
+ ${ts.length?`<div style="margin-top:18px"><div class="eyebrow" style="margin-bottom:6px">${T("recForum")}</div>${ts.map(t=>`<div class="list-item clickable" data-thread="${t.id}" style="cursor:pointer">▤<div class="grow">${esc(txt(t.title))}</div>→</div>`).join("")}</div>`:""}
+ <p class="meta" style="margin-top:16px">${b.real?T("noteReal"):T("noteEx")}</p>`,null);
+ const r=$("#bkRead");if(r)r.onclick=()=>toast(T("tRead"));const bu=$("#bkBuy");if(bu)bu.onclick=()=>toast(T("tBuy"));
  $$("#modalFields [data-club],#modalFields [data-thread]").forEach(x=>x.addEventListener("click",closeModal));
 }
 
 /* ============ COMUNIDAD ============ */
 function renderPeople(){const q=$("#peopleSearch").value.toLowerCase(),a=$("#peopleFilter").value;
- const items=people.filter(p=>(!a||p.area===a)&&(!q||(p.name+" "+p.uni+" "+p.area+" "+p.bio+" "+p.tags.join(" ")).toLowerCase().includes(q)));
- $("#peopleList").innerHTML=items.length?items.map(p=>{const f=state.followed.has(p.id);const common=p.tags.filter(t=>state.interests.map(x=>x.toLowerCase()).includes(t.toLowerCase()));
- return `<article class="card person-card"><div class="person">${av(p.id)}<div><h3>${p.name}</h3><p>${p.area} · ${p.uni}</p></div></div><p>${esc(p.bio)}</p><div class="pills">${p.tags.map(t=>`<span class="pill grey">${esc(t)}</span>`).join("")}</div>${common.length?`<span class="common">✦ ${common.length} interés en común contigo</span>`:""}<div class="actions"><button class="btn small ${f?"":"secondary"}" data-follow="${p.id}">${f?"Siguiendo ✓":"Seguir +"}</button><button class="btn secondary small" disabled title="Disponible en la fase 2">Mensaje <span class="soon">Fase 2</span></button></div></article>`}).join(""):'<div class="empty">No hay perfiles que coincidan.</div>'}
+ const items=people.filter(p=>(!a||p.area===a)&&(!q||(p.name+" "+p.uni+" "+A(p.area)+" "+L(p.bio)+" "+p.tags.map(I).join(" ")).toLowerCase().includes(q)));
+ $("#peopleList").innerHTML=items.length?items.map(p=>{const f=state.followed.has(p.id);const mine=state.interests.map(x=>I(x).toLowerCase());const common=p.tags.filter(t=>state.interests.includes(t)||mine.includes(I(t).toLowerCase()));
+ return `<article class="card person-card"><div class="person">${av(p.id)}<div><h3>${p.name}</h3><p>${A(p.area)} · ${p.uni}</p></div></div><p>${esc(L(p.bio))}</p><div class="pills">${p.tags.map(t=>`<span class="pill grey">${esc(I(t))}</span>`).join("")}</div>${common.length?`<span class="common">${T(common.length>1?"commonN":"common1",{n:common.length})}</span>`:""}<div class="actions"><button class="btn small ${f?"":"secondary"}" data-follow="${p.id}">${f?T("following"):T("follow")}</button><button class="btn secondary small" disabled title="${esc(T("phase2T"))}">${T("message")} <span class="soon">${T("phase2")}</span></button></div></article>`}).join(""):`<div class="empty">${T("noPeople")}</div>`}
 $("#peopleSearch").addEventListener("input",renderPeople);$("#peopleFilter").addEventListener("change",renderPeople);
 document.addEventListener("click",e=>{const f=e.target.closest("[data-follow]");if(!f)return;const id=f.dataset.follow;
- if(state.followed.has(id)){state.followed.delete(id)}else{state.followed.add(id);toast("Ahora sigues a "+P(id).name+".")}updateCounts();renderPeople();if($("#page-perfil").classList.contains("active"))renderProfile()});
+ if(state.followed.has(id))state.followed.delete(id);else{state.followed.add(id);toast(T("tFollow",{n:P(id).name}))}updateCounts();renderPeople()});
 
 /* ============ PERFIL ============ */
 function updateCounts(){$("#joinedCount").textContent=state.joined.size;$("#followCount").textContent=state.followed.size;$("#questionCount").textContent=state.started.length}
 function renderProfile(){updateCounts();
- $("#interestChips").innerHTML=state.interests.map((t,i)=>`<span class="pill" style="font-size:12px;padding:7px 11px">${esc(t)}<button class="chip-x" data-rmi="${i}" aria-label="Quitar">×</button></span>`).join("")||'<span class="meta">Añade algún interés para recibir recomendaciones.</span>';
+ $("#profName").textContent=ME.name;$("#profUni").textContent=areaOf("me")+" · "+uniOf("me");
+ $("#interestChips").innerHTML=state.interests.map((t,i)=>`<span class="pill" style="font-size:12px;padding:7px 11px">${esc(I(t))}<button class="chip-x" data-rmi="${i}" aria-label="×">×</button></span>`).join("")||`<span class="meta">${T("noInt")}</span>`;
  $$("[data-rmi]").forEach(b=>b.onclick=()=>{state.interests.splice(+b.dataset.rmi,1);saveProfile();renderProfile()});
- $("#myClubs").innerHTML=state.joined.size?[...state.joined].map(id=>{const c=C(id);return `<div class="list-item clickable" data-club="${id}" style="cursor:pointer"><div class="mini-book" style="width:30px;height:40px;font-size:11px;background:${B(c.book).color}">◉</div><div class="grow"><b>${esc(c.title)}</b><div class="meta">Sesión ${c.session.day} ${c.session.month.toLowerCase()} · ${state.progress[id]}/${c.parts.length} partes leídas</div></div></div>`}).join(""):'<p>Aún no te has unido a ningún club. <button class="card-link" data-go="clubes">Explorar clubes →</button></p>';
- $("#myPeople").innerHTML=state.followed.size?[...state.followed].map(id=>{const p=P(id);return `<div class="list-item">${av(id,32)}<div class="grow"><b>${p.name}</b><div class="meta">${p.area} · ${p.uni}</div></div></div>`}).join(""):'<p>Todavía no sigues a nadie. <button class="card-link" data-go="comunidad">Descubrir personas →</button></p>';
- $("#myPosts").innerHTML=state.myPosts.length?state.myPosts.slice(0,6).map(m=>`<div class="list-item clickable" ${m.thread?`data-thread="${m.thread}"`:`data-club="${m.club}"`} style="cursor:pointer">${m.thread?"▤":"◉"}<div class="grow"><b style="font-size:12px">${esc(m.kind)}</b><div class="meta">${esc(m.title)}</div></div></div>`).join(""):'<p>Aún no has participado. <button class="card-link" data-go="foro">Ir al foro →</button></p>';
+ $("#myClubs").innerHTML=state.joined.size?[...state.joined].map(id=>{const c=C(id);return `<div class="list-item clickable" data-club="${id}" style="cursor:pointer"><div class="mini-book" style="width:30px;height:40px;font-size:11px;background:${B(c.book).color}">◉</div><div class="grow"><b>${esc(L(c.title))}</b><div class="meta">${T("sessionOn",{d:c.session.day+" "+L(c.session.mon).toLowerCase()})} · ${T("partsRead",{a:state.progress[id],b:L(c.parts).length})}</div></div></div>`}).join(""):`<p>${T("noClubs")} <button class="card-link" data-go="clubes">${T("exploreClubs")}</button></p>`;
+ $("#myPeople").innerHTML=state.followed.size?[...state.followed].map(id=>{const p=P(id);return `<div class="list-item">${av(id,32)}<div class="grow"><b>${p.name}</b><div class="meta">${A(p.area)} · ${p.uni}</div></div></div>`}).join(""):`<p>${T("noFollow")} <button class="card-link" data-go="comunidad">${T("discover")}</button></p>`;
+ $("#myPosts").innerHTML=state.myPosts.length?state.myPosts.slice(0,6).map(m=>{const title=m.thread?(TH(m.thread)?txt(TH(m.thread).title):""):L(C(m.club).title);return `<div class="list-item clickable" ${m.thread?`data-thread="${m.thread}"`:`data-club="${m.club}"`} style="cursor:pointer">${m.thread?"▤":"◉"}<div class="grow"><b style="font-size:12px">${T(m.kind)}</b><div class="meta">${esc(title)}</div></div></div>`}).join(""):`<p>${T("noPosts")} <button class="card-link" data-go="foro">${T("goForum")}</button></p>`;
 }
-$("#addInterest").onclick=()=>{const v=$("#newInterest").value.trim();if(v&&!state.interests.includes(v)){state.interests.push(v);saveProfile();$("#newInterest").value="";renderProfile();toast("Interés añadido.")}};
+$("#addInterest").onclick=()=>{const v=$("#newInterest").value.trim();if(!v)return;const key=Object.keys(INTERESTS).find(k=>INTERESTS[k].some(x=>x.toLowerCase()===v.toLowerCase()))||v;if(!state.interests.includes(key)){state.interests.push(key);saveProfile();$("#newInterest").value="";renderProfile();toast(T("tIntAdded"))}};
 $("#newInterest").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addInterest").click()});
-$("#editProfile").onclick=()=>openModal("Editar perfil",`<label for="pname">Nombre</label><input id="pname" name="name" value="${esc(ME.name)}"><label for="parea">Estudios</label><input id="parea" name="area" value="${esc(ME.area)}"><label for="puni">Universidad</label><input id="puni" name="uni" value="${esc(ME.uni)}">`,f=>{
- ME.name=f.get("name").trim()||"Estudiante";ME.short=ME.name.split(" ")[0];ME.initials=ME.name.split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();ME.area=f.get("area").trim()||ME.area;ME.uni=f.get("uni").trim()||ME.uni;
- $("#profName").textContent=ME.name;$("#profAvatar").textContent=ME.initials;$("#profUni").textContent=ME.area+" · "+ME.uni;$$(".me-av").forEach(x=>x.textContent=ME.initials);saveProfile();toast("Perfil actualizado.")},"Guardar");
+$("#editProfile").onclick=()=>{const keys=["Derecho","Ciencias Sociales","Humanidades","Educación","Comunicación","Economía","Otra"];
+ openModal(T("editProf"),`<label for="pname">${T("lName")}</label><input id="pname" name="name" value="${esc(ME.name)}"><label for="parea">${T("lStudies")}</label><select id="parea" name="area">${keys.map(k=>`<option value="${k}" ${k===ME.area?"selected":""}>${A(k)}</option>`).join("")}</select><label for="puni">${T("lUni")}</label><input id="puni" name="uni" value="${esc(ME.uni)}">`,f=>{
+ applyProfile({name:f.get("name").trim()||ME.name,area:f.get("area"),uni:f.get("uni").trim(),interests:state.interests});saveProfile();renderProfile();toast(T("tProfUpd"))},T("save"))};
 
 /* ============ PERFIL PROPIO Y BIENVENIDA ============ */
-const INTEREST_OPTIONS=["Vivienda","Derecho y sociedad","Propiedad intelectual","Políticas públicas","Humanidades","Cultura","Filosofía","Innovación docente","Redes sociales","Sostenibilidad","Economía social","Tecnología e IA"];
 function initialsOf(n){return n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase()||"?"}
 function saveProfile(){try{localStorage.setItem(STORE,JSON.stringify({name:ME.name,area:ME.area,uni:ME.uni,interests:state.interests}))}catch(e){}}
 function loadProfile(){try{const d=JSON.parse(localStorage.getItem(STORE)||"null");return d&&d.name?d:null}catch(e){return null}}
-function applyProfile(d){ME.name=d.name;ME.short=d.name.split(/\s+/)[0];ME.initials=initialsOf(d.name);ME.area=d.area||"Estudiante";ME.uni=d.uni||"Universidad";state.interests=[...(d.interests||[])];
- $$(".me-av").forEach(x=>x.textContent=ME.initials);$("#profName").textContent=ME.name;$("#profUni").textContent=ME.area+" · "+ME.uni;}
+function applyProfile(d){ME.name=d.name;ME.short=d.name.split(/\s+/)[0];ME.initials=initialsOf(d.name);ME.area=d.area||"Otra";ME.uni=d.uni||"";
+ /* intereses guardados en versiones anteriores como texto: se convierten a su clave si coinciden */
+ state.interests=(d.interests||[]).map(v=>INTERESTS[v]?v:(Object.keys(INTERESTS).find(k=>INTERESTS[k].some(x=>x.toLowerCase()===String(v).toLowerCase()))||v));
+ if(!AREA[ME.area]){const k=Object.keys(AREA).find(k=>AREA[k].some(x=>x.toLowerCase()===String(ME.area).toLowerCase()));ME.area=k||"Otra"}
+ $$(".me-av").forEach(x=>x.textContent=ME.initials)}
 let wSel=new Set();
-function renderWelcomeChips(){const all=[...new Set([...INTEREST_OPTIONS,...wSel])];$("#wInterests").innerHTML=all.map(t=>`<button type="button" class="${wSel.has(t)?"on":""}" data-wi="${esc(t)}">${esc(t)}</button>`).join("");
+function renderWelcomeChips(){const all=[...new Set([...INTEREST_OPTIONS,...wSel])];$("#wInterests").innerHTML=all.map(t=>`<button type="button" class="${wSel.has(t)?"on":""}" data-wi="${esc(t)}">${esc(I(t))}</button>`).join("");
  $$("#wInterests button").forEach(b=>b.onclick=()=>{const t=b.dataset.wi;wSel.has(t)?wSel.delete(t):wSel.add(t);renderWelcomeChips()})}
 function openWelcome(){wSel=new Set();$("#welcomeForm").reset();$("#wErr").textContent="";renderWelcomeChips();$("#welcome").classList.add("open");$("#welcome").scrollTop=0}
-$("#wAdd").onclick=()=>{const v=$("#wCustom").value.trim();if(v){wSel.add(v);$("#wCustom").value="";renderWelcomeChips()}};
+$("#wAdd").onclick=()=>{const v=$("#wCustom").value.trim();if(v){const key=Object.keys(INTERESTS).find(k=>INTERESTS[k].some(x=>x.toLowerCase()===v.toLowerCase()))||v;wSel.add(key);$("#wCustom").value="";renderWelcomeChips()}};
 $("#wCustom").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#wAdd").click()}});
 $("#welcomeForm").onsubmit=e=>{e.preventDefault();const name=$("#wName").value.trim();
- if(!name){$("#wErr").textContent="Escribe tu nombre para crear tu perfil.";$("#wName").focus();return}
- if(!$("#wArea").value){$("#wErr").textContent="Elige qué estudias.";$("#wArea").focus();return}
- if(!wSel.size){$("#wErr").textContent="Elige al menos un interés.";return}
- applyProfile({name,area:$("#wArea").value,uni:$("#wUni").value.trim()||"Universidad",interests:[...wSel]});saveProfile();
- $("#welcome").classList.remove("open");go("inicio");toast("¡Hola, "+ME.short+"! Tu perfil está listo.")};
-$("#resetProfile").onclick=()=>openModal("¿Empezar de nuevo?",'<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">Se borrará tu perfil de este dispositivo y volverás a la pantalla de bienvenida.</p>',()=>{try{localStorage.removeItem(STORE)}catch(e){}openWelcome()},"Sí, empezar de nuevo");
+ if(!name){$("#wErr").textContent=T("wErrName");$("#wName").focus();return}
+ if(!$("#wArea").value){$("#wErr").textContent=T("wErrArea");$("#wArea").focus();return}
+ if(!wSel.size){$("#wErr").textContent=T("wErrInt");return}
+ applyProfile({name,area:$("#wArea").value,uni:$("#wUni").value.trim(),interests:[...wSel]});saveProfile();
+ $("#welcome").classList.remove("open");go("inicio");toast(T("tHello",{n:ME.short}))};
+$("#resetProfile").onclick=()=>openModal(T("mReset"),`<p style="font-size:14px;color:var(--muted);line-height:1.6;margin:0">${T("resetTxt")}</p>`,()=>{try{localStorage.removeItem(STORE)}catch(e){}openWelcome()},T("resetYes"));
 
-/* ============ INICIO ============ */
-$("#profUni").textContent=ME.area+" · "+ME.uni;
-updateCounts();
-{const saved=loadProfile();if(saved)applyProfile(saved);else openWelcome();}
-const hv=(location.hash.match(/hero=([abc])/)||[])[1];if(hv)$("#hero").className="hero v-"+hv;
-renderHome();
+/* ============ ARRANQUE ============ */
+{const saved=loadProfile();if(saved)applyProfile(saved);else{applyProfile({name:"Estudiante",area:"Otra",uni:"",interests:[]});openWelcome()}}
+applyStatic();updateCounts();go("inicio");
+
 </script>
 </body></html>
